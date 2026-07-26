@@ -43,13 +43,13 @@ A hands-on, beginner-friendly learning series for the **Microsoft Security** pro
 
     [:octicons-arrow-right-24: Preview section](intune/index.md)
 
--   :material-security:{ .lg .middle } __Microsoft Defender__ &nbsp; <span class="pill pill-soon">Soon</span>
+-   :material-security:{ .lg .middle } __Microsoft Defender__ &nbsp; <span class="pill pill-built">Built</span>
 
     ---
 
-    **Threat protection** across endpoints, identities, email, cloud apps, and cloud workloads (XDR).
+    **Threat protection** across email, endpoints, identities, and SaaS apps (XDR), plus multicloud workload protection with Defender for Cloud (CSPM, CIEM, CWPP).
 
-    [:octicons-arrow-right-24: Preview section](defender/index.md)
+    [:octicons-arrow-right-24: Start with Defender](defender/index.md)
 
 -   :material-radar:{ .lg .middle } __Microsoft Sentinel__ &nbsp; <span class="pill pill-soon">Soon</span>
 
