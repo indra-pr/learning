@@ -333,7 +333,7 @@ Machines running **SQL Server 2012 or later** on **Windows Server 2012 R2 or lat
 
 ### Preconfig
 
-The PostgreSQL and MySQL flexible servers from [lab data](#generate-lab-data), and **Security Admin**/**Owner** or **Contributor** on the servers. Check the [Defender for Cloud support matrix](https://learn.microsoft.com/azure/defender-for-cloud/support-matrix-defender-for-databases) for the current list of supported services and deployment models before you commit — if your estate still includes **Azure Database for MariaDB**, confirm its support state there rather than assuming parity.
+The PostgreSQL and MySQL flexible servers from [lab data](#generate-lab-data), and **Security Admin**/**Owner** or **Contributor** on the servers. Check the [Defender for Cloud support matrix](https://learn.microsoft.com/azure/defender-for-cloud/support-matrix-defender-for-cloud) for the current list of supported services and deployment models before you commit — if your estate still includes **Azure Database for MariaDB**, confirm its support state there rather than assuming parity.
 
 ### Configure
 

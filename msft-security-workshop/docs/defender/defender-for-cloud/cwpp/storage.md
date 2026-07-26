@@ -72,7 +72,7 @@ flowchart LR
     - **Defender for Storage** enabled — billed per storage transaction, with **malware scanning billed separately per GB scanned**.
     - **Sensitive data threat detection** is included in the price of Defender for Storage.
     - If you are on the **classic** Defender for Storage plan, [migrate to the new plan](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-storage-classic-migrate) — malware scanning and sensitive data threat detection are only in the new plan.
-    - Review [prerequisites for Defender for Storage](https://learn.microsoft.com/azure/defender-for-cloud/prerequisites-defender-for-storage) before you enable.
+    - Review [prerequisites for Defender for Storage](https://learn.microsoft.com/azure/defender-for-cloud/support-matrix-defender-for-storage) before you enable.
 
 === "Roles"
 
@@ -604,6 +604,6 @@ Defender for Storage is low-risk to enable and high-risk to enable *carelessly*:
 - [Set up a response for malware scanning results](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-storage-configure-malware-scan)
 - [Enable sensitive data threat detection](https://learn.microsoft.com/azure/defender-for-cloud/enable-defender-for-storage-data-sensitivity)
 - [Sensitive data discovery in Defender for Storage](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-storage-data-sensitivity)
-- [Prerequisites for Microsoft Defender for Storage](https://learn.microsoft.com/azure/defender-for-cloud/prerequisites-defender-for-storage)
+- [Prerequisites for Microsoft Defender for Storage](https://learn.microsoft.com/azure/defender-for-cloud/support-matrix-defender-for-storage)
 - [Migrate to the new Defender for Storage plan](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-storage-classic-migrate)
 - [Validate alerts in Microsoft Defender for Cloud](https://learn.microsoft.com/azure/defender-for-cloud/alert-validation)

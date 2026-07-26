@@ -72,7 +72,7 @@ flowchart LR
     - **Defender for Endpoint Plan 2** — adds EDR, AIR, vulnerability management, threat analytics, advanced hunting (included in Microsoft 365 E5 / E5 Security, Windows E5, EMS E5).
     - **Microsoft Defender Vulnerability Management add-on** — premium capabilities (baseline assessment, blocked applications, digital certificate assessment, and more).
     - **Servers** — licensed separately, typically through **Defender for Servers** in Microsoft Defender for Cloud.
-    - Confirm against the [Defender for Endpoint Plan 1 and Plan 2 comparison](https://learn.microsoft.com/defender-endpoint/defender-endpoint-plan-1-2).
+    - Confirm scope against the [Defender for Endpoint Plan 1 overview](https://learn.microsoft.com/defender-endpoint/defender-endpoint-plan-1) and the [Defender for Endpoint licensing requirements](https://learn.microsoft.com/defender-endpoint/microsoft-defender-endpoint#licensing).
 
 === "Roles"
 
@@ -580,7 +580,7 @@ Never switch a new policy on for the whole estate at once. Roll it out in contro
 ## Sources
 
 - [Microsoft Defender for Endpoint overview](https://learn.microsoft.com/defender-endpoint/microsoft-defender-endpoint)
-- [Compare Defender for Endpoint Plan 1 and Plan 2](https://learn.microsoft.com/defender-endpoint/defender-endpoint-plan-1-2)
+- [Overview of Microsoft Defender for Endpoint Plan 1](https://learn.microsoft.com/defender-endpoint/defender-endpoint-plan-1)
 - [Minimum requirements for Defender for Endpoint](https://learn.microsoft.com/defender-endpoint/minimum-requirements)
 - [Onboard devices to Defender for Endpoint](https://learn.microsoft.com/defender-endpoint/onboard-configure)
 - [Create and manage device groups](https://learn.microsoft.com/defender-endpoint/machine-groups)
@@ -600,4 +600,5 @@ Never switch a new policy on for the whole estate at once. Roll it out in contro
 - [Create custom detection rules](https://learn.microsoft.com/defender-xdr/custom-detection-rules)
 - [Run a detection test](https://learn.microsoft.com/defender-endpoint/run-detection-test)
 - [Microsoft Defender for Endpoint evaluation lab](https://learn.microsoft.com/defender-endpoint/evaluation-lab)
-- [Manage security settings with Defender for Endpoint](https://learn.microsoft.com/defender-endpoint/security-config-management)
+- [Manage endpoint security policies in Microsoft Defender for Endpoint](https://learn.microsoft.com/defender-endpoint/endpoint-security-policies-configure)
+- [Defender for Endpoint security settings management](https://learn.microsoft.com/intune/device-security/microsoft-defender/security-settings-management)

@@ -280,4 +280,4 @@ Never switch a new policy on for the whole tenant at once. Roll it out in contro
 - [Privileged access management (overview)](https://learn.microsoft.com/purview/privileged-access-management-solution-overview)
 - [Learn about privileged access management](https://learn.microsoft.com/purview/privileged-access-management)
 - [Get started with privileged access management](https://learn.microsoft.com/purview/privileged-access-management-configuration)
-- [Enable-ElevatedAccessControl / New-ElevatedAccessApprovalPolicy (Exchange PowerShell)](https://learn.microsoft.com/powershell/module/exchangepowershell/enable-elevatedaccesscontrol)
+- [Exchange Online PowerShell cmdlet reference](https://learn.microsoft.com/powershell/module/exchangepowershell/)
