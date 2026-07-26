@@ -161,6 +161,8 @@ nav:
               - Defender for Resource Manager: defender/defender-for-cloud/cwpp/resource-manager.md
               - Defender for APIs: defender/defender-for-cloud/cwpp/apis.md
               - Defender for AI Services: defender/defender-for-cloud/cwpp/ai-services.md
+      - Extensibility & Integrations: defender/extensibility.md
+      - Industry Use Cases: defender/use-cases.md
   - Microsoft Sentinel:
       - Overview: sentinel/index.md
       - Feature deep-dive (template): sentinel/feature-template.md

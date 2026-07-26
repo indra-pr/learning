@@ -145,6 +145,7 @@ Everything in this module is operated from **[security.microsoft.com](https://le
 3. **[Defender for Identity](identity.md)** — protect the identity plane attackers pivot through.
 4. **[Defender for Cloud Apps](cloud-apps.md)** — govern SaaS and GenAI usage.
 5. **[Defender for Cloud](defender-for-cloud/index.md)** — CSPM → CIEM → CWPP for the cloud estate.
+6. Finish with Defender **[Extensibility & Integrations](extensibility.md)** and **[Industry Use Cases](use-cases.md)**.
 
 ## Sources
 
