@@ -135,7 +135,25 @@ nav:
       - Feature deep-dive (template): intune/feature-template.md
   - Microsoft Defender:
       - Overview: defender/index.md
-      - Feature deep-dive (template): defender/feature-template.md
+      - Defender for Office 365: defender/office-365.md
+      - Defender for Endpoint: defender/endpoint.md
+      - Defender for Identity: defender/identity.md
+      - Defender for Cloud Apps: defender/cloud-apps.md
+      - Defender for Cloud:
+          - Defender for Cloud overview: defender/defender-for-cloud/index.md
+          - CSPM — Posture management: defender/defender-for-cloud/cspm.md
+          - CIEM — Entitlement management: defender/defender-for-cloud/ciem.md
+          - CWPP — Workload protection:
+              - CWPP overview: defender/defender-for-cloud/cwpp/index.md
+              - Defender for Servers: defender/defender-for-cloud/cwpp/servers.md
+              - Defender for Storage: defender/defender-for-cloud/cwpp/storage.md
+              - Defender for Databases: defender/defender-for-cloud/cwpp/databases.md
+              - Defender for Containers: defender/defender-for-cloud/cwpp/containers.md
+              - Defender for App Service: defender/defender-for-cloud/cwpp/app-service.md
+              - Defender for Key Vault: defender/defender-for-cloud/cwpp/key-vault.md
+              - Defender for Resource Manager: defender/defender-for-cloud/cwpp/resource-manager.md
+              - Defender for APIs: defender/defender-for-cloud/cwpp/apis.md
+              - Defender for AI Services: defender/defender-for-cloud/cwpp/ai-services.md
   - Microsoft Sentinel:
       - Overview: sentinel/index.md
       - Feature deep-dive (template): sentinel/feature-template.md
