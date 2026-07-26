@@ -27,6 +27,13 @@ description: >-
 
 Servers are where attackers land and where they stay. A stolen credential becomes an incident the moment it is used to run something on a machine — a coin miner, a credential dumper, a ransomware pre-stage. Posture management tells you a VM has a management port open to the internet; only a workload protection plan tells you that someone walked through it at 03:14 and started enumerating LSASS. Defender for Servers puts **endpoint detection and response on every server you own**, in any cloud, and correlates those detections with the rest of your Defender estate.
 
+## Overview video
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/IG3plncC08Q" title="Microsoft Mechanics: Securing and managing your virtual machines in Azure" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption"><strong>▶ Watch — End-to-end protection for virtual machines in Azure</strong><br>Microsoft Mechanics · 18:59 — The VM protection story this lab builds on: hardening and update management, just-in-time administrative access, threat detection on the machine itself, and how server telemetry reaches a single investigation surface.</p>
+
 ## Introduction
 
 **Microsoft Defender for Servers** is the Defender for Cloud plan that protects Windows and Linux machines running in Azure, AWS, GCP, and on-premises environments. It combines the **Microsoft Defender for Endpoint** integration (EDR, behavioral analytics, next-generation antimalware) with Defender for Cloud's **agentless scanning** of machine disks, **Microsoft Defender Vulnerability Management**, and hardening features such as just-in-time VM access and file integrity monitoring.

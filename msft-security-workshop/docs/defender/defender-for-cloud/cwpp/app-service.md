@@ -26,6 +26,13 @@ description: >-
 
 App Service is a fully managed platform, so you never see the host — which means you cannot install your own agent to watch it. Defender for App Service closes that gap by analysing the requests and responses that pass through Azure's front-end gateways, the sandbox and VM instance your app runs on, and App Service internal logs that only the cloud provider can see. It also catches a class of risk that no runtime agent would find: **dangling DNS entries** left behind when a site is decommissioned, which lead directly to subdomain takeover.
 
+## Overview video
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/KmE8LW_tJ1M" title="Microsoft Mechanics: How to prevent app cyber attacks — cloud and hybrid" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption"><strong>▶ Watch — Preventing application cyber attacks in cloud and hybrid estates</strong><br>Microsoft Mechanics · 8:21 — How web application attacks unfold — reconnaissance, probing, exploitation of an exposed endpoint — and the platform-side signals that expose them, which is exactly what Defender for App Service turns into alerts in this lab.</p>
+
 ## Introduction
 
 **Microsoft Defender for App Service** uses the scale of the cloud to identify attacks targeting applications running over App Service. Requests to applications running in Azure pass through several gateways before being routed to a specific environment, where they're inspected and logged. Defender for Cloud uses that data to identify exploits and attackers and to learn new patterns. Because the analysis is cloud-side, the plan can detect an **ongoing** attack even if it is enabled *after* a web app was exploited.

@@ -28,6 +28,13 @@ description: >-
 
 Almost every serious intrusion passes through Active Directory. Attackers rarely need malware to move from a compromised laptop to Domain Admin — they enumerate the directory over LDAP and SAM-R, replay Kerberos tickets, abuse certificate templates, and eventually replicate the directory itself. None of that looks like malware to an endpoint agent, and most of it is indistinguishable from normal administration in a raw event log. Defender for Identity watches the domain controllers themselves, builds behavioural profiles, and turns those signals into incidents alongside your endpoint, email, and cloud app alerts.
 
+## Overview video
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/sn3q-SSqqu0" title="Microsoft Mechanics: Identity Threat Detection and Response — on-prem to cloud ITDR" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption"><strong>▶ Watch — Identity Threat Detection &amp; Response: on-prem to cloud ITDR</strong><br>Microsoft Mechanics · 8:29 — How Defender for Identity sensors on domain controllers combine with cloud identity signals to expose lateral movement, and how identity security posture recommendations close the gaps before an attacker uses them.</p>
+
 ## Introduction
 
 **Microsoft Defender for Identity** helps you detect, investigate, and respond to identity-based attacks across on-premises, cloud, and hybrid environments. Lightweight **sensors** run on your identity infrastructure and parse network traffic, Windows events, and ETW activity **locally**, sending only the required signals to the Defender for Identity cloud service. The cloud service applies behavioural analytics and threat intelligence, then contributes identity context to correlated incidents in the **Microsoft Defender portal**.

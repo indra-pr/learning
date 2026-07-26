@@ -26,6 +26,13 @@ description: >-
 
 Email remains the most common entry point for attacks. Exchange Online Protection blocks known-bad mail, but **credential phishing, impersonation, and weaponized links that are clean at delivery time** need behavioral analysis, detonation, and time-of-click protection. Defender for Office 365 adds that layer — and feeds every detection into the same incident queue as your endpoint and identity alerts.
 
+## Overview video
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/idqTS6-_2t8" title="Microsoft Mechanics: Advanced Threat Protection in Office 365" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption"><strong>▶ Watch — Advanced Threat Protection in Office 365</strong><br>Microsoft Mechanics · 11:11 — A walkthrough of the protection layers this lab configures: Safe Attachments detonation, Safe Links time-of-click rewriting, anti-phishing and impersonation analysis, and the reporting that shows you what was blocked and why.</p>
+
 ## Introduction
 
 **Microsoft Defender for Office 365** safeguards your organization against malicious threats posed by **email messages, links (URLs), and collaboration tools** including Microsoft Teams, SharePoint Online, and OneDrive for Business. It layers on top of **Exchange Online Protection (EOP)**, which every Microsoft 365 mailbox already has.

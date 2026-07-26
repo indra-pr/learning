@@ -22,6 +22,13 @@ description: >-
 
 Analysts waste time hunting for the right table and second-guessing whether they can trust it. The **OneLake catalog** gives everyone in Microsoft Fabric one place to **discover** trusted items, and gives data owners a **governance posture** with concrete actions to improve labeling, endorsement, and quality.
 
+## Overview video
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/eGo9mJldifo" title="Microsoft Mechanics: What is the Microsoft Purview Unified Catalog?" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption"><strong>▶ Watch — The Purview Unified Catalog: discovery, ownership, and health</strong><br>Microsoft Mechanics · 12:29 — How curated data products, governance domains, and data-health actions fit together. The OneLake catalog you explore in this lab is the Fabric-side surface of the same model.</p>
+
 ## Introduction
 
 The **OneLake catalog** is the central place in **Microsoft Fabric** to find, explore, use, and govern your data estate. It comes automatically with every Fabric tenant and is also embedded in **Microsoft Teams, Excel, and Copilot Studio**. It has three tabs — this lab covers the first two:

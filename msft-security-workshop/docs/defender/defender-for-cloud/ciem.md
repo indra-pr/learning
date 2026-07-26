@@ -35,6 +35,13 @@ description: >-
 
 An attacker who phishes one developer account inherits everything that account can do — and in most clouds that is far more than the developer has ever used. Overprovisioned service principals and forgotten role assignments are what turn a single compromised workload into a subscription-wide incident. CIEM measures the gap between **granted** and **used** permissions, so least privilege becomes a number you can shrink rather than an aspiration in a policy document.
 
+## Overview video
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/9qQiq3wTS2Y" title="Microsoft Mechanics: Manage your multi-cloud identity infrastructure with Microsoft Entra" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption"><strong>▶ Watch — Multicloud permissions: discover, right-size, monitor</strong><br>Microsoft Mechanics · 8:53 — The CIEM lifecycle across Azure, AWS, and GCP: measuring granted versus used permissions, right-sizing overprovisioned identities, and monitoring for anomalous entitlement use. The same capabilities now surface inside Defender for Cloud's Permissions Management experience.</p>
+
 ## Introduction
 
 Microsoft Defender for Cloud includes native **cloud infrastructure entitlement management (CIEM)** capabilities within the **Defender Cloud Security Posture Management (CSPM)** plan, to help organizations discover, assess, and manage identity and access risks across multicloud environments. These capabilities secure infrastructure by enforcing the **principle of least privilege (PoLP)**, reducing attack surface, and preventing the misuse of **human and non-human identities** across Azure, AWS, and GCP.

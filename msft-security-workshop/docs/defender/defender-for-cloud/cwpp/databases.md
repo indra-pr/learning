@@ -26,6 +26,13 @@ description: >-
 
 Databases are the objective, not the route. By the time an attacker reaches one, the interesting telemetry is no longer on the endpoint — it is in the query patterns: an injection probe against a public API, a login from an unfamiliar principal, a single query that extracts more rows than the application has ever asked for. Defender for Databases puts detection on the **engine itself**, and pairs it with vulnerability assessment so the misconfiguration that made the attack possible — an over-permissioned login, a missing audit setting — is visible before it is used.
 
+## Overview video
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/n58eHSLoU9w" title="Microsoft Mechanics: Hacker hunting and built-in protections with Microsoft Azure" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption"><strong>▶ Watch — Hacker hunting and built-in protections in Azure</strong><br>Microsoft Mechanics · 16:45 — Includes a demonstration of SQL threat detection catching an injection probe and an anomalous query pattern, plus the investigation flow you follow when a database alert fires in this lab.</p>
+
 ## Introduction
 
 **Defender for Databases** in Microsoft Defender for Cloud provides attack detection and threat response for the most popular database types in Azure, plus SQL Server wherever it runs. It comprises four offerings:

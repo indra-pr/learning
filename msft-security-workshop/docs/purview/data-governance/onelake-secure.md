@@ -22,6 +22,13 @@ description: >-
 
 In a shared data lake, over-permissioned workspaces are a real risk. The **Secure** tab centralizes **who has access** and lets admins manage **OneLake security roles** across items from a single place — instead of item by item.
 
+## Overview video
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/AakV-3RtmuI" title="Microsoft Mechanics: OneLake Data Security Controls in Microsoft Fabric" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption"><strong>▶ Watch — OneLake data security controls in Microsoft Fabric</strong><br>Microsoft Mechanics · 8:33 — OneLake security roles, table- and folder-level permissions, and row and column controls applied once at the lake and inherited by every engine — exactly the model you configure in this lab.</p>
+
 ## Introduction
 
 The **Secure** tab of the OneLake catalog centralizes security management in Microsoft Fabric. It gives you a unified view of **workspace roles** and **OneLake security roles** across items, so admins can **audit** permissions and **create, edit, or delete** security roles without hunting through each item.

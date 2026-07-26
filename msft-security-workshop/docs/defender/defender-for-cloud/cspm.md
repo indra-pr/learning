@@ -29,6 +29,13 @@ description: >-
 
 Most cloud breaches don't start with a zero-day — they start with a storage account left open to the internet, a management port exposed to `0.0.0.0/0`, or an unpatched VM that nobody owns. CSPM continuously grades every resource against a benchmark, tells you which of the thousands of findings actually sit on an exploitable path to something valuable, and turns that into assigned, time-boxed work instead of a PDF nobody reads.
 
+## Overview video
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/jF3NSR_OepI" title="Microsoft Mechanics: Cloud Security Posture Management with Microsoft Defender" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption"><strong>▶ Watch — Predict future security incidents with Cloud Security Posture Management</strong><br>Microsoft Mechanics · 9:28 — Secure score, regulatory compliance standards, the cloud security graph, and attack path analysis in Microsoft Defender for Cloud — exactly the surfaces you configure in this lab.</p>
+
 ## Introduction
 
 **Cloud Security Posture Management** is a core feature of Microsoft Defender for Cloud. It provides continuous visibility into the security state of your cloud assets and workloads and gives actionable guidance to improve posture across **Azure, AWS, and GCP**.

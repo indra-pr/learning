@@ -26,6 +26,13 @@ description: >-
 
 APIs are where the business logic and the data actually live, and they are usually the least inventoried surface an organization owns. Defender for APIs helps you gain visibility into **business-critical APIs**, investigate and improve your API security posture, prioritize vulnerability fixes, and quickly detect **active real-time threats** — including the [OWASP API Top 10](https://owasp.org/www-project-api-security/). Crucially, it answers questions no scanner can: *which of my published endpoints are unauthenticated, which have received no traffic in 30 days, and which are carrying sensitive data right now?*
 
+## Overview video
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/svtY5SxztFs" title="Microsoft Mechanics: Architect More Secure Cloud Apps" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption"><strong>▶ Watch — Architecting more secure cloud apps and APIs</strong><br>Microsoft Mechanics · 13:33 — Authentication, secret handling, and exposure decisions for cloud application endpoints. It is the design context for the unauthenticated and inactive endpoints that Defender for APIs flags in Use case 2.</p>
+
 ## Introduction
 
 **Microsoft Defender for APIs** is a plan provided by Microsoft Defender for Cloud that offers **full lifecycle protection, detection, and response coverage for APIs**. It currently provides security for APIs published in **Azure API Management**, and can be onboarded either in the Defender for Cloud portal or within the API Management instance in the Azure portal.

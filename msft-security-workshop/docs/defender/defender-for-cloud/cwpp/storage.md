@@ -26,6 +26,13 @@ description: >-
 
 Storage accounts are the quiet middle of most breaches. Malware arrives as a user upload to a public-facing intake container and is served back out to an internal system. Sensitive data leaves as an "anomalous extraction" that looks exactly like a large legitimate export. Neither shows up on an endpoint. Defender for Storage watches the **data plane and the control plane** of the accounts themselves, scans what gets uploaded, and tells you when the blob involved contains regulated data — which is the difference between a low-priority alert and a notifiable incident.
 
+## Overview video
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/OTGMi0ksjXY" title="Microsoft Mechanics: Azure Essentials — Defense in depth security" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption"><strong>▶ Watch — Defense in depth for Azure data services</strong><br>Microsoft Mechanics · 7:32 — How the layers around an Azure storage account fit together — network restrictions, identity and key management, encryption, and monitoring — which is the context for the data-plane detections and malware scanning you switch on in this lab.</p>
+
 ## Introduction
 
 **Microsoft Defender for Storage** is an Azure-native plan that detects and mitigates threats to storage accounts. It protects **Azure Blob Storage**, **Azure Files**, and **Azure Data Lake Storage**, and combines three capabilities: **activity monitoring** using Microsoft Defender Threat Intelligence, **malware scanning** powered by Microsoft Defender Antivirus, and **sensitive data threat detection** powered by sensitive data discovery.

@@ -26,6 +26,13 @@ description: >-
 
 Key Vault holds the credentials that unlock everything else — connection strings, certificates, signing keys, service principal secrets. An attacker who reaches a vault does not need an exploit; they need a **stolen credential and a `Get Secret` call**. Defender for Key Vault detects unusual and potentially harmful attempts to access or exploit Key Vault accounts, which means it catches legitimate-looking access made by the wrong identity, from the wrong place, or at the wrong volume.
 
+## Overview video
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/nRk1_koNBB8" title="Microsoft Mechanics: Azure Essentials — Identity and Access Management" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption"><strong>▶ Watch — Who can reach your Azure resources, and how that access is granted</strong><br>Microsoft Mechanics · 5:35 — The identity and role-assignment model behind every Key Vault data-plane call. Understanding which principals hold `Get`/`List` permissions is what makes a Defender for Key Vault alert actionable rather than ambiguous.</p>
+
 ## Introduction
 
 Azure Key Vault safeguards encryption keys and secrets like certificates, connection strings, and passwords. **Microsoft Defender for Key Vault** adds Azure-native, advanced threat protection for Key Vault — another layer of security intelligence that detects anomalous access patterns and raises alerts with the details of the suspicious activity plus recommendations on how to investigate and remediate.

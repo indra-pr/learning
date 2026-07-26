@@ -26,6 +26,13 @@ description: >-
 
 Endpoints are where credentials are typed, files are opened, and payloads execute. Signature-based antivirus alone can't see hands-on-keyboard activity, living-off-the-land binaries, or an attacker abusing a legitimate admin tool. Defender for Endpoint gives you prevention **and** the recorded telemetry to answer "what actually happened on this machine" — and it is the sensor that Defender for Cloud's server protection is built on.
 
+## Overview video
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/JcPleCK5AJE" title="Microsoft Mechanics: Find and Remove hidden Attackers in your Network" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption"><strong>▶ Watch — Find and remove hidden attackers in your network</strong><br>Microsoft Mechanics · 14:53 — An end-to-end hunt using Microsoft Defender and Microsoft Sentinel: spotting hands-on-keyboard activity in endpoint telemetry, pivoting through the incident graph, and taking the containment actions you practise in Use case 7.</p>
+
 ## Introduction
 
 **Microsoft Defender for Endpoint** is an enterprise endpoint security platform that helps prevent, detect, investigate, and respond to advanced threats. It combines **endpoint behavioral sensors** built into Windows (and agents for macOS, Linux, iOS, and Android), **cloud security analytics**, and **threat intelligence** — all managed from the Microsoft Defender portal.

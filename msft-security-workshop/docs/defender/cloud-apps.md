@@ -30,6 +30,13 @@ description: >-
 
 Your employees adopt SaaS faster than IT can approve it, and every unmanaged app is a place your corporate data can land, be shared publicly, or be reached by an OAuth token nobody reviewed. Defender for Cloud Apps is the cloud access security broker (CASB) that makes that surface visible — over **31,000** apps in the catalog, each scored on **more than 90 risk factors** — and then lets you act on it: sanction, block, connect, inspect, and control sessions in real time. Because it is part of Microsoft Defender XDR, a risky download in Salesforce lands in the same incident queue as the phish that started it.
 
+## Overview video
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/ZW4R5aT1Hxc" title="Microsoft Mechanics: Microsoft Cloud App Security Updates" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption"><strong>▶ Watch — Cloud app discovery, app connectors &amp; session control</strong><br>Microsoft Mechanics · 13:50 — A tour of the CASB capabilities this lab configures (the service is now Microsoft Defender for Cloud Apps): Shadow IT discovery from firewall logs, sanctioning and blocking apps, API connectors for deep visibility, file policies, and real-time session control.</p>
+
 ## Introduction
 
 **Microsoft Defender for Cloud Apps** protects software-as-a-service applications across four capability areas: classic **CASB** functions (Shadow IT discovery, information protection, compliance assessment), **SaaS Security Posture Management (SSPM)**, **advanced threat protection** as part of Microsoft Defender XDR, and **app-to-app protection** for OAuth-enabled apps. Management lives in the **Microsoft Defender portal** at [security.microsoft.com](https://security.microsoft.com) under **Cloud apps** — the classic standalone portal was converged into the Defender portal.

@@ -26,6 +26,13 @@ description: >-
 
 Every other control you deploy sits *inside* Azure Resource Manager. An attacker who reaches the management layer doesn't need to break your network — they can assign themselves a role, disable antimalware, run a script through a VM extension, or list every key vault secret with a documented API call. Because the cloud management layer is connected to all your cloud resources, Microsoft recommends security operations teams **monitor the resource management layer closely** — and this plan is the detection built for exactly that.
 
+## Overview video
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/LW8tGt9GvGg" title="Microsoft Mechanics: Management Groups, Policy, and Blueprints in Azure Governance" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption"><strong>▶ Watch — Management groups, policy, and the Azure management layer</strong><br>Microsoft Mechanics · 14:36 — How the Resource Manager control plane is organised — management groups, subscriptions, role assignments, and policy — which is the hierarchy you enable this plan across and the surface every Defender for Resource Manager alert describes.</p>
+
 ## Introduction
 
 **Microsoft Defender for Resource Manager** automatically monitors the resource management operations in your organization, whether they're performed through the **Azure portal, Azure REST APIs, Azure CLI, or other Azure programmatic clients**. Defender for Cloud runs advanced security analytics over those operations, detects threats, and alerts you about suspicious activity.

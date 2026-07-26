@@ -26,6 +26,13 @@ description: >-
 
 A generative AI application is an internet-reachable endpoint that accepts free-form natural language, holds credentials to your data, and can be talked into misbehaving. None of your existing controls read prompts. Defender for Cloud's threat protection for AI services **identifies threats to generative AI applications and agents in real time**, working with [Azure AI Content Safety Prompt Shields](https://learn.microsoft.com/azure/ai-services/content-safety/concepts/jailbreak-detection) and Microsoft threat intelligence to alert on **data leakage, data poisoning, jailbreak, credential theft, and more**.
 
+## Overview video
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/8CXaXG_LgRQ" title="Microsoft Mechanics: Microsoft Defender for AI apps and agents" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption"><strong>▶ Watch — Microsoft Defender for AI apps and agents</strong><br>Microsoft Mechanics · 15:00 — Prompt injection and jailbreak attempts against a real AI application, the AI bill of materials that posture management builds, and how AI alerts land in the Defender portal as full-scope incidents — the whole shape of this lab.</p>
+
 ## Introduction
 
 The plan has two halves. **AI threat protection** (the *AI services* plan) provides runtime detection over prompts and model responses. **AI security posture management** (part of **Defender CSPM**) discovers your generative AI Bill of Materials and reduces risk before an attack. Threat protection for AI services integrates with **Defender XDR**, so security teams can centralize AI workload alerts in the Defender portal and correlate them into full-scope incidents.

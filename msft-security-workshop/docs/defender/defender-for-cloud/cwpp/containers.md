@@ -26,6 +26,13 @@ description: >-
 
 A container estate fails differently from a VM estate. The vulnerable thing is an **image** that may be running in fifty places and rebuilt tomorrow. The compromised thing is a **pod** that lives for four minutes and leaves no disk to forensicate. The privilege escalation happens through the **Kubernetes API**, not through a local admin account. Defender for Containers is built for that shape: agentless scanning of images and nodes, agentless analysis of control-plane audit logs, an in-cluster sensor for runtime detection, and admission control to stop the next bad deployment before it schedules.
 
+## Overview video
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/CnqmC-CQs48" title="Microsoft Mechanics: Secure containers from code to runtime with Microsoft Defender" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption"><strong>▶ Watch — Secure containers from code to runtime</strong><br>Microsoft Mechanics · 9:34 — Registry and image vulnerability scanning, Kubernetes control-plane detections, runtime threat protection from the in-cluster sensor, and closing the loop back to the developer who owns the image — the full arc of this lab.</p>
+
 ## Introduction
 
 **Microsoft Defender for Containers** is a cloud-native solution that enhances, monitors, and maintains the security of containerized assets — Kubernetes clusters, nodes, workloads, registries, and images — across multicloud and on-premises environments. It covers five core domains:
