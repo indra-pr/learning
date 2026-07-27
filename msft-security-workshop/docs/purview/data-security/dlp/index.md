@@ -14,9 +14,9 @@ description: >-
 
 | Level | Audience | Estimated time | What you'll build |
 |---|---|---|---|
-| 200 · Intermediate | Security / Compliance administrator | ~4.5–6 hrs (all 7 surfaces) | A DLP policy that detects credit-card data and warns/blocks external sharing (in simulation mode), then confirm it fires |
+| 200 · Intermediate | Security / Compliance administrator | ~6.5–8 hrs (all 10 surfaces) | A DLP policy that detects credit-card data and warns/blocks external sharing (in simulation mode), then confirm it fires |
 
-!!! info "Complexity: Medium · Est. time: ~4.5–6 hrs total (all 7 surfaces); ~45 min for the first policy"
+!!! info "Complexity: Medium · Est. time: ~6.5–8 hrs total (all 10 surfaces); ~45 min for the first policy"
     A first Microsoft 365 DLP policy in **simulation mode** is quick (~45 min). Adding endpoint DLP (device onboarding), custom sensitive information types, or Adaptive Protection pushes it to **High**. This lab keeps it simple and safe: **simulation mode first**.
 
 ## Why this matters
@@ -130,6 +130,8 @@ By the end of this lab you will:
 - [x] Configure **Endpoint DLP** across USB, print, clipboard, browser/cloud, IM, webmail, and GenAI
 - [x] Extend DLP to **on-premises repositories**, **non-Microsoft cloud apps**, **Teams**, and **Microsoft 365 Copilot**
 - [x] Protect **inline web traffic** — block sensitive uploads to unmanaged cloud & **GenAI** apps (network + Edge for Business)
+- [x] Limit downloads from **unmanaged / BYOD devices** and control **line-of-business app exports**
+- [x] Route DLP alerts to your **SOC** (Defender XDR → Sentinel) and reconcile **offline** events
 
 ## Use cases covered
 
@@ -144,6 +146,9 @@ Each use case is one deployment surface, walked through as **preconfig → confi
 | 5 | **Teams** (chat & channel messages) | Block sensitive messages with policy tips | ~30 min |
 | 6 | **Microsoft 365 Copilot** | Exclude labeled content from Copilot processing | ~30 min |
 | 7 | **Inline web traffic** (unmanaged cloud & GenAI apps) | Network + Edge for Business inline protection (PAYG) | ~30–45 min |
+| 8 | **Unmanaged / BYOD devices** | Web-only access; block download, print, sync | ~45 min |
+| 9 | **Line-of-business app exports** | Restricted apps/app groups + auto-quarantine | ~45 min |
+| 10 | **SOC & SIEM telemetry** | Alerts → Defender XDR → Sentinel; offline reconciliation | ~30 min |
 
 ---
 
@@ -435,6 +440,8 @@ Keep it in **simulation** first, then enforce.
 1. On an onboarded device, sign in as a test user and try a **Restricted**-labeled file: copy it to a **USB** drive (or print it, or upload it to a personal-cloud domain).
 2. Confirm the **policy tip** / block appears per your rule.
 3. In **Data Loss Prevention → Activity explorer**, filter for the device and confirm the **endpoint event** (device, file, label/SIT, action).
+4. **Offline enforcement:** disconnect the device from the network, repeat a blocked action, and confirm enforcement still applies. Reconnect and confirm the event **syncs** to Activity explorer with its original timestamp.
+5. **Evasion resistance:** rename the file (or change its extension) and repeat — detection should still match on content/label.
 
 !!! tip "Detection follows the file"
     Endpoint DLP classifies by **content and sensitivity label**, not by file name — so **renaming** a file or changing its extension doesn't evade a rule, and enforcement keeps working **offline** (events sync when the device reconnects).
@@ -581,11 +588,110 @@ Publish the **sensitivity labels** you want to gate on (for example *Highly Conf
 
 ---
 
+## Use case 8 — Unmanaged / BYOD device access (limit downloads)
+
+*Let a contractor on a personal laptop **read** a Confidential proposal in the browser but not **download, print, or sync** it — and keep it encrypted if download is permitted.*
+
+### Preconfig
+
+- **SharePoint Administrator** (or Global Administrator) and **Microsoft Entra Conditional Access** available — the SharePoint/OneDrive control relies on **app-enforced restrictions**.
+- Decide the scope: **organization-wide**, **per-site**, or **by sensitivity label** (a site-level setting must be at least as restrictive as the org-level one).
+- Publish the **sensitivity labels** you want to gate on (see the [Information Protection lab](../information-protection/index.md)).
+
+### Configure
+
+=== "SharePoint / OneDrive access control"
+
+    1. **SharePoint admin center → Policies → Access control → Unmanaged devices**.
+    2. Choose **Allow limited, web-only access** (view in browser; no download, print, or sync) or **Block access**. This creates/uses the matching **Conditional Access** policy with app-enforced restrictions.
+    3. For a single site, scope it with PowerShell:
+
+    ```powershell
+    # Limit an individual site to web-only access from unmanaged devices.
+    Set-SPOSite -Identity https://contoso.sharepoint.com/sites/proposals `
+        -ConditionalAccessPolicy AllowLimitedAccess
+
+    # Or block downloads from the site entirely (users can still view in the browser).
+    Set-SPOSite -Identity https://contoso.sharepoint.com/sites/proposals `
+        -BlockDownloadPolicy $true
+    ```
+
+=== "Sensitivity label (container)"
+
+    On a label used for **groups & sites**, set **Access from unmanaged devices** so the restriction follows the label rather than a hard-coded site list.
+
+=== "Session control (Defender for Cloud Apps)"
+
+    Use **Conditional Access App Control** to create a **session policy** that blocks **download** when the file carries a given **sensitivity label** (optionally with **content inspection** to match SITs in-session).
+
+!!! tip "Keep protection on files that *are* downloaded"
+    Where download must be allowed, use a label that **encrypts** the file so protection travels with it — SharePoint can also be configured to [extend permissions to downloaded documents](https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-extend-permissions).
+
+### Validate
+
+1. From an **unmanaged** (non-compliant, non-joined) device, open the site in a browser — confirm you can **view** but that **download, print, and sync** are blocked.
+2. From a **managed/compliant** device, confirm normal access still works.
+3. If download is allowed with an encrypting label, confirm the downloaded file **stays encrypted** and an unauthorized user is **denied**.
+
+---
+
+## Use case 9 — Line-of-business app exports (restricted apps & auto-quarantine)
+
+*A user exports a customer dataset from an ERP/CRM desktop client — stop that export from reaching USB, print, or a personal-cloud sync folder, and quarantine it if a sync app grabs it.*
+
+### Preconfig
+
+Onboarded devices (see [Use case 2](#use-case-2-endpoint-dlp-devices)). Identify the **application executables** involved and where exports are written.
+
+### Configure
+
+1. **Data Loss Prevention → Endpoint DLP settings → Restricted apps and app groups**:
+    - Add the app executables to the **Restricted apps** list and choose what happens when they **access a DLP-protected item**: *Audit only*, *Block with override*, or *Block*.
+    - Or build a **restricted app group** to apply per-activity rules (*copy to clipboard*, *copy to USB*, *copy to network share*, *print*). Group settings **override** the restricted-apps list.
+2. **Auto-quarantine** — add a **cloud sync app** to the restricted list with auto-quarantine so a protected item is moved to an admin-configured folder, optionally leaving a `.txt` placeholder that tells the user where it went.
+3. In the DLP policy, on the **Devices** location, use the action **Audit or restrict activities on devices** and enable *Access by restricted apps* / *File activities for apps in restricted app groups*.
+4. For export formats DLP can't parse, pair the **Document could not be scanned** condition with **Apply restrictions to only unsupported file extensions**.
+
+### Validate
+
+1. Export a synthetic sensitive dataset from the app, then attempt to open/copy it with a **restricted app** — confirm the audit/block behaves as configured.
+2. Trigger **auto-quarantine** with the sync app — confirm the file moves to the quarantine folder and the placeholder appears.
+3. Confirm the activity appears in **Activity explorer** with the app, file, and action.
+
+!!! note "Archives and unsupported formats"
+    On-device inspection **inside** archives (ZIP) is limited. Use the **unsupported file extension** controls above to restrict what DLP can't open, and rely on **label/encryption persistence** for protection that travels with the file.
+
+---
+
+## Use case 10 — SOC & SIEM telemetry (Defender XDR → Sentinel)
+
+*Make every DLP match land in the SOC queue with the fields analysts need — and prove that events created while a device was offline still arrive.*
+
+### Preconfig
+
+At least one DLP policy generating matches, a **Microsoft Sentinel** workspace, and permissions to view the **DLP alerts dashboard** (*Manage alerts* + *DLP Compliance Management*).
+
+### Configure
+
+1. In each DLP rule, turn on **alerts** (and, where licensed, **aggregated/threshold-based** alerts) and set a **severity**.
+2. Review matches in **Data Loss Prevention → Alerts**; alerts also surface in **Microsoft Defender XDR**.
+3. Stream to **Microsoft Sentinel** with the **Microsoft Defender XDR** connector (and the **Office 365 Management Activity API** for raw audit data) — see the [Sentinel module](../../../sentinel/index.md).
+4. Optionally route to ticketing/SOAR with **Power Automate** or the **[Microsoft Graph security API](https://learn.microsoft.com/graph/api/resources/security-api-overview)**.
+
+### Validate
+
+1. Trigger a match and confirm the alert appears in **DLP → Alerts** and in **Defender XDR**.
+2. Confirm it reaches **Sentinel** carrying the fields analysts need: **user, policy/rule, matched SIT or label, location/app, action taken, severity**, and **device** for endpoint events.
+3. **Offline reconciliation:** perform an endpoint action while the device is offline, reconnect, and confirm the event flows through to the SOC with its **original timestamp** preserved.
+
+---
+
 ## Across all surfaces
 
 - **Detection** — the same [detection methods](#how-dlp-detects-sensitive-data) (labels, SITs, EDM, fingerprinting, OCR, regex, keyword dictionaries) work on every location above.
 - **Keep protection when data leaves** — pair DLP with **sensitivity labels + encryption (IRM)** so protection travels with the file; build these in the **[Information Protection lab](../information-protection/index.md)**.
-- **Get alerts to your SOC** — DLP alerts flow into **Microsoft Defender XDR** and can stream to **Microsoft Sentinel** — see the **[Sentinel module](../../../sentinel/index.md)**.
+- **Prove it proportionally** — test every surface with all four tiers (**Public → Internal → Confidential → Restricted**) so you can show enforcement escalating with classification.
+- **Get alerts to your SOC** — see **[Use case 10](#use-case-10-soc-siem-telemetry-defender-xdr-sentinel)**.
 
 ## Extensibility
 
