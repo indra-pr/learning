@@ -6,6 +6,7 @@ Each top-level folder is one item, served at `https://indra-pr.github.io/learnin
 | Folder | Live URL | Type |
 |---|---|---|
 | [`msft-security-workshop/`](msft-security-workshop/) | https://indra-pr.github.io/learning/msft-security-workshop/ | MkDocs (Material) site |
+| [`msft-security-artex/`](msft-security-artex/) | https://indra-pr.github.io/learning/msft-security-artex/ | Static HTML app (no build step) |
 
 `msft-security-workshop/` was moved here from the `indra-pr/msft-security-workshop` repo with its full commit history.
 

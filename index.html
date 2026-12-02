@@ -29,6 +29,7 @@
     .card:hover, .card:focus-visible { transform: translateY(-3px); border-color: var(--accent);
             box-shadow: 0 10px 28px rgba(0, 0, 0, .10); outline: none; }
     .card svg { width: 34px; height: 34px; fill: var(--accent); }
+    .card svg .ln { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
     .card h2 { margin: 0; font-size: 1.15rem; color: var(--accent); }
     .card p { margin: 0; color: var(--muted); font-size: .95rem; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
@@ -48,6 +49,12 @@
         <h2>Microsoft Security Workshop</h2>
         <p>Beginner-friendly, workshop-style labs for the Microsoft Security product family, from "what is this?" to "I configured it and verified it works". Grounded in Microsoft Learn.</p>
         <div class="tags"><span>Purview</span><span>Entra</span><span>Intune</span><span>Defender</span><span>Sentinel</span><span>Security Copilot</span><span>Agent 365</span></div>
+      </a>
+      <a class="card" href="msft-security-artex/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ln" d="M17.8 8.3a6.5 6.5 0 1 0 1.1 5.9"/><path class="ln" d="M19.4 5.2v4.3h-4.3"/><circle cx="12" cy="12" r="2.2"/></svg>
+        <h2>ARTEX, decoded</h2>
+        <p>An interactive explainer on ARTEX and agentic AI attacks: how an AI agent runs an intrusion at machine speed, how to spot it, and how Microsoft Security can help. Built from public sources, in seven languages.</p>
+        <div class="tags"><span>Agentic AI threats</span><span>Simulation</span><span>Defender XDR</span><span>Sentinel</span><span>Entra</span><span>Security Copilot</span><span>EN · ID · TH · VN · JP · CH · KR</span></div>
       </a>
     </div>
 

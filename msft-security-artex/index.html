@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>ARTEX, decoded · Agentic attacks and how Microsoft Security helps</title>
+  <meta name="description" content="A personal learning project: what ARTEX is, how an AI agent runs an intrusion at machine speed, how to spot it, and how Microsoft Security can help. Built from public sources only.">
+  <link rel="canonical" href="https://indra-pr.github.io/learning/msft-security-artex/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ARTEX, decoded">
+  <meta property="og:description" content="How an AI agent runs an intrusion at machine speed, how to spot it, and how Microsoft Security can help. A personal learning project built from public sources.">
+  <meta property="og:url" content="https://indra-pr.github.io/learning/msft-security-artex/">
+  <meta property="og:image" content="https://indra-pr.github.io/learning/msft-security-artex/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#7347b2">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script defer src="assets/js/icons.js"></script>
+  <script defer src="assets/js/worldmap.js"></script>
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/sim.js"></script>
+  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/js/motion.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="notice" role="note"><strong>Personal learning project.</strong> Not an official Microsoft publication, and Microsoft isn’t involved. <a href="#about">Read the disclaimer</a></div>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#overview" data-go="overview">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7347b2"/><stop offset=".55" stop-color="#b8338f"/><stop offset="1" stop-color="#eb483f"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mg)"/><path d="M22.6 11.3a8 8 0 1 0 1.4 7.3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M24.7 7.6v5.3h-5.3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.7" fill="#fff"/></svg>
+        <span><b>ARTEX, decoded</b><small>Agentic attacks · learning notes</small></span>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" id="t-overview" aria-controls="p-overview" data-tab="overview">Overview</button>
+        <button type="button" role="tab" id="t-agent" aria-controls="p-agent" data-tab="agent">Inside the agent</button>
+        <button type="button" role="tab" id="t-simulate" aria-controls="p-simulate" data-tab="simulate">Simulation</button>
+        <button type="button" role="tab" id="t-detect" aria-controls="p-detect" data-tab="detect">Detect &amp; hunt</button>
+        <button type="button" role="tab" id="t-defend" aria-controls="p-defend" data-tab="defend">Defend</button>
+        <button type="button" role="tab" id="t-agentic-soc" aria-controls="p-agentic-soc" data-tab="agentic-soc">Agentic SOC</button>
+        <button type="button" role="tab" id="t-action" aria-controls="p-action" data-tab="action">Your action</button>
+        <button type="button" role="tab" id="t-sources" aria-controls="p-sources" data-tab="sources">Sources</button>
+      </nav>
+      <button class="theme" type="button" data-r="theme" aria-label="Switch to dark theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <noscript><p class="note">This page is interactive and needs JavaScript for the timeline, the agent loop and the simulation. The sources are on <a href="https://github.com/indra-pr/learning/tree/main/msft-security-artex">GitHub</a>.</p></noscript>
+
+    <!-- OVERVIEW -->
+    <section class="panel" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Agentic offensive frameworks · as of 2 December 2026</p>
+          <h1><span class="grad-text">ARTEX</span>, decoded</h1>
+          <p class="lede">How an AI agent runs an intrusion at machine speed, how to spot it, and how Microsoft Security can help you stay ahead. Built from public sources only.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#simulate" data-go="simulate">▶ Run the simulation</a>
+            <a class="btn" href="#defend" data-go="defend">See the defences</a>
+            <a class="btn pc-btn" href="#agentic-soc" data-go="agentic-soc"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#fi-sparkle"/></svg>Agents vs agents: Microsoft Perception</a>
+          </div>
+        </div>
+        <figure class="art float">
+          <img src="assets/img/hero.webp" width="1440" height="810" fetchpriority="high" alt="Illustration: a swarm of small coral robot agents races towards a miniature city of servers and web apps, while blue shield agents and a human analyst at a glowing console coordinate the defence.">
+          <figcaption><a href="assets/img/original/hero.png" title="Original image with its Content Credentials (C2PA)">AI-generated illustration</a></figcaption>
+        </figure>
+      </div>
+
+      <h2>Three things to take away</h2>
+      <div class="g3" data-r="takeaways"></div>
+
+      <div class="callout">
+        <div class="big grad-text">Fast,<br>not new.</div>
+        <div>
+          <blockquote class="quote"><p>“Agentic Offensive Frameworks (AOFs) do not change the tactics, techniques, and procedures (TTPs) cyber threat actors use or the vulnerabilities they target. Instead, AOFs enable cyber threat actors to operate at a greater speed and scale.”</p><footer>CISA, 30 Nov 2026 <span data-cite="cisa"></span></footer></blockquote>
+          <p class="sub">The UK’s NCSC agrees: none of the weaknesses being exploited are new, and the agents’ tools give attackers no new capability. What changed is how quickly, persistently and cheaply they can be used. <span data-cite="ncsc"></span></p>
+          <a class="pc-link cm-x" href="#agentic-soc-cisa">CISA’s actions, mapped to Microsoft Perception →</a>
+        </div>
+      </div>
+
+      <h2>Machine speed, in numbers</h2>
+      <p class="sub">Each figure carries its source and date. Counts from different researchers measure different things, so don’t add them up.</p>
+      <div class="card tn" data-r="thennow"></div>
+      <div class="nums" data-r="numbers"></div>
+
+      <h2>Four months, from open-source tool to government alerts</h2>
+      <p class="sub">Press play, or select any event. Colours show what kind of event it is.</p>
+      <div class="card tl" data-r="timeline"></div>
+
+      <h2>Who is using it</h2>
+      <p class="sub">On 25 November Microsoft named six groups integrating ARTEX into their tooling. Microsoft names actors after weather: <b>Typhoon</b> means China, <b>Sleet</b> means North Korea, and <b>Storm-####</b> is a group still being tracked. <span data-cite="ms1125,naming"></span></p>
+            <div class="card amap" data-r="actor-map"></div>
+      <div class="g3" data-r="actors"></div>
+    </section>
+
+    <!-- INSIDE THE AGENT -->
+    <section class="panel" id="p-agent" role="tabpanel" aria-labelledby="t-agent" hidden>
+      <p class="eyebrow">How it works</p>
+      <h2 class="first">The agent is a loop, not a script</h2>
+      <p class="sub">ARTEX is a Go backend that coordinates several large language model agents, with a built-in web interface and a PostgreSQL store. It is primarily a web application penetration testing tool. Step through the loop: each step shows what happens and what a defender can see. <span data-cite="ms1125"></span></p>
+      <div class="card loopw" data-r="loop"></div>
+
+      <h2>Its toolbox</h2>
+      <p class="sub">The thirteen built-in tools define its core moves: network reconnaissance, web application mapping, web shell upload and browser-based attacks. Attackers commonly add exploitation and password-cracking tools. Nothing here is new. Select a tool to see what it is, how the agent uses it, and what you can see. <span data-cite="ms1125"></span></p>
+      <div class="tlegend" data-r="tools-legend"></div>
+      <div class="tflow" data-r="tools-flow"></div>
+      <div class="card tool-d" id="tool-d" data-r="tool-d" data-swap="h" aria-live="polite"></div>
+      <p class="note">By default ARTEX doesn’t try to hide. When blocked, operators rotate through VPN, proxy and Tor infrastructure. Alerts shown are ones Microsoft lists for ARTEX-related activity; pairing them with a tool is illustrative, and they can also fire on unrelated activity. <span data-cite="ms1125"></span></p>
+
+      <h2 id="doors">Three doors in</h2>
+      <p class="sub">The FBI notes that ARTEX excels at peripheral systems that get less attention than flagship apps: partner and supplier portals, mobile backends, legacy services, and apps built in different business units. <span data-cite="fbi"></span></p>
+      <figure class="art">
+        <img src="assets/img/doors.webp" width="1440" height="810" loading="lazy" alt="Illustration: small coral robots approach three doors in a wall: a browser-shaped door with an upload tray, a keypad door tried by a stream of tiny keys, and an open box of code with a glowing key inside. Blue guards with shields stand by each door.">
+        <figcaption><a href="assets/img/original/doors.png" title="Original image with its Content Credentials (C2PA)">AI-generated illustration</a></figcaption>
+      </figure>
+      <div class="g3 doors" data-r="doors"></div>
+
+      <h2>One kill chain, compressed</h2>
+      <p class="sub">Microsoft maps ARTEX activity to 30 MITRE ATT&amp;CK techniques, all familiar. Select a stage to see what the agent does, example Microsoft detections, and the controls that help. <span data-cite="ms1125"></span></p>
+      <div class="chain-wrap"><div class="chain-h"><span class="chain-k">MITRE ATT&amp;CK<sup>®</sup> tactics</span><span>Select a tactic to see the techniques</span></div><div class="chain" data-r="chain" role="group" aria-label="MITRE ATT&amp;CK tactics in the ARTEX kill chain"></div></div>
+      <div class="card chain-d" data-r="chain-d" data-swap="h" aria-live="polite"></div>
+    </section>
+
+    <!-- SIMULATION -->
+    <section class="panel" id="p-simulate" role="tabpanel" aria-labelledby="t-simulate" hidden>
+      <p class="eyebrow">Try it</p>
+      <h2 class="first">Run an agent against a fictional organisation</h2>
+      <p class="sub">A simplified model of the ARTEX loop. The planner releases numbered jobs when the facts they need exist, three workers run them, and every finished job wakes the planner. Turn defences on and off, then run it again to see which ones cut which branches.</p>
+      <p class="note">Purely illustrative: fictional organisations, generic job types and made-up timings, shaped by public reporting. It isn’t a reproduction of any real intrusion, and it contains no attack instructions.</p>
+
+      <div class="card sim" id="sim">
+        <div class="sim-step sim-head">
+          <h4 class="sim-lab" id="sim-l1"><span class="sn" aria-hidden="true">1</span>Choose how the agent gets in</h4>
+          <div class="sim-pick">
+            <div>
+              <div class="seg" data-sim="scn" role="group" aria-labelledby="sim-l1"></div>
+              <p class="small muted hint">Each option is one of the <a href="#agent-doors">three doors in</a>, played out against a fictional organisation.</p>
+            </div>
+            <div>
+              <p class="scn-door" data-sim="door"></p>
+              <p class="brief" data-sim="brief"></p>
+              <p class="small">Agent’s goal: <span class="goal" data-sim="goal"></span></p>
+            </div>
+          </div>
+        </div>
+        <div class="sim-step sim-defs">
+          <div class="row"><h4 class="sim-lab" id="sim-l2"><span class="sn" aria-hidden="true">2</span>Choose your defences</h4><span class="small muted">Start from</span><span data-sim="presets" class="chips"></span></div>
+          <div class="chips" data-sim="defs" role="group" aria-labelledby="sim-l2"></div>
+          <p class="small muted">Select a defence to turn it on or off. Hover or long-press one to see what it covers. Changing defences resets the run.</p>
+        </div>
+        <div class="sim-step sim-ctl">
+          <h4 class="sim-lab" id="sim-l3"><span class="sn" aria-hidden="true">3</span>Run the agent</h4>
+          <button type="button" class="btn primary" data-sim="run" aria-pressed="false">▶ Run</button>
+          <button type="button" class="btn" data-sim="step">Step 10 min</button>
+          <button type="button" class="btn" data-sim="reset">Reset</button>
+          <span class="small muted sim-sp" id="sim-sp">Speed</span>
+          <div class="seg" data-sim="speed" role="group" aria-labelledby="sim-sp"></div>
+          <span class="clock" data-sim="clock" aria-live="off">T+00:00</span>
+        </div>
+        <div class="sim-grid">
+          <div>
+            <div class="swipe"><svg class="sim-map" data-sim="map" viewBox="0 0 720 400" role="img" aria-label="Network map of the fictional organisation. Coral means attacker reach, grey dotted means a dead end, blue means blocked or contained, violet means a decoy."></svg></div>
+            <p class="swipe-hint">Swipe sideways to see the whole map.</p>
+            <div class="legend"><span class="k-atk">Attacker reach</span><span class="muted">Dead end</span><span class="k-intel">Blocked or contained</span><span class="k-tool">Decoy</span></div>
+          </div>
+          <div class="sim-side">
+            <div><h4>Workers</h4><div data-sim="workers"></div></div>
+            <div><h4>Planner queue</h4><ol class="queue" data-sim="queue"></ol></div>
+            <div class="stats" data-sim="stats"></div>
+          </div>
+        </div>
+        <div data-sim="result" class="result" role="status" data-reveal hidden></div>
+        <div class="sim-bottom">
+          <div><h4>Agent and defender log</h4><ol class="log" data-sim="log"></ol></div>
+          <div><h4>One goal becomes a tree of jobs</h4><div class="tree" data-sim="tree"></div></div>
+        </div>
+      </div>
+
+      <h2>What the runs tend to show</h2>
+      <div class="g3">
+        <div class="card"><h3>Agents go where you watch least</h3><p>In the web scenario the main site is protected; the forgotten portal isn’t. Exposure management removes the easiest door before the scan finds it.</p></div>
+        <div class="card"><h3>Automation needs signals</h3><p>Attack disruption can only act on alerts that exist. Turn on containment with no detection sources and watch it wait.</p></div>
+        <div class="card"><h3>Clean up completely</h3><p>Partial clean-ups were re-compromised within hours, and some agents recreated accounts as soon as they were deleted. Remove every way back in. <span data-cite="csapr"></span></p></div>
+      </div>
+
+      <h2 id="simulate-disruption">Watch Defender disrupt human-operated ransomware</h2>
+      <p class="sub">ARTEX squeezes an intrusion into minutes, so the response has to run at the same speed. Automatic attack disruption joins signals from across Microsoft Defender into one incident, identifies the attacker’s assets and the likely next moves, then contains every compromised asset at once. Play the same attack with and without it. <span data-cite="aad,humor"></span> <a class="pc-link" href="#defend-contain">Part of the Contain at machine speed layer →</a></p>
+      <p class="note">Illustrative: a fictional organisation and a simplified attack path, shaped by how Microsoft Learn describes human-operated ransomware and automatic attack disruption. Signal names are generic and the sequence is simplified. <span data-cite="humorXdr"></span></p>
+      <div class="card dis" data-r="disruption"></div>
+      <h2>What the disruption run shows</h2>
+      <div class="g3">
+        <div class="card"><h3>One incident, not eight alerts</h3><p>Attack disruption judges the whole attack, not a single indicator. Signals from email, endpoints and identities became one high-confidence incident. <span data-cite="aad"></span></p></div>
+        <div class="card"><h3>It acts on the next move</h3><p>Predictive shielding uses your exposure graph, threat intelligence and past incidents to protect the likely next targets before the attacker gets there. Parts of it are in preview. <span data-cite="predShield,mdeNew"></span></p></div>
+        <div class="card"><h3>Fast, with people in control</h3><p>Defender keeps detector precision at 99% or higher for containment actions. Every action can be undone, critical assets can be excluded, and the SOC takes over from there. <span data-cite="aad,disrupt"></span></p></div>
+      </div>
+    </section>
+
+    <!-- DETECT -->
+    <section class="panel" id="p-detect" role="tabpanel" aria-labelledby="t-detect" hidden>
+      <p class="eyebrow">Spot it</p>
+      <h2 class="first">Tell-tale signs of an agent at work</h2>
+      <p class="sub">The most reliable and durable signal is behaviour. IP addresses and user agents change; the rhythm of a machine working through a target doesn’t. Today’s frameworks are noisy: they trade stealth for speed. <span data-cite="ms1125,ncsc,ms1106"></span></p>
+      <div class="g4" data-r="signs"></div>
+
+      <h2>The defender’s clock against the agent’s</h2>
+      <div class="card clockw">
+        <div class="clock-chart">
+          <p class="sub">Move the slider to your typical time from first alert to containment. Coral markers are attacker milestones from public reporting; blue markers are one real defender’s timeline.</p>
+          <div data-r="clock"></div>
+        </div>
+        <aside class="clock-out" data-r="clock-out" aria-label="Your alert-to-containment time"></aside>
+      </div>
+
+      <h2>No telemetry, no detection</h2>
+      <p class="sub">Agents go where nobody is watching. An empty hunting result proves nothing if the logs were never collected. Tick what you already collect. <span data-cite="ms1125,cisa"></span></p>
+      <div class="g2">
+        <div class="card"><ul class="tele" data-r="tele"></ul></div>
+        <div class="card">
+          <h3>Coverage</h3>
+          <div class="meter"><span data-r="tele-meter"></span></div>
+          <p class="small muted" data-r="tele-out"></p>
+          <p>Keep logs long enough to investigate, and centralise them in a SIEM that attackers can’t tamper with. <span data-cite="cisa"></span></p>
+          <p>Microsoft Entra keeps sign-in and audit logs for 7 days on Entra ID Free and 30 days on P1 or P2. Microsoft Graph activity logs need P1 or P2 and aren’t kept at all unless you route them, for example to Microsoft Sentinel. <span data-cite="retention,graphlogs"></span></p>
+          <p class="note">The FBI advises preserving Entra sign-in and audit records, Microsoft Purview Audit records and SIEM data early, without delaying urgent containment while you wait for exports. <span data-cite="fbi"></span></p>
+        </div>
+      </div>
+
+      <h2>What Microsoft already detects</h2>
+      <p class="sub">Microsoft lists more than 120 alerts across its security products that relate to ARTEX activity. They can also fire on unrelated activity, so investigate before you attribute. Select a product to see the alert names as published. <span data-cite="ms1125"></span></p>
+      <div class="chips filters" data-r="det-filter" role="group" aria-label="Filter detections"></div>
+      <div class="card" data-r="detections" data-accordion></div>
+
+      <h2>Hunt for the behaviour, not the indicator</h2>
+      <p class="sub">Microsoft published six hunting queries for ARTEX activity. They are summarised here; get the query text from Microsoft’s post. Vet any indicator before you block on it: attacker infrastructure is reassigned quickly. Queries you can copy now are in the reference below. <span data-cite="ms1125,rl"></span></p>
+      <div class="g3" data-r="hunts"></div>
+
+      <h2 id="detect-reference">Reference for SOC and IAM teams</h2>
+      <p class="sub">Indicators to vet, the hunting queries Microsoft published, and behaviour hunts that keep working when attackers rotate IP addresses. Check each one against your own environment before you rely on it.</p>
+      <div class="ref" data-r="appendix"></div>
+    </section>
+
+    <!-- DEFEND -->
+    <section class="panel" id="p-defend" role="tabpanel" aria-labelledby="t-defend" hidden>
+      <p class="eyebrow">Stop it</p>
+      <div class="split">
+        <div>
+          <h2 class="first">Raise the cost of autonomy</h2>
+          <p class="principle">“The mitigations that matter most close exposure before scanning finds it, slow down bursts of requests, protect credentials and application secrets, and contain a compromise automatically.”</p>
+          <p class="small muted">Microsoft Threat Intelligence, 25 Nov 2026 <span data-cite="ms1125"></span></p>
+          <p class="sub">Microsoft Security is one way to put these principles to work. The principles come first; they are the same in CISA’s, the NCSC’s and the FBI’s guidance. <span data-cite="cisa,ncsc,fbi"></span> <a class="pc-link" href="#agentic-soc-cisa">CISA’s actions, mapped to Perception →</a></p>
+        </div>
+        <figure class="art">
+          <img src="assets/img/defend.webp" width="1440" height="810" loading="lazy" alt="Illustration: concentric translucent rings protect a glowing vault: radar dishes on the outside, gates that thin a flood of particles, identity badges, sentinel towers by servers, and blue defender agents, while a human analyst approves with a check mark.">
+          <figcaption><a href="assets/img/original/defend.png" title="Original image with its Content Credentials (C2PA)">AI-generated illustration</a></figcaption>
+        </figure>
+      </div>
+
+      <a class="pc-callout" href="#agentic-soc">
+        <span class="tile def" aria-hidden="true"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#fi-sparkle"/></svg></span>
+        <span><b>Fight agents with agents.</b> Microsoft Perception turns a threat report into exposure checks, detections and ranked fixes in one playbook, run by red, blue and green team agents while people approve what changes.</span>
+        <span class="pc-go">See it work →</span>
+      </a>
+
+      <h2>Twelve layers, mapped to the kill chain</h2>
+      <p class="sub">The same MITRE ATT&amp;CK tactics as the kill chain. Pick one to see which layers help against it. Each product links to Microsoft Learn; check licensing and preview status there for your tenant.</p>
+      <div class="chain-wrap"><div class="chain-h"><span class="chain-k">MITRE ATT&amp;CK<sup>®</sup> tactics</span><span>Select a tactic to filter the layers</span></div><div class="chain" data-r="stage-filter" role="group" aria-label="Filter layers by MITRE ATT&amp;CK tactic"></div></div>
+      <p class="stage-status" data-r="stage-status" aria-live="polite"></p>
+      <div class="layers" data-r="layers"></div>
+
+      <h2>Lock down the app-identity lifecycle</h2>
+      <p class="sub">The quiet path into a cloud tenant runs through applications. Govern each step, and know the signal that tells you a step was abused. <span data-cite="ms1125,ms1021,fbi"></span></p>
+      <div class="lifecycle">
+        <div class="lc"><div class="lch"><span class="tile sm prod" aria-hidden="true"><img class="pi" src="assets/img/products/app-registrations.svg" alt="" width="24" height="24"></span><span class="lcs" aria-hidden="true">01</span></div><div class="lcn"><span class="sr-only">Step 1: </span>App registrations</div><h3>Register</h3><p>Restrict who can register apps. Every app has a named owner.</p><p class="sig">Signal: new apps and service principals in Entra audit logs</p></div>
+        <div class="lc"><div class="lch"><span class="tile sm def" aria-hidden="true"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#fi-key_multiple"/></svg></span><span class="lcs" aria-hidden="true">02</span></div><div class="lcn"><span class="sr-only">Step 2: </span>App credentials</div><h3>Credentials</h3><p>App management policies block or time-limit secrets. Prefer managed identities, certificates or federation.</p><p class="sig">Signal: credentials added to an app</p></div>
+        <div class="lc"><div class="lch"><span class="tile sm prod" aria-hidden="true"><img class="pi" src="assets/img/products/enterprise-apps.svg" alt="" width="24" height="24"></span><span class="lcs" aria-hidden="true">03</span></div><div class="lcn"><span class="sr-only">Step 3: </span>Enterprise apps</div><h3>Consent</h3><p>Least-privilege Graph and Azure permissions. Review vendor apps by app ID, not display name.</p><p class="sig">Signal: high-privilege role grants</p></div>
+        <div class="lc"><div class="lch"><span class="tile sm prod" aria-hidden="true"><img class="pi" src="assets/img/products/conditional-access.svg" alt="" width="24" height="24"></span><span class="lcs" aria-hidden="true">04</span></div><div class="lcn"><span class="sr-only">Step 4: </span>Conditional Access</div><h3>Sign-in</h3><p>Conditional Access for workload identities blocks your single-tenant apps by location or risk.</p><p class="sig">Signal: risky workload identities; many service principal sign-ins from one IP</p></div>
+        <div class="lc"><div class="lch"><span class="tile sm def" aria-hidden="true"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#fi-organization"/></svg></span><span class="lcs" aria-hidden="true">05</span></div><div class="lcn"><span class="sr-only">Step 5: </span>Graph activity logs</div><h3>Activity</h3><p>Microsoft Graph activity logs show exactly what an app did.</p><p class="sig">Signal: unusual Graph activity alerts</p></div>
+        <div class="lc"><div class="lch"><span class="tile sm def" aria-hidden="true"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#fi-clipboard_task"/></svg></span><span class="lcs" aria-hidden="true">06</span></div><div class="lcn"><span class="sr-only">Step 6: </span>Your runbook</div><h3>Respond</h3><p>Contain, preserve evidence, then remove unauthorised credentials and grants. Don’t delete the enterprise app first.</p><p class="sig">Signal: your runbook, rehearsed</p></div>
+      </div>
+      <p class="note"><b>Know the boundary:</b> Conditional Access for workload identities covers single-tenant service principals registered in your tenant. Multi-tenant vendor apps and managed identities are out of its scope, so govern them through permissions, consent, monitoring and vendor due diligence.</p>
+
+      <div class="split mt2">
+        <figure class="art">
+          <img src="assets/img/deception.webp" width="900" height="900" loading="lazy" alt="Illustration: coral robots chase shiny decoy treasure chests and golden keys through a glass maze, while the real vault stays hidden behind frosted glass and a blue sentinel watches from above.">
+          <figcaption><a href="assets/img/original/deception.png" title="Original image with its Content Credentials (C2PA)">AI-generated illustration</a></figcaption>
+        </figure>
+        <div>
+          <h2>Deception: turn speed against the agent</h2>
+          <p class="sub">An agent pursues everything it finds. That is exactly what makes deception work. <span data-cite="ms1125,ms1106,csa"></span></p>
+          <div class="g2">
+            <div class="card"><h3>Honeypots and decoys</h3><p>Attractive but worthless targets: fake admin accounts, file shares and apps.</p></div>
+            <div class="card"><h3>Honeytokens</h3><p>Planted credentials, canary cloud keys and fake AI service keys. Any use is a high-confidence alert.</p></div>
+            <div class="card"><h3>Tarpits</h3><p>Slow, endless responses that burn the agent’s time and budget.</p></div>
+            <div class="card"><h3>Fake wins</h3><p>Convincing “objective complete” evidence, so the agent stops on a false success.</p></div>
+          </div>
+          <p class="note">In Microsoft’s testing, these controls reduced the attack traffic reaching real assets and produced high-confidence, attribution-quality signal. The CSA paper reports that routing ARTEX to an isolated shadow copy cut successful compromises from 50% to 0%. <span data-cite="ms1125,csa"></span></p>
+        </div>
+      </div>
+
+      <h2>Your own AI is an attack surface too</h2>
+      <div class="g3">
+        <div class="card"><h3>Treat AI keys as tier 0</h3><p>AI gateways and model keys concentrate access. Prefer workload identity federation to API keys, and disable local authentication so AI services accept Microsoft Entra ID only. <span data-cite="csa,ms1125"></span></p></div>
+        <div class="card"><h3>Watch usage and spend</h3><p>Agents hunt for AI service credentials. Monitor AI usage and billing for misuse; Defender for Cloud’s AI threat protection includes a “Suspected wallet attack – volume anomaly” alert. <span data-cite="csa,ms1125"></span></p></div>
+        <div class="card"><h3>Don’t let attackers fool your AI</h3><p>Operators plant markers that tell a defender’s AI the activity is an authorised test. Keep a register of approved tests and check every claimed authorisation against it. <span data-cite="csapr,csa"></span></p></div>
+      </div>
+    </section>
+
+    <!-- AGENTIC SOC: Microsoft Perception against ARTEX -->
+    <section class="panel pc" id="p-agentic-soc" role="tabpanel" aria-labelledby="t-agentic-soc" hidden>
+      <div class="pc-hero">
+        <p class="eyebrow">Fight back</p>
+        <h2 class="first">Agents against agents: Microsoft Perception</h2>
+        <div class="pc-intro">
+          <div>
+            <p class="lede">ARTEX turns one goal into a team of AI agents working at machine speed. Microsoft Perception gives defenders a team of their own: red, blue and green team agents that run security workflows end to end, while people approve the actions that matter. <span data-cite="ms1117,percLearn"></span></p>
+            <div class="hero-cta">
+              <a class="btn primary" href="#agentic-soc" data-jump="agentic-soc-run">▶ Run the playbook</a>
+              <a class="btn" href="#agentic-soc" data-jump="agentic-soc-team">Meet the agents</a>
+            </div>
+          </div>
+          <ul class="pc-points">
+            <li><b>From report to plan in one run.</b> A threat article goes in; exposure, detections and ranked fixes come out. <span data-cite="ms1129"></span></li>
+            <li><b>Thinks like the attacker.</b> A red team agent looks for the paths an agent would take, before it does. <span data-cite="percCats"></span></li>
+            <li><b>People stay in control.</b> Approve or reject agent actions, stop a session, or give it different guidance. <span data-cite="percLearn"></span></li>
+            <li><b>Lines up with CISA’s guidance.</b> Perception’s agents have a role in 8 of the 10 actions CISA urged on 30 November. <a href="#agentic-soc" data-jump="agentic-soc-cisa">See the mapping</a> <span data-cite="cisa"></span></li>
+          </ul>
+        </div>
+      </div>
+      <figure class="pc-vid" data-r="pc-video"></figure>
+      <div class="pc-orbits" data-r="pc-orbits"></div>
+      <div class="card pc-vs" data-r="pc-vs"></div>
+
+      <h2 id="agentic-soc-cisa">CISA’s actions, mapped to Perception</h2>
+      <p class="sub">On 30 November CISA urged organisations to reduce exposure, enhance detection and practise incident response against Agentic Offensive Frameworks (AOFs) such as ARTEX. Here is where Perception’s agents and playbooks take on that work, and what the rest of Microsoft Security covers. <span data-cite="cisa"></span></p>
+      <div class="cm" data-r="pc-cisa"></div>
+
+      <h2 id="agentic-soc-run">One article in, a plan out</h2>
+      <p class="sub">“A good threat article tells you what the attacker does. It can’t tell you whether you’re exposed or what to fix first and closing that gap is usually days of analyst work.” Microsoft ran the <b>Protect against a threat</b> playbook on two ARTEX reports. Pick one and start the session to replay what each agent found. <span data-cite="ms1129,percPlay"></span></p>
+      <div class="pa" data-r="pc-app"></div>
+      <p class="note"><b>Illustration, not a screenshot.</b> The window is drawn for this site; the findings are the ones Microsoft published for runs in its internal simulation environment, a typical enterprise set-up rather than a production deployment. See the real screens in <a href="https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/" target="_blank" rel="noopener">Microsoft’s walkthrough</a>. <span data-cite="ms1129"></span></p>
+
+      <h2 id="agentic-soc-team">Meet the agent team</h2>
+      <p class="sub">Perception groups its agents like a security team: red agents expose weaknesses before attackers exploit them, blue agents detect, triage and investigate, and green agents remediate and harden. Search or filter by team, then select View details to see where each agent meets ARTEX. <span data-cite="percLearn,percCats"></span></p>
+      <div class="pt" data-r="pc-team"></div>
+
+      <h2 id="agentic-soc-when">Which playbook, when</h2>
+      <p class="sub">Playbooks are reusable workflows. Each one names the agents it runs and the input it needs; all of them can be run by hand, and some can be triggered by automation rules. Pick what ARTEX is doing to narrow the list, then select a playbook. <span data-cite="percPlay"></span></p>
+      <div class="pw" data-r="pc-when"></div>
+
+      <h2>Ask Perception about ARTEX</h2>
+      <p class="sub">Microsoft published two prompts for Perception in the Defender portal. Copy one and adapt it to your environment. <span data-cite="ms1125"></span></p>
+      <div class="g2" data-r="pc-prompts"></div>
+
+      <div class="pc-end" data-r="pc-end"></div>
+    </section>
+
+    <!-- YOUR ACTION -->
+    <section class="panel" id="p-action" role="tabpanel" aria-labelledby="t-action" hidden>
+      <p class="eyebrow">Act on it</p>
+      <h2 class="first">Three things to start this week</h2>
+      <p class="sub">From the Cloud Security Alliance paper, drawn from an emergency briefing of more than 800 CISOs, some of whose organisations had already been hit. <span data-cite="csapr"></span></p>
+      <div class="g3" data-r="week"></div>
+
+      <p class="eyebrow mt2">Step 1 of 2 · Assess</p>
+      <h2 class="first" id="readiness">Readiness check: twelve questions</h2>
+      <p class="sub">Answer honestly; your answers stay in this browser. Every answer shapes your 30/60/90-day plan below, and each question links to the layer that helps.</p>
+      <div class="card ready">
+        <ol class="rq" data-r="ready"></ol>
+        <div class="score" data-r="score"></div>
+      </div>
+
+      <div class="bridge" aria-hidden="true">
+        <span class="bl"></span>
+        <span class="bp"><svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-clipboard_task"/></svg>Your answers build the plan below<svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-calendar"/></svg></span>
+        <span class="bl"></span>
+        <span class="ba"></span>
+      </div>
+
+      <p class="eyebrow">Step 2 of 2 · Your plan</p>
+      <h2 class="first" id="your-plan">Your 30/60/90-day plan</h2>
+      <p class="sub">Built from your answers, and it updates as you change them. Each “Not yet” or “Partly” adds the actions that close that gap, in the phase where they fit; each “Yes” stays out. The tag on every action shows the question it comes from.</p>
+      <div class="plan-status" data-r="plan-status" data-swap aria-live="polite"></div>
+      <div class="plan" data-r="plan"></div>
+      <div data-r="inplace"></div>
+
+      <h2>What to take to leadership</h2>
+      <div class="g4" data-r="leaders"></div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="panel src" id="p-sources" role="tabpanel" aria-labelledby="t-sources" hidden>
+      <p class="eyebrow">Receipts</p>
+      <h2 class="first">Sources and method</h2>
+      <p class="sub">Everything here comes from public sources: government advisories, Microsoft’s public blog and Microsoft Learn, and named security researchers. Figures carry their source and date. Where sources disagree, the page says so or uses the more conservative one. Microsoft product claims were checked against Microsoft Learn on 2 December 2026. Nothing here comes from private or customer material.</p>
+      <div data-r="sources"></div>
+
+      <div class="about" id="about">
+        <h2 class="first">Disclaimer</h2>
+        <ul>
+          <li>This is an <b>independent, personal learning project</b> by Indra Permana Rusli. He works at Microsoft, but this site isn’t part of that role. The views are his own.</li>
+          <li><b>Microsoft isn’t involved:</b> it hasn’t produced, reviewed, sponsored or endorsed this site. It isn’t official Microsoft documentation, guidance or support.</li>
+          <li><b>Microsoft Security is one possible solution</b>, not the only one. The defensive principles come from public government and industry guidance and apply whatever tools you use.</li>
+          <li><b>Check before you act.</b> Product names, features, licensing and preview status change. Confirm on Microsoft Learn for your own tenant. Vet indicators before blocking on them.</li>
+          <li>The simulation is <b>illustrative</b>: fictional organisations, generic steps, made-up timings. It contains no attack instructions.</li>
+          <li>The Microsoft Perception window on the Agentic SOC tab is <b>an illustration drawn for this site</b>, not a Microsoft screenshot. Its findings are the ones Microsoft published for runs in its own simulation environment.</li>
+          <li>Everything is provided <b>“as is”, without warranty</b>. Use it at your own risk.</li>
+          <li>Microsoft, Microsoft Defender, Microsoft Entra, Microsoft Intune, Microsoft Sentinel, Microsoft Purview, Microsoft Security Copilot, Azure and related marks are trademarks of the Microsoft group of companies. MITRE ATT&amp;CK<sup>®</sup> is a registered trademark of The MITRE Corporation. Other names belong to their owners.</li>
+          <li>Product icons are Microsoft’s published <a href="https://learn.microsoft.com/azure/architecture/icons/" target="_blank" rel="noopener">Azure</a> and <a href="https://learn.microsoft.com/entra/architecture/architecture-icons" target="_blank" rel="noopener">Microsoft Entra</a> architecture icons, used unmodified as Microsoft permits for diagrams and training material. They illustrate the Microsoft services discussed and don’t imply endorsement. Other icons are <a href="https://github.com/microsoft/fluentui-system-icons" target="_blank" rel="noopener">Fluent UI System Icons</a> (© Microsoft Corporation, MIT License).</li>
+          <li>The world map is drawn as dots from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> land data (public domain). It shows no borders; pins mark the country Microsoft associates with each group, at the approximate centre of that country. Country flags come from <a href="https://github.com/lipis/flag-icons" target="_blank" rel="noopener">flag-icons</a> (© 2013 Panayiotis Lipiridis, <a href="assets/img/flags/LICENSE.txt">MIT License</a>) and mark the same country.</li>
+          <li>Illustrations were generated with GPT Image 2.5 (Sunburst) for this site. Select a caption to open the original file, which keeps its Content Credentials (C2PA).</li>
+          <li>The format is inspired by <a href="https://cybersecuritycompass.github.io/artexanatomy/" target="_blank" rel="noopener">“DIVD-2026-00014: anatomy of an agentic intrusion using ARTEX”</a> by Cybersecurity Compass. No code or text was copied from it.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>ARTEX, decoded · a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 2 December 2026.</p>
+      <p><a href="../">More learning material</a> · <a href="https://github.com/indra-pr/learning/tree/main/msft-security-artex">Source on GitHub</a> · <a href="#about" data-go="sources">Disclaimer</a></p>
+    </div>
+  </footer>
+</body>
+</html>
