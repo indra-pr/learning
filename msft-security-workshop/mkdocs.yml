@@ -3,8 +3,8 @@ site_description: >-
   A beginner-friendly, workshop-style learning series for the Microsoft
   Security product family — Purview, Entra, Intune, Defender, Sentinel,
   Security Copilot, and Agent 365. Every fact is grounded in Microsoft Learn.
-# GitHub Pages URL for this project site.
-site_url: https://indra-pr.github.io/msft-security-workshop/
+# Served as a sub-folder of the learning hub (GitHub repo indra-pr/learning).
+site_url: https://indra-pr.github.io/learning/msft-security-workshop/
 docs_dir: docs
 copyright: >-
   Content grounded in Microsoft Learn. Microsoft, Purview, Entra, Intune,

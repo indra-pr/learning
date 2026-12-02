@@ -1,0 +1,94 @@
+name: Deploy site to GitHub Pages
+
+# Publishes https://indra-pr.github.io/learning/ from this repository.
+# Every top-level folder becomes https://indra-pr.github.io/learning/<folder>/:
+#   - a folder with an mkdocs.yml is built with `mkdocs build --strict`, so any
+#     broken link, missing nav target, or invalid reference fails the build;
+#   - any other folder is published as-is (static HTML).
+# Root files such as index.html (landing page) and 404.html are published as-is.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least-privilege permissions required by the Pages deployment actions.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one concurrent deployment; don't cancel an in-progress production deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build (mkdocs build --strict)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Full history is required for the git-revision-date-localized plugin
+          # to compute accurate per-page "last updated" / creation dates.
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: "*/requirements.txt"
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          shopt -s nullglob
+          for req in */requirements.txt; do
+            echo "Installing $req"
+            pip install -r "$req"
+          done
+
+      - name: Assemble site (MkDocs folders built strict, others copied as-is)
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          rm -rf _site
+          mkdir -p _site
+          for f in *; do
+            [ -f "$f" ] || continue
+            [ "$f" = "README.md" ] && continue
+            cp "$f" _site/
+          done
+          for d in */; do
+            d="${d%/}"
+            [ "$d" = "_site" ] && continue
+            if [ -f "$d/mkdocs.yml" ]; then
+              echo "::group::mkdocs build --strict: $d"
+              mkdocs build --strict -f "$d/mkdocs.yml" -d "$GITHUB_WORKSPACE/_site/$d"
+              echo "::endgroup::"
+            else
+              echo "Static copy: $d"
+              cp -R "$d" "_site/$d"
+            fi
+          done
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
