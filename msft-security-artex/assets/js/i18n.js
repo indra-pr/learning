@@ -117,8 +117,13 @@
       sel.appendChild(o);
     });
     sel.addEventListener("change", function () {
-      try { localStorage.setItem("artex-lang", sel.value); } catch (e) { /* storage unavailable */ }
-      location.replace(location.pathname + location.search.replace(/([?&])lang=[a-z]{2}&?/, "$1").replace(/[?&]$/, "") + location.hash);
+      var saved = true;
+      try { localStorage.setItem("artex-lang", sel.value); } catch (e) { saved = false; }
+      var search = location.search.replace(/([?&])lang=[a-z]{2}&?/, "$1").replace(/[?&]$/, "");
+      if (!saved) search += (search ? "&" : "?") + "lang=" + sel.value;
+      // Navigating to the same path and query only moves to the #hash and never reloads, so reload explicitly.
+      if (search === location.search) location.reload();
+      else location.replace(location.pathname + search + location.hash);
     });
     box.appendChild(sel);
     host.appendChild(box);
