@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-store="learning">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Copilot, secured · Securing Microsoft 365 Copilot with Microsoft Security</title>
+  <meta name="description" content="A personal learning project: How Microsoft 365 Copilot works with your organisation’s data, what can go wrong, and how Microsoft Security helps keep it safe. Built from public sources only.">
+  <link rel="canonical" href="https://indra-pr.github.io/learning/msft-security-m365-copilot/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Copilot, secured">
+  <meta property="og:description" content="How Microsoft 365 Copilot works with your organisation’s data, what can go wrong, and how Microsoft Security helps keep it safe. A personal learning project built from public sources.">
+  <meta property="og:url" content="https://indra-pr.github.io/learning/msft-security-m365-copilot/">
+  <meta property="og:image" content="https://indra-pr.github.io/learning/msft-security-m365-copilot/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#7347b2">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script defer src="assets/js/icons.js"></script>
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/core.js"></script>
+  <script defer src="assets/js/sim.js"></script>
+  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/js/motion.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="notice" role="note"><strong>Personal learning project.</strong> Not an official Microsoft publication, and Microsoft isn’t involved. <a href="#about">Read the disclaimer</a></div>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#overview" data-go="overview">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7347b2"/><stop offset=".55" stop-color="#b8338f"/><stop offset="1" stop-color="#eb483f"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mg)"/><path d="M16 6.5 8.5 9.4v6.1c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10V9.4L16 6.5Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="m12.4 16 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><b translate="no">Copilot, secured</b><small>Microsoft 365 Copilot security · learning notes</small></span>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" id="t-overview" aria-controls="p-overview" data-tab="overview">Overview</button>
+        <button type="button" role="tab" id="t-how" aria-controls="p-how" data-tab="how">How it works</button>
+        <button type="button" role="tab" id="t-risks" aria-controls="p-risks" data-tab="risks">Risks</button>
+        <button type="button" role="tab" id="t-simulate" aria-controls="p-simulate" data-tab="simulate">Simulation</button>
+        <button type="button" role="tab" id="t-protect" aria-controls="p-protect" data-tab="protect">Protect</button>
+        <button type="button" role="tab" id="t-purview" aria-controls="p-purview" data-tab="purview" translate="no">Purview</button>
+        <button type="button" role="tab" id="t-action" aria-controls="p-action" data-tab="action">Your action</button>
+        <button type="button" role="tab" id="t-sources" aria-controls="p-sources" data-tab="sources">Sources</button>
+      </nav>
+      <button class="theme" type="button" data-r="theme" aria-label="Switch to dark theme"></button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <noscript><p class="note">This page is interactive and needs JavaScript for the diagrams and the simulation. The sources are on <a href="https://github.com/indra-pr/learning/tree/main/msft-security-m365-copilot">GitHub</a>.</p></noscript>
+
+    <!-- OVERVIEW -->
+    <section class="panel" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Microsoft 365 Copilot security · as of 3 December 2026</p>
+          <h1 translate="no"><span class="grad-text">Copilot</span>, secured</h1>
+          <p class="lede">Microsoft 365 Copilot only shows people what they can already open, so it makes the state of your permissions visible very quickly. See how it grounds answers in your data, where the risks are, and which controls keep it safe.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#simulate">▶ Run the simulation</a>
+            <a class="btn" href="#how">See how it works</a>
+            <a class="btn" href="#action">Build your plan</a>
+          </div>
+        </div>
+        <figure class="art float">
+          <img src="assets/img/hero.webp" width="1536" height="864" fetchpriority="high" alt="Illustration: a person at a laptop chats with a glowing AI assistant that reaches only some of the floating documents. Labelled, locked files sit under a protective dome, and one coral document is held back by a translucent barrier.">
+          <figcaption><a href="assets/img/original/hero.png" title="Original image with its Content Credentials (C2PA)">AI-generated illustration</a></figcaption>
+        </figure>
+      </div>
+
+      <h2>Three things to take away</h2>
+      <div class="g3" data-r="cards"></div>
+
+      <div class="callout">
+        <div class="big grad-text">Same access.<br>Faster answers.</div>
+        <div>
+          <blockquote class="quote"><p>“Copilot respects existing SharePoint and OneDrive permissions. If content is already overshared, Copilot can surface it to anyone who has access.”</p><footer>Microsoft Learn, read 3 Dec 2026 <span data-cite="archdp"></span></footer></blockquote>
+          <p class="sub">That’s why Microsoft’s deployment blueprint for Microsoft 365 Copilot starts with oversharing, not with the assistant. <span data-cite="blueprint"></span> <a class="pc-link" href="#protect-blueprint">See the blueprint →</a></p>
+        </div>
+      </div>
+
+      <h2>Why now, in numbers</h2>
+      <p class="sub">Each figure carries its source and date. Different studies measure different things, so don’t add them up.</p>
+      <div class="nums" data-r="numbers"></div>
+
+      <h2>What’s inside</h2>
+      <p class="sub">Use it in a conversation, or let people explore on their own. Every tab works on a phone.</p>
+      <div class="jr" data-r="journey"></div>
+
+      <p class="note"><b>Names in December 2026.</b> The Microsoft 365 Copilot app is now called Microsoft Copilot, and the licences are Copilot Chat (Basic), Microsoft 365 Copilot (Basic) and Microsoft 365 Copilot (Premium). This site says Microsoft 365 Copilot for the licensed work experience and names every other Copilot in full. <a href="#how-names">More on names →</a> <span data-cite="secdash,overview"></span></p>
+    </section>
+
+    <!-- HOW MICROSOFT 365 COPILOT WORKS -->
+    <section class="panel" id="p-how" role="tabpanel" aria-labelledby="t-how" hidden>
+      <p class="eyebrow">How it works</p>
+      <h2 class="first">The path of one prompt</h2>
+      <p class="sub">Microsoft describes Microsoft 365 Copilot as an orchestration engine that coordinates large language models, the content in Microsoft Graph that a user can access, and the Microsoft 365 apps. Follow one prompt through it and see where protections act: some are built in, others are yours to set. <span data-cite="privacy,appcard,defense"></span></p>
+      <div class="card pl" data-r="pipe"></div>
+      <p class="note">Simplified from Microsoft Learn: the application card describes the processing steps, and the prompt defense in depth page names the stages and the protections at each one. <span data-cite="appcard,defense"></span></p>
+
+      <h2 id="how-reach">What it can and can’t reach</h2>
+      <p class="sub">The short version: what the person could open anyway, and nothing more.</p>
+      <div class="cc" data-r="cancant"></div>
+
+      <h2 id="how-faq">Questions customers ask</h2>
+      <p class="sub">Short answers, each with its Microsoft Learn source.</p>
+      <div class="faq" data-r="faq" data-accordion></div>
+    </section>
+
+    <!-- RISKS -->
+    <section class="panel" id="p-risks" role="tabpanel" aria-labelledby="t-risks" hidden>
+      <p class="eyebrow">What can go wrong</p>
+      <h2 class="first">Seven risks along the path of a prompt</h2>
+      <p class="sub">Most of these risks existed before generative AI. Microsoft 365 Copilot makes them faster to exploit, or easier to stumble into. Where a neutral framework covers a risk, the chevron shows its OWASP or MITRE ATLAS ID. <span data-cite="owasp,atlas"></span></p>
+      <div class="chain-wrap"><div class="chain-h"><span class="chain-k">Risks</span><span>Select a risk to see what you can see and what helps</span></div><div class="chain" data-r="risks" role="group" aria-label="Risks for Microsoft 365 Copilot"></div></div>
+      <div class="card chain-d rk-d" data-r="risks-d" data-swap="h" aria-live="polite"></div>
+
+      <h2>What public records show</h2>
+      <p class="sub">Microsoft publishes vulnerabilities in its cloud services, including Microsoft 365 Copilot, in the Security Update Guide. Most were fixed in the service before anyone had to act.</p>
+      <div class="rk-ex" data-r="examples"></div>
+      <div class="mq">
+        <span class="tile def" aria-hidden="true"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#fi-shield_lock"/></svg></span>
+        <p class="principle">Classifiers lower the chance that a hidden instruction works. Permissions, labels and DLP limit what it could reach if it does. <span data-cite="msrcIpi,defense"></span></p>
+      </div>
+      <p class="sub mt">That’s how Microsoft’s security response centre describes its defence against indirect prompt injection: probabilistic techniques such as Spotlighting and classifiers, plus deterministic limits from fine-grained permissions, sensitivity labels and DLP.</p>
+    </section>
+
+    <!-- SIMULATION -->
+    <section class="panel" id="p-simulate" role="tabpanel" aria-labelledby="t-simulate" hidden>
+      <p class="eyebrow">Try it</p>
+      <h2 class="first">Ask Microsoft 365 Copilot at a fictional company</h2>
+      <p class="sub">Five people at Contoso ask something. Pick one and send the prompt, then switch controls on or off and watch what Microsoft 365 Copilot can use, where a control stops the request, and which signals it leaves behind.</p>
+      <p class="note">Illustrative: a fictional organisation, simplified behaviour and made-up content, shaped by Microsoft Learn. The Microsoft 365 Copilot window is an illustration drawn for this site, not a screenshot, and the wording of its messages is invented. Real results depend on your configuration and licences.</p>
+      <div class="card cs" data-r="sim" id="simulate-run"></div>
+
+      <h2>What the runs show</h2>
+      <div class="g4">
+        <div class="card"><div class="card-head"><span class="tile sm atk" aria-hidden="true"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#fi-people_audience"/></svg></span><h3>Oversharing is the root cause</h3></div><p>In two of the five runs, Microsoft 365 Copilot only did what the permissions allowed. Site access reviews fix that at the source; Restricted Content Discovery and DLP buy time. <span data-cite="blueprint,archdp"></span></p></div>
+        <div class="card"><div class="card-head"><span class="tile sm vio" aria-hidden="true"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#fi-tag"/></svg></span><h3>DLP needs labels to act on</h3></div><p>The salary file had no label, so the DLP rule couldn’t help. Label first, then let DLP decide what Microsoft 365 Copilot may use. <span data-cite="dlpCopilot"></span></p></div>
+        <div class="card"><div class="card-head"><span class="tile sm def" aria-hidden="true"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#fi-person_key"/></svg></span><h3>Identity comes first</h3></div><p>Microsoft 365 Copilot works for whoever signs in. A password alone shouldn’t be enough to sign in. <span data-cite="zt"></span></p></div>
+        <div class="card"><div class="card-head"><span class="tile sm amb" aria-hidden="true"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#fi-mail_warning"/></svg></span><h3>Email can carry instructions</h3></div><p>Built-in classifiers help. Defender for Office 365 Plan 2 and a DLP rule for external email add layers, and a person still decides. <span data-cite="defense,mdoPi"></span></p></div>
+      </div>
+    </section>
+
+    <!-- PROTECT -->
+    <section class="panel" id="p-protect" role="tabpanel" aria-labelledby="t-protect" hidden>
+      <p class="eyebrow">Protect it</p>
+      <h2 class="first">Nine layers, mapped to the risks</h2>
+      <p class="sub">Pick a risk to see which layers help with it. Each product links to Microsoft Learn, and Preview marks what Learn still calls preview. Microsoft Security is one way to build these layers; the principles apply whatever tools you use.</p>
+      <div class="chain-wrap"><div class="chain-h"><span class="chain-k">Risks</span><span>Select a risk to filter the layers</span></div><div class="chain" data-r="risk-filter" role="group" aria-label="Filter layers by risk"></div></div>
+      <p class="stage-status" data-r="risk-status" aria-live="polite"></p>
+      <div class="layers" data-r="layers"></div>
+
+      <h2 id="protect-blueprint">Deploy in Microsoft’s order</h2>
+      <p class="sub">Microsoft’s foundational deployment guidance for Microsoft 365 Copilot has three pillars of three steps each. Start with oversharing: the readiness check on the Your action tab builds a 30/60/90-day plan around it. <span data-cite="blueprint,blueprintPdf"></span></p>
+      <div class="bpg" data-r="blueprint"></div>
+      <p class="note">Microsoft’s Zero Trust guidance for Microsoft 365 Copilot covers the same ground in seven layers: data protection, identity and access, app protection, device management, threat protection, secure collaboration in Teams, and minimum user permissions to data. <span data-cite="zt"></span></p>
+
+      <h2 id="protect-licensing">Licensing at a glance</h2>
+      <p class="sub">As Microsoft Learn states it on 3 December 2026, with every plan named in full: Microsoft 365 E3 and Office 365 E3, for example, are different plans. Check the service descriptions for your own agreement before you plan a purchase.</p>
+      <div class="card lic" data-r="licensing"></div>
+    </section>
+
+    <!-- MICROSOFT PURVIEW -->
+    <section class="panel" id="p-purview" role="tabpanel" aria-labelledby="t-purview" hidden>
+      <p class="eyebrow">Microsoft Purview</p>
+      <h2 class="first">Purview across the life of a prompt</h2>
+      <p class="sub">Microsoft Purview brings together the data security and compliance tools for Microsoft 365 Copilot: find exposed data, label it, stop it leaving, watch the interactions, spot risky use, and keep the records for as long as you must. <span data-cite="pvCopilot"></span></p>
+      <div data-r="flow"></div>
+
+      <h2 id="purview-explore">Each capability, for Microsoft 365 Copilot</h2>
+      <p class="sub">Select a capability to see what it does for Microsoft 365 Copilot, what you see, and the licensing Microsoft Learn states, with plans named in full.</p>
+      <div class="pvx" data-r="pvcaps"></div>
+
+      <h2 id="purview-monitor">Monitor prompts in Activity explorer</h2>
+      <p class="sub">Audit records show who used Microsoft 365 Copilot and which files it touched, but not the words. To read what was asked, authorised people use the AI activities tab of Activity explorer in DSPM. Select an event; each one links back to the run in the simulation. <span data-cite="audit,dspmConsider"></span></p>
+      <div class="pa ae" data-r="pvae"></div>
+      <p class="note"><b>Illustration, not a screenshot.</b> The event names and what they record follow Microsoft Learn; the layout, people and content are invented for this site. Prompts and responses appear only for Microsoft 365 Copilot users whose mailbox is in Exchange Online, and sometimes span two entries. <span data-cite="dspmConsider"></span></p>
+    </section>
+
+    <!-- YOUR ACTION -->
+    <section class="panel" id="p-action" role="tabpanel" aria-labelledby="t-action" hidden>
+      <p class="eyebrow">Act on it</p>
+      <h2 class="first">Three things to start this week</h2>
+      <p class="sub">Small and reversible: each fits in an afternoon, and each comes from Microsoft’s guidance for Microsoft 365 Copilot. <span data-cite="blueprint"></span></p>
+      <div class="g3" data-r="week"></div>
+
+      <p class="eyebrow mt2">Step 1 of 2 · Assess</p>
+      <h2 class="first" id="readiness">Readiness check: twelve questions</h2>
+      <p class="sub">Answer honestly; your answers stay in this browser. Every answer shapes your 30/60/90-day plan below, and each question links to the layer that helps.</p>
+      <div class="card ready">
+        <ol class="rq" data-r="ready"></ol>
+        <div class="score" data-r="score"></div>
+      </div>
+
+      <div class="bridge" aria-hidden="true">
+        <span class="bl"></span>
+        <span class="bp"><svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-clipboard_task"/></svg>Your answers build the plan below<svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-calendar"/></svg></span>
+        <span class="bl"></span>
+        <span class="ba"></span>
+      </div>
+
+      <p class="eyebrow">Step 2 of 2 · Your plan</p>
+      <h2 class="first" id="your-plan">Your 30/60/90-day plan</h2>
+      <p class="sub">Built from your answers, following Microsoft’s blueprint: find and contain first, then protect, then operate and expand. Each “Not yet” or “Partly” adds the actions that close the gap; each “Yes” stays out. The tag on every action shows the question it comes from.</p>
+      <div class="plan-status" data-r="plan-status" data-swap aria-live="polite"></div>
+      <div class="plan" data-r="plan"></div>
+      <div data-r="inplace"></div>
+
+      <h2>What to take to leadership</h2>
+      <div class="g4" data-r="leaders"></div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="panel src" id="p-sources" role="tabpanel" aria-labelledby="t-sources" hidden>
+      <p class="eyebrow">Receipts</p>
+      <h2 class="first">Sources</h2>
+      <p class="sub">Public sources only: Microsoft Learn, Microsoft’s public blogs and reports, the Microsoft Security Response Center, and independent frameworks. Dates show when each page was published or read.</p>
+      <div data-r="sources"></div>
+
+      <div class="about" id="about">
+        <h2 class="first">Disclaimer</h2>
+        <ul>
+          <li>This is an <b>independent, personal learning project</b> by Indra Permana Rusli. He works at Microsoft, but this site isn’t part of that role. The views are his own.</li>
+          <li><b>Microsoft isn’t involved:</b> it hasn’t produced, reviewed, sponsored or endorsed this site. It isn’t official Microsoft documentation, guidance or support.</li>
+          <li><b>Microsoft Security is one possible solution</b>, not the only one. The principles come from public guidance and apply whatever tools you use.</li>
+          <li><b>Check before you act.</b> Product names, features, licensing and preview status change. Licensing here is as Microsoft Learn stated it on 3 December 2026; confirm it for your own agreement and tenant.</li>
+          <li>The simulation and the Activity explorer are <b>illustrative</b>: a fictional organisation (Contoso), fictional people, simplified behaviour and invented content. They contain no attack instructions.</li>
+          <li>The Microsoft 365 Copilot window on the Simulation tab and the Microsoft Purview window on the Purview tab are <b>illustrations drawn for this site</b>, not Microsoft screenshots.</li>
+          <li>Everything is provided <b>“as is”, without warranty</b>. Use it at your own risk.</li>
+          <li>Microsoft, Microsoft 365, Microsoft 365 Copilot, Microsoft Copilot Studio, Microsoft Security Copilot, Microsoft Defender, Microsoft Entra, Microsoft Intune, Microsoft Purview, SharePoint, Azure and related marks are trademarks of the Microsoft group of companies. OWASP is a registered trademark of the OWASP Foundation. MITRE ATLAS and MITRE ATT&amp;CK are trademarks of The MITRE Corporation. Other names belong to their owners.</li>
+          <li>Product icons are Microsoft’s published <a href="https://learn.microsoft.com/azure/architecture/icons/" target="_blank" rel="noopener">Azure</a> and <a href="https://learn.microsoft.com/entra/architecture/architecture-icons" target="_blank" rel="noopener">Microsoft Entra</a> architecture icons, used unmodified as Microsoft permits for diagrams and training material. They illustrate the Microsoft services discussed and don’t imply endorsement. Other icons are <a href="https://github.com/microsoft/fluentui-system-icons" target="_blank" rel="noopener">Fluent UI System Icons</a> (© Microsoft Corporation, MIT License).</li>
+          <li>The illustration on the Overview tab was generated with GPT Image 2.5 (Sunburst) for this site. Select its caption to open the original file, which keeps its Content Credentials (C2PA).</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p><span translate="no">Copilot, secured</span> · a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 3 December 2026.</p>
+      <p><a href="../">More learning material</a> · <a href="https://github.com/indra-pr/learning/tree/main/msft-security-m365-copilot">Source on GitHub</a> · <a href="#about">Disclaimer</a></p>
+    </div>
+  </footer>
+</body>
+</html>
