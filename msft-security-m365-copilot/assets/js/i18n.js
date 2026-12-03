@@ -81,7 +81,8 @@
     // The most specific template wins: "#{0} blocked. {1}" before "#{0} {1}".
     tpls.sort(function (x, y) { return y.w - x.w; });
   };
-  if (lang !== "en") document.write('<script src="assets/i18n/' + lang + '.js"><\/script>');
+  var ver = /[?&]v=([\w.-]+)/.exec((document.currentScript && document.currentScript.src) || "");
+  if (lang !== "en") document.write('<script src="assets/i18n/' + lang + '.js' + (ver ? "?v=" + ver[1] : "") + '"><\/script>');
 
   function skip(n) { var e = n.nodeType === 1 ? n : n.parentElement; return !e || !!e.closest(SKIP); }
   function text(n) { cur = n; var v = n.nodeValue, t = T(v); cur = null; if (t !== v) n.nodeValue = t; }
