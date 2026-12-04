@@ -1203,4 +1203,11 @@ SITE_I18N_LOAD({"Switch to light theme":"切换到浅色主题",
 "customer records have left the database.":"客户记录已离开数据库。",
 "it took over the forgotten test VM":"攻击者接管了被遗忘的测试 VM",
 "it ran code in a web app container":"攻击者在一个 Web 应用容器中运行了代码",
-"it ran code in the order function":"攻击者在订单函数中运行了代码"});
+"it ran code in the order function":"攻击者在订单函数中运行了代码",
+"Strong. Your plan below is mostly about keeping coverage complete as your estate grows.":"已很完善。下方的计划主要是在环境扩展时保持覆盖范围完整。",
+"Nothing from your answers lands here.":"根据你的回答，此处没有需要添加的内容。",
+"Everything connected":"全部已连接",
+"Secrets cleaned up":"机密已清理",
+"Alerts triaged":"警报已会审",
+"Cost estimated":"成本已估算",
+"Your plan below starts with the biggest gaps in the first 30 days.":"下方的计划会在前 30 天先弥补最大的差距。"});

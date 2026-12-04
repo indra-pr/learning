@@ -810,7 +810,7 @@
       toPlan.textContent = TF(n ? (acts === 1 ? "~See your plan: {0} action ↓" : "~See your plan: {0} actions ↓") : (acts === 1 ? "~See the full plan: {0} action ↓" : "~See the full plan: {0} actions ↓"), acts);
     }
     sync();
-    // QA and string recording: answer every question with each value, then clear.
+    // QA and string recording: every result state (all "Yes", all "Partly", all "Not yet", partly answered, mixed), then restore.
     window.SITE_QA = window.SITE_QA || {};
     const panel = list.closest(".panel"), tab = panel && panel.id.replace(/^p-/, "");
     if (tab) {
@@ -818,6 +818,7 @@
       window.SITE_QA[tab] = async () => {
         if (prev) await prev();
         const saved = ans.slice();
+        for (const v of [2, 1, 0]) { ans = S.READINESS.map(() => v); sync(); await new Promise(r => setTimeout(r, 30)); }
         for (const v of [2, 1, 0]) { ans = S.READINESS.map((_, i) => (i % 3 === 0 ? null : v)); sync(); await new Promise(r => setTimeout(r, 30)); }
         ans = S.READINESS.map((_, i) => [0, 1, 2][i % 3]); sync();
         ans = saved; sync();

@@ -1198,4 +1198,11 @@ SITE_I18N_LOAD({"Switch to light theme":"밝은 테마로 전환",
 "customer records have left the database.":"고객 레코드가 데이터베이스 밖으로 유출되었습니다.",
 "it took over the forgotten test VM":"방치된 테스트 VM을 장악했습니다",
 "it ran code in a web app container":"웹앱 컨테이너에서 코드를 실행했습니다",
-"it ran code in the order function":"주문 함수에서 코드를 실행했습니다"});
+"it ran code in the order function":"주문 함수에서 코드를 실행했습니다",
+"Strong. Your plan below is mostly about keeping coverage complete as your estate grows.":"매우 우수합니다. 아래 계획은 대부분 환경이 커져도 적용 범위를 빠짐없이 유지하는 내용입니다.",
+"Nothing from your answers lands here.":"답변에 따라 여기에 추가되는 항목이 없습니다.",
+"Everything connected":"모두 연결됨",
+"Secrets cleaned up":"비밀 정리됨",
+"Alerts triaged":"경고 심사됨",
+"Cost estimated":"비용 산정됨",
+"Your plan below starts with the biggest gaps in the first 30 days.":"아래 계획은 처음 30일 동안 가장 큰 공백부터 해소합니다."});

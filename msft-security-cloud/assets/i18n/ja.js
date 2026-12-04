@@ -1204,4 +1204,11 @@ SITE_I18N_LOAD({"Switch to light theme":"ライト テーマに切り替える",
 "customer records have left the database.":"顧客レコードがデータベースから流出しました。",
 "it took over the forgotten test VM":"攻撃者は忘れられたテスト VM を乗っ取りました",
 "it ran code in a web app container":"攻撃者は Web アプリのコンテナーでコードを実行しました",
-"it ran code in the order function":"攻撃者は注文処理関数でコードを実行しました"});
+"it ran code in the order function":"攻撃者は注文処理関数でコードを実行しました",
+"Strong. Your plan below is mostly about keeping coverage complete as your estate grows.":"十分に整っています。以下のプランは主に、環境の拡大に合わせてカバレッジを漏れなく維持するための内容です。",
+"Nothing from your answers lands here.":"回答から追加される項目はありません。",
+"Everything connected":"全環境の接続",
+"Secrets cleaned up":"シークレットのクリーンアップ",
+"Alerts triaged":"アラートのトリアージ",
+"Cost estimated":"コストの見積もり",
+"Your plan below starts with the biggest gaps in the first 30 days.":"以下のプランでは、最初の 30 日間で最も大きなギャップから取り組みます。"});

@@ -1199,4 +1199,11 @@ SITE_I18N_LOAD({"Switch to light theme":"สลับเป็นธีมสว
 "customer records have left the database.":"ระเบียนข้อมูลลูกค้าถูกนำออกจากฐานข้อมูลแล้ว",
 "it took over the forgotten test VM":"ผู้โจมตียึดครอง VM ทดสอบที่ถูกลืมได้",
 "it ran code in a web app container":"ผู้โจมตีรันโค้ดในคอนเทนเนอร์เว็บแอปได้",
-"it ran code in the order function":"ผู้โจมตีรันโค้ดในฟังก์ชันคำสั่งซื้อได้"});
+"it ran code in the order function":"ผู้โจมตีรันโค้ดในฟังก์ชันคำสั่งซื้อได้",
+"Strong. Your plan below is mostly about keeping coverage complete as your estate grows.":"แข็งแกร่งแล้ว แผนของคุณด้านล่างจะเน้นการรักษาความครอบคลุมให้ครบถ้วนเมื่อทรัพยากรของคุณเติบโตขึ้น",
+"Nothing from your answers lands here.":"ไม่มีรายการจากคำตอบของคุณในช่วงนี้",
+"Everything connected":"เชื่อมต่อทั้งหมดแล้ว",
+"Secrets cleaned up":"ล้างข้อมูลลับแล้ว",
+"Alerts triaged":"คัดกรองการแจ้งเตือนแล้ว",
+"Cost estimated":"ประมาณค่าใช้จ่ายแล้ว",
+"Your plan below starts with the biggest gaps in the first 30 days.":"แผนของคุณด้านล่างจะเริ่มจากช่องว่างที่ใหญ่ที่สุดใน 30 วันแรก"});

@@ -1192,4 +1192,11 @@ SITE_I18N_LOAD({"Switch to light theme":"Chuyển sang giao diện sáng",
 "customer records have left the database.":"hồ sơ khách hàng đã bị đưa ra khỏi cơ sở dữ liệu.",
 "it took over the forgotten test VM":"VM thử nghiệm bị bỏ quên đã bị chiếm quyền kiểm soát",
 "it ran code in a web app container":"một container ứng dụng web đã bị thực thi mã",
-"it ran code in the order function":"hàm xử lý đơn hàng đã bị thực thi mã"});
+"it ran code in the order function":"hàm xử lý đơn hàng đã bị thực thi mã",
+"Strong. Your plan below is mostly about keeping coverage complete as your estate grows.":"Vững mạnh. Kế hoạch bên dưới chủ yếu là giữ phạm vi bảo vệ đầy đủ khi tài nguyên của bạn mở rộng.",
+"Nothing from your answers lands here.":"Câu trả lời của bạn không thêm mục nào vào đây.",
+"Everything connected":"Đã kết nối tất cả",
+"Secrets cleaned up":"Đã dọn sạch bí mật",
+"Alerts triaged":"Đã phân loại cảnh báo",
+"Cost estimated":"Đã ước tính chi phí",
+"Your plan below starts with the biggest gaps in the first 30 days.":"Kế hoạch bên dưới bắt đầu với những khoảng trống lớn nhất trong 30 ngày đầu."});

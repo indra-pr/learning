@@ -1182,4 +1182,11 @@ SITE_I18N_LOAD({"Switch to light theme":"Beralih ke tema terang",
 "customer records have left the database.":"record pelanggan telah keluar dari database.",
 "it took over the forgotten test VM":"penyerang mengambil alih VM uji yang terlupakan",
 "it ran code in a web app container":"penyerang menjalankan kode di kontainer aplikasi web",
-"it ran code in the order function":"penyerang menjalankan kode di fungsi pesanan"});
+"it ran code in the order function":"penyerang menjalankan kode di fungsi pesanan",
+"Strong. Your plan below is mostly about keeping coverage complete as your estate grows.":"Sudah kuat. Rencana Anda di bawah ini sebagian besar tentang menjaga cakupan tetap lengkap seiring lingkungan Anda berkembang.",
+"Nothing from your answers lands here.":"Jawaban Anda tidak menambahkan apa pun di sini.",
+"Everything connected":"Semua terhubung",
+"Secrets cleaned up":"Rahasia dibersihkan",
+"Alerts triaged":"Peringatan ditriase",
+"Cost estimated":"Biaya diperkirakan",
+"Your plan below starts with the biggest gaps in the first 30 days.":"Rencana Anda di bawah ini dimulai dengan celah terbesar dalam 30 hari pertama."});
