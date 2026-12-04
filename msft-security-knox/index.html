@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-store="learning">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Mobile, secured · Protecting Samsung Galaxy devices with Knox, Intune and Sentinel</title>
+  <meta name="description" content="A personal learning project: How Samsung Knox, Microsoft Intune and Microsoft Sentinel work together to verify Galaxy devices, gate access to work data and bring mobile signals into the SOC. Built from public sources only.">
+  <link rel="canonical" href="https://indra-pr.github.io/learning/msft-security-knox/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mobile, secured">
+  <meta property="og:description" content="How Samsung Knox, Microsoft Intune and Microsoft Sentinel work together to verify Galaxy devices, gate access to work data and bring mobile signals into the SOC. A personal learning project built from public sources.">
+  <meta property="og:url" content="https://indra-pr.github.io/learning/msft-security-knox/">
+  <meta property="og:image" content="https://indra-pr.github.io/learning/msft-security-knox/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#7347b2">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261204.1">
+  <script src="assets/js/theme.js?v=20261204.1"></script>
+  <script src="assets/js/i18n.js?v=20261204.1"></script>
+  <script defer src="assets/js/icons.js?v=20261204.1"></script>
+  <script defer src="assets/js/data.js?v=20261204.1"></script>
+  <script defer src="assets/js/core.js?v=20261204.1"></script>
+  <script defer src="assets/js/app.js?v=20261204.1"></script>
+  <script defer src="assets/js/motion.js?v=20261204.1"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="notice" role="note"><strong>Personal learning project.</strong> Not an official Microsoft publication, and Microsoft isn’t involved. <a href="#about">Read the disclaimer</a></div>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#overview" data-go="overview">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7347b2"/><stop offset=".55" stop-color="#b8338f"/><stop offset="1" stop-color="#eb483f"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mg)"/><path d="M16 6.5 8.5 9.4v6.1c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10V9.4L16 6.5Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="m12.4 16 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><b translate="no">Mobile, secured</b><small>Protecting Samsung Galaxy devices · learning notes</small></span>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" id="t-overview" aria-controls="p-overview" data-tab="overview">Overview</button>
+        <button type="button" role="tab" id="t-how" aria-controls="p-how" data-tab="how">How it works</button>
+        <button type="button" role="tab" id="t-enroll" aria-controls="p-enroll" data-tab="enroll">Enroll</button>
+        <button type="button" role="tab" id="t-attest" aria-controls="p-attest" data-tab="attest">Attest</button>
+        <button type="button" role="tab" id="t-see" aria-controls="p-see" data-tab="see">See &amp; respond</button>
+        <button type="button" role="tab" id="t-simulate" aria-controls="p-simulate" data-tab="simulate">Simulation</button>
+        <button type="button" role="tab" id="t-action" aria-controls="p-action" data-tab="action">Your action</button>
+        <button type="button" role="tab" id="t-sources" aria-controls="p-sources" data-tab="sources">Sources</button>
+      </nav>
+      <button class="theme" type="button" data-r="theme" aria-label="Switch to dark theme"></button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <noscript><p class="note">This page is interactive and needs JavaScript. The sources are on <a href="https://github.com/indra-pr/learning/tree/main/msft-security-knox">GitHub</a>.</p></noscript>
+
+    <!-- OVERVIEW -->
+    <section class="panel" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Samsung Knox with Microsoft Intune and Microsoft Sentinel · as of 4 December 2026</p>
+          <h1 translate="no"><span class="grad-text">Mobile</span>, secured</h1>
+          <p class="lede">How Samsung Knox, Microsoft Intune and Microsoft Sentinel check each Galaxy device, decide what it may open, and bring its security events into the SOC.</p>
+          <div class="hero-cta"><a class="btn primary" href="#simulate">▶ Run the simulation</a><a class="btn" href="#how">See how it works</a></div>
+        </div>
+        <figure class="art"><img src="assets/img/hero.webp" alt="A smartphone with layered shields, lock and chip passes through a glowing gate, and a stream of signals flows from it through a cloud to a security dashboard." width="1536" height="864"><figcaption><a href="assets/img/original/hero.png">AI-generated illustration</a></figcaption></figure>
+      </div>
+
+      <h2 id="story">A work phone breach in six moves</h2>
+      <p class="sub">An illustrative story: the company, the employee and the timeline are invented, each move follows a pattern from public reporting, and every number comes from the report and page shown. Step through the attack, then reveal what would have stopped each move. <span data-cite="verizonMsi25,zimGmtr26"></span></p>
+      <div class="card breach" data-r="breach"></div>
+      <p class="note">Verizon surveyed organisations in the USA, the UK and Australia. The Singapore numbers further down come from the Cyber Security Agency of Singapore.</p>
+
+      <h2 id="overview-four">Four integrations, one Zero Trust story</h2>
+      <p class="sub">Samsung presents these four integrations together on its Zero Trust page. This site covers all four, with the most depth on Microsoft Intune and Microsoft Sentinel. <span data-cite="knoxZeroTrustPage"></span></p>
+      <div class="g4" data-r="cardset" data-k="PILLARS"></div>
+
+      <h2>Three things to take away</h2>
+      <div class="g3" data-r="cards"></div>
+
+      <h2>By the numbers</h2>
+      <div class="nums" data-r="numbers"></div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="panel" id="p-how" role="tabpanel" aria-labelledby="t-how" hidden>
+      <p class="eyebrow">How it works</p>
+      <h2 class="first">From the chip to the SOC</h2>
+      <p class="sub">Knox builds trust into the Galaxy device’s hardware. Intune and Conditional Access turn the device’s health into an access decision, and Knox Asset Intelligence and Microsoft Sentinel turn its security events into detections. <span data-cite="wpDha,ztEndpoints"></span></p>
+      <div data-r="flow"></div>
+
+      <h2 id="how-paths">One phone, two paths</h2>
+      <p class="sub">The same Galaxy device answers two questions: may it open work data, and what is happening on it? The first answer goes to the access decision, the second to the SOC. Play both.</p>
+      <div data-r="howsee"></div>
+
+      <h2 id="how-knox">What Knox checks, under the hood</h2>
+      <p class="sub">Attestation is only as good as what it measures. These are the Knox building blocks it relies on, from Samsung’s Knox security white paper. <span data-cite="wpDha"></span></p>
+      <div class="g3" data-r="cardset" data-k="HW"></div>
+
+      <h2 id="how-lifecycle">Stage by stage</h2>
+      <div class="chain-wrap"><div class="chain-h"><span class="chain-k">Device lifecycle</span><span>Select a stage to see what happens, what you can see and what helps</span></div><div class="chain" data-r="stages" role="group" aria-label="Device lifecycle"></div></div>
+      <div class="card chain-d" data-r="stages-d" data-swap="h" aria-live="polite"></div>
+
+      <h2 id="how-zt">Mapped to Zero Trust</h2>
+      <p class="sub">Microsoft’s three Zero Trust principles, and the part each integration plays in them. <span data-cite="ztOverview"></span></p>
+      <div class="g3" data-r="cardset" data-k="ZT"></div>
+
+      <h2 id="how-need">What you need</h2>
+      <p class="sub">Several pieces are free; the rest come with licences you may already have. Check availability for your region and your own agreements. <span data-cite="knoxSuitePlans,intuneLicenses"></span></p>
+      <div class="g3" data-r="cardset" data-k="NEEDS"></div>
+    </section>
+
+    <!-- ENROLL -->
+    <section class="panel" id="p-enroll" role="tabpanel" aria-labelledby="t-enroll" hidden>
+      <p class="eyebrow">Enroll</p>
+      <h2 class="first">Out of the box, straight into Intune</h2>
+      <p class="sub">Knox Mobile Enrollment enrolls corporate Galaxy devices in Intune in bulk, the first time they power on. Samsung offers it free, without a licence. <span data-cite="learnKme,kmeFaq"></span></p>
+      <div data-r="howto"></div>
+      <div data-r="snippet" data-k="KME_JSON"></div>
+
+      <h2 id="enroll-modes">Which devices it can set up</h2>
+      <p class="sub">In Intune, Knox Mobile Enrollment supports three Android Enterprise modes. Employees enroll their own devices themselves. <span data-cite="learnKme,intuneEnrollDevices"></span></p>
+      <div data-r="envs"></div>
+      <p class="note">Android device administrator management is deprecated in Intune and no longer available on devices with Google Mobile Services. <span data-cite="learnKme"></span></p>
+
+      <h2 id="enroll-config">Configure: Intune settings and Knox Service Plugin</h2>
+      <p class="sub">Intune applies the Android Enterprise settings. Knox Service Plugin, Samsung’s OEMConfig app, adds the Knox-only ones. <span data-cite="kspWelcome,intuneOemConfig"></span></p>
+      <div class="g2" data-r="cardset" data-k="CONFIG"></div>
+    </section>
+
+    <!-- ATTEST -->
+    <section class="panel" id="p-attest" role="tabpanel" aria-labelledby="t-attest" hidden>
+      <p class="eyebrow">Attest</p>
+      <h2 class="first">Only healthy devices open work data</h2>
+      <p class="sub">Samsung and Microsoft built an on-device, hardware-backed attestation check for Intune. It works on company-owned and personal Galaxy devices, doesn’t depend on a network connection, and Intune app protection policies can run it before a work app opens. Try it: pick a device and a policy. <span data-cite="newsroomAttestation,mtcIntuneAttestation,knoxBlogDha"></span></p>
+      <div data-r="gate"></div>
+      <p class="note">Illustrative and simplified. In Intune you choose the action for each setting separately; this demo applies one action to both checks. Warn, Block access and Wipe data also apply to non-Samsung devices, which can’t pass the Knox check. <span data-cite="intuneAppAndroid"></span></p>
+
+      <h2 id="attest-settings">The Intune settings behind the gate</h2>
+      <p class="sub">App protection policies decide whether a protected app may open work data, on enrolled and unenrolled devices. Compliance policies check enrolled devices. Setting and action names are as Intune shows them. <span data-cite="intuneAppAndroid,intuneComplianceAE"></span></p>
+      <div data-r="settings"></div>
+
+      <h2 id="attest-ca">Make it the only way in</h2>
+      <p class="sub">App protection decides what happens inside the app. Conditional Access makes sure work data can only be reached through such apps or from compliant devices. Both grant controls need Microsoft Entra ID P1. <span data-cite="entraCaGrant,entraCaOverview"></span></p>
+      <div class="g2" data-r="cardset" data-k="CA"></div>
+
+      <h2 id="attest-ztna">Beyond apps: private network access</h2>
+      <p class="sub">Attestation and Conditional Access protect cloud apps such as Microsoft 365. Many organisations also run private apps behind a VPN. Samsung’s fourth Zero Trust integration replaces that VPN on Galaxy devices with Cisco Secure Access, and Microsoft offers its own option, Microsoft Entra Private Access. Either way, the principle is the same: grant each app, not the whole network. <span data-cite="knoxBlogCisco2024,entraPrivateAccess"></span></p>
+      <div class="g2" data-r="cardset" data-k="ZTNA"></div>
+    </section>
+
+    <!-- SEE & RESPOND -->
+    <section class="panel" id="p-see" role="tabpanel" aria-labelledby="t-see" hidden>
+      <p class="eyebrow">See &amp; respond</p>
+      <h2 class="first">See the fleet’s security posture</h2>
+      <p class="sub">The Knox Asset Intelligence Security Center shows which Galaxy devices need security patches, which have known vulnerabilities and which failed Knox attestation. It works on devices managed by an EMM or UEM, such as Intune. <span data-cite="kaiSecurityCenter,wpKaiSecurityCenter"></span></p>
+      <div class="g3" data-r="cardset" data-k="SECCENTER"></div>
+
+      <h2 id="see-sentinel">Bring Knox events into Microsoft Sentinel</h2>
+      <p class="sub">Samsung made the integration generally available in September 2025, after a public preview from April 2025. It needs a Knox Suite or Knox Asset Intelligence licence, Galaxy devices on Android 15 or later that are fully managed or company-owned with a work profile, and an Azure subscription with Microsoft Sentinel. <span data-cite="knoxBlogSentinelGa,kaiRn2507,kaiSentinelOverview"></span></p>
+      <div data-r="howto" data-k="HOWTO2"></div>
+      <p class="note">In Microsoft Sentinel, the connector list and the solution package still label the Samsung Knox Asset Intelligence connector Preview. Check what your workspace shows. <span data-cite="sentinelConnectorRef,ghKaiConnector"></span></p>
+      <div class="g2" data-r="cardset" data-k="EVENTS"></div>
+
+      <h2 id="see-tables">Six tables of device events</h2>
+      <p class="sub">Events land in six custom tables in your Log Analytics workspace. Every event carries the device’s model, serial number, IMEI and Wi-Fi MAC address, its severity and MITRE ATT&amp;CK technique IDs; Samsung uses its own IDs, such as KNOX.1, where ATT&amp;CK has none. For a personal profile, private details such as the URL aren’t stored. Select a table. <span data-cite="ghKaiTables,kaiEventsList"></span></p>
+      <div data-r="ktables"></div>
+
+      <h2 id="see-rules">Eight analytic rules to start with</h2>
+      <p class="sub">The solution ships eight analytic rule templates, seven of them near-real-time. Turn on the ones that match the events you send: the rules for suspicious URLs and privilege escalation need events from the Advanced configuration. <span data-cite="ghKaiRules,kaiEventsList"></span></p>
+      <div data-r="rules"></div>
+
+      <h2 id="see-hunt">Hunt across the fleet</h2>
+      <p class="sub">Queries for advanced hunting in the Microsoft Defender portal, once your Sentinel workspace is connected to it, or for Logs. They’re adapted from the solution’s analytic rules and workbook; check the table and column names in your workspace first. <span data-cite="ghKaiRules,learnAhSentinel"></span></p>
+      <div class="hunts" data-r="hunts"></div>
+
+      <h2 id="see-respond">Respond through Intune</h2>
+      <p class="sub">When a Knox incident points at a device, the response runs through Intune, and Sentinel’s automation can take the routine steps. <span data-cite="intuneActions,sentinelAutomation"></span></p>
+      <div class="g3" data-r="cardset" data-k="RESPOND"></div>
+      <p class="note">A device that goes quiet can be a signal too. Once tampering blows the Knox Warranty Bit, the work profile stops working and Knox Asset Intelligence unenrolls, so no more events arrive. Samsung recommends telling the user, blocking access and removing enterprise apps. <span data-cite="wpDha"></span></p>
+    </section>
+
+    <!-- SIMULATION -->
+    <section class="panel" id="p-simulate" role="tabpanel" aria-labelledby="t-simulate" hidden>
+      <p class="eyebrow">Try it</p>
+      <h2 class="first">One link, three ways it can go</h2>
+      <p class="sub">Play the same attack on a fictional company’s Galaxy phone three times: with no device signals, with attestation only, and with Knox, Intune and Sentinel working together. Watch what reaches work data, and what reaches the SOC.</p>
+      <p class="note">Illustrative: a fictional organisation and a simplified sequence, shaped by public reporting, Microsoft Learn and Samsung documentation. Rule and event names come from the Microsoft Sentinel solution for Samsung Knox Asset Intelligence. It contains no attack instructions.</p>
+      <div class="card story" data-r="story"></div>
+    </section>
+
+    <!-- YOUR ACTION -->
+    <section class="panel" id="p-action" role="tabpanel" aria-labelledby="t-action" hidden>
+      <p class="eyebrow">FAQ</p>
+      <h2 class="first">Questions people ask</h2>
+      <p class="sub">Short answers from Samsung’s and Microsoft’s public documentation. Open a question to read the answer and its sources.</p>
+      <div data-r="faq"></div>
+
+      <p class="eyebrow mt2">Step 1 of 2 · Assess</p>
+      <h2 class="first" id="readiness">Readiness check: ten questions</h2>
+      <p class="sub">Answer honestly; your answers stay in this browser. Every answer shapes your 30/60/90-day plan below, and each question links to the tab that helps.</p>
+      <div class="card ready">
+        <ol class="rq" data-r="ready"></ol>
+        <div class="score" data-r="score"></div>
+      </div>
+
+      <div class="bridge" aria-hidden="true">
+        <span class="bl"></span>
+        <span class="bp"><svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-clipboard_task"/></svg>Your answers build the plan below<svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-calendar"/></svg></span>
+        <span class="bl"></span>
+        <span class="ba"></span>
+      </div>
+
+      <p class="eyebrow">Step 2 of 2 · Your plan</p>
+      <h2 class="first" id="your-plan">Your 30/60/90-day plan</h2>
+      <p class="sub">Built from your answers, and it updates as you change them. Each “Not yet” or “Partly” adds the actions that close that gap, in the phase where they fit; each “Yes” stays out. The tag on every action shows the question it comes from.</p>
+      <div class="plan-status" data-r="plan-status" data-swap aria-live="polite"></div>
+      <div class="plan" data-r="plan"></div>
+      <div data-r="inplace"></div>
+
+      <h2>What to take to leadership</h2>
+      <div class="g4" data-r="leaders"></div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="panel src" id="p-sources" role="tabpanel" aria-labelledby="t-sources" hidden>
+      <h2 class="first">Sources</h2>
+      <p class="sub">Public sources only: Samsung’s and Microsoft’s public documentation and blogs, Microsoft Learn, Microsoft’s public Sentinel content on GitHub, government guidance and independent research. Dates show when each page was published, last updated or read.</p>
+      <div data-r="sources"></div>
+
+      <div class="about" id="about">
+        <h2 class="first">Disclaimer</h2>
+        <ul>
+          <li>This is an <b>independent, personal learning project</b> by Indra Permana Rusli. He works at Microsoft, but this site isn’t part of that role. The views are his own.</li>
+          <li><b>Microsoft isn’t involved:</b> it hasn’t produced, reviewed, sponsored or endorsed this site. It isn’t official Microsoft documentation, guidance or support.</li>
+          <li><b>Samsung and Cisco aren’t involved either.</b> This site isn’t affiliated with, sponsored or endorsed by Samsung Electronics or Cisco, and it isn’t Samsung Knox documentation or support.</li>
+          <li><b>Microsoft Security is one possible solution</b>, not the only one. The principles come from public government and industry guidance and apply whatever tools you use.</li>
+          <li><b>Check before you act.</b> Product names, features, device support, licensing and preview status change, and some Knox features vary by region and device model. Confirm on Microsoft Learn and in Samsung’s Knox documentation for your own tenant and devices.</li>
+          <li>The breach story on the Overview tab, the simulation and the attestation demo are <b>illustrative</b>: fictional organisations, generic steps, made-up timings. The story’s numbers come from the reports it cites. None of them contain attack instructions.</li>
+          <li>Hunting queries are adapted from Microsoft’s public Sentinel solution for Samsung Knox Asset Intelligence; test them in your own workspace before you rely on them.</li>
+          <li>Everything is provided <b>“as is”, without warranty</b>. Use it at your own risk.</li>
+          <li>Microsoft, Microsoft Intune, Microsoft Sentinel, Microsoft Entra, Microsoft Defender, Microsoft 365, Azure and related marks are trademarks of the Microsoft group of companies. Samsung, Galaxy, Samsung Knox and related marks are trademarks of Samsung Electronics Co., Ltd. Android and Google Play are trademarks of Google LLC. Cisco and Cisco Secure Access are trademarks of Cisco Systems, Inc. MITRE ATT&amp;CK<sup>®</sup> is a registered trademark of The MITRE Corporation. Other names belong to their owners.</li>
+          <li>Product icons are Microsoft’s published <a href="https://learn.microsoft.com/azure/architecture/icons/" target="_blank" rel="noopener">Azure</a> and <a href="https://learn.microsoft.com/entra/architecture/architecture-icons" target="_blank" rel="noopener">Microsoft Entra</a> architecture icons, used unmodified as Microsoft permits for diagrams and training material. They illustrate the Microsoft services discussed and don’t imply endorsement. No Samsung or Cisco logos are used. Other icons are <a href="https://github.com/microsoft/fluentui-system-icons" target="_blank" rel="noopener">Fluent UI System Icons</a> (© Microsoft Corporation, MIT License).</li>
+          <li>The illustration was generated with GPT Image 2.5 (Sunburst) for this site; it shows a generic phone, not a specific device. Select its caption to open the original file, which keeps its Content Credentials (C2PA).</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p><span translate="no">Mobile, secured</span> · a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 4 December 2026.</p>
+      <p><a href="../">More learning material</a> · <a href="https://github.com/indra-pr/learning/tree/main/msft-security-knox">Source on GitHub</a> · <a href="#about">Disclaimer</a></p>
+    </div>
+  </footer>
+</body>
+</html>
