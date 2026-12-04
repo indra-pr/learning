@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-store="learning">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Cloud, secured · Microsoft Defender for Cloud, from finding to fix</title>
+  <meta name="description" content="A personal learning project: How Microsoft Defender for Cloud finds cloud risk, protects workloads across Azure, AWS, Google Cloud and on-premises, and how to size it. Built from public sources only.">
+  <link rel="canonical" href="https://indra-pr.github.io/learning/msft-security-cloud/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cloud, secured">
+  <meta property="og:description" content="How Microsoft Defender for Cloud finds cloud risk, protects workloads across Azure, AWS, Google Cloud and on-premises, and how to size it. A personal learning project built from public sources.">
+  <meta property="og:url" content="https://indra-pr.github.io/learning/msft-security-cloud/">
+  <meta property="og:image" content="https://indra-pr.github.io/learning/msft-security-cloud/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#7347b2">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261204.1">
+  <script src="assets/js/theme.js?v=20261204.1"></script>
+  <script src="assets/js/i18n.js?v=20261204.1"></script>
+  <script defer src="assets/js/icons.js?v=20261204.1"></script>
+  <script defer src="assets/js/data.js?v=20261204.1"></script>
+  <script defer src="assets/js/core.js?v=20261204.1"></script>
+  <script defer src="assets/js/sim.js?v=20261204.1"></script>
+  <script defer src="assets/js/mock.js?v=20261204.1"></script>
+  <script defer src="assets/js/app.js?v=20261204.1"></script>
+  <script defer src="assets/js/motion.js?v=20261204.1"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="notice" role="note"><strong>Personal learning project.</strong> Not an official Microsoft publication, and Microsoft isn’t involved. <a href="#about">Read the disclaimer</a></div>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#overview" data-go="overview">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7347b2"/><stop offset=".55" stop-color="#b8338f"/><stop offset="1" stop-color="#eb483f"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mg)"/><path d="M16 6.5 8.5 9.4v6.1c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10V9.4L16 6.5Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="m12.4 16 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><b translate="no">Cloud, secured</b><small>Protecting cloud · learning notes</small></span>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" id="t-overview" aria-controls="p-overview" data-tab="overview">Overview</button>
+        <button type="button" role="tab" id="t-how" aria-controls="p-how" data-tab="how">How it works</button>
+        <button type="button" role="tab" id="t-coverage" aria-controls="p-coverage" data-tab="coverage">Coverage</button>
+        <button type="button" role="tab" id="t-simulate" aria-controls="p-simulate" data-tab="simulate">Simulation</button>
+        <button type="button" role="tab" id="t-fix" aria-controls="p-fix" data-tab="fix">Agentic SOC</button>
+        <button type="button" role="tab" id="t-cost" aria-controls="p-cost" data-tab="cost">Plans &amp; cost</button>
+        <button type="button" role="tab" id="t-action" aria-controls="p-action" data-tab="action">FAQ &amp; action</button>
+        <button type="button" role="tab" id="t-sources" aria-controls="p-sources" data-tab="sources">Sources</button>
+      </nav>
+      <button class="theme" type="button" data-r="theme" aria-label="Switch to dark theme"></button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <noscript><p class="note">This page is interactive and needs JavaScript. The sources are on <a href="https://github.com/indra-pr/learning/tree/main/msft-security-cloud">GitHub</a>.</p></noscript>
+
+    <!-- OVERVIEW -->
+    <section class="panel" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Microsoft Defender for Cloud · as of 4 December 2026</p>
+          <h1 translate="no"><span class="grad-text">Cloud</span>, secured</h1>
+          <p class="lede">AI-driven attackers move in hours. See the paths they would take through your cloud, close them, and respond at the same speed.</p>
+          <div class="hero-cta"><a class="btn primary" href="#simulate">▶ Run the simulation</a><a class="btn" href="#how">See how it works</a></div>
+        </div>
+        <figure class="art float"><img src="assets/img/hero.webp" alt="Floating cloud islands with servers, containers and a data vault. A dotted attack path heads for the vault and is cut off by two shields, while two friendly robots and a person approving on a tablet close the gap." width="1536" height="864"><figcaption><a href="assets/img/original/hero.png">AI-generated illustration</a></figcaption></figure>
+      </div>
+      <h2 id="story">A cloud breach in six moves</h2>
+      <p class="sub">An illustrative story: the company and the timeline are invented, each move follows a pattern from the Microsoft Digital Defense Report 2026 or a Microsoft Threat Intelligence investigation, and every number comes from those sources. Step through the attack, then reveal what would have stopped each move. <span data-cite="mddr26Pdf,storm0501"></span></p>
+      <div class="card breach" data-r="breach"></div>
+      <h2>Three things to take away</h2>
+      <div class="g3" data-r="cards"></div>
+      <h2>By the numbers</h2>
+      <div class="nums" data-r="numbers"></div>
+      <h2>Myth or fact?</h2>
+      <p class="sub">Three common misunderstandings about cloud security posture, answered from Microsoft Learn.</p>
+      <div class="myths" data-r="myths"></div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="panel" id="p-how" role="tabpanel" aria-labelledby="t-how" hidden>
+      <p class="eyebrow">How it works</p>
+      <h2 class="first">From connecting your clouds to proving compliance</h2>
+      <p class="sub">Defender for Cloud is a cloud-native application protection platform (CNAPP): posture management, workload protection and DevOps security in one product, across Azure, AWS, Google Cloud and on-premises machines. <span data-cite="learnIntro"></span></p>
+      <figure class="art"><img src="assets/img/how.webp" alt="Floating cloud islands with servers, containers, databases, a code folder and an on-premises building send glowing paths into one crystal hub. From the hub, beams rise to a checklist, a path diagram and a shield with a bell, while a blue robot sorts cards and a person with a tablet watches." width="1440" height="810" loading="lazy" decoding="async"><figcaption><a href="assets/img/original/how.png">AI-generated illustration</a></figcaption></figure>
+      <div data-r="flow"></div>
+      <h2>Seven areas, one platform</h2>
+      <div class="chain-wrap"><div class="chain-h"><span class="chain-k">Areas</span><span>Select an area to see what it shows and what helps</span></div><div class="chain" data-r="stages" role="group" aria-label="Areas"></div></div>
+      <div class="card chain-d" data-r="stages-d" data-swap="h" aria-live="polite"></div>
+      <h2 id="how-spm">The posture family</h2>
+      <p class="sub">Posture management is a family: each member looks at a different part of the estate, and most of them come with Defender CSPM. <span data-cite="learnCspm"></span></p>
+      <div class="g3" data-r="spm"></div>
+      <h2 id="how-cspm">Free and paid posture management</h2>
+      <p class="sub">Every subscription can start with Foundational CSPM at no cost. Defender CSPM adds risk prioritisation, attack paths and the context behind them. <span data-cite="learnCspm"></span></p>
+      <div data-r="compare"></div>
+      <h2 id="how-compliance">Prove it: regulatory compliance</h2>
+      <p class="sub">Defender for Cloud maps its assessments to regulatory and industry standards, so you can track compliance and give auditors evidence. Click through the dashboard below. <span data-cite="learnCompliance"></span></p>
+      <div data-r="mock-comp"></div>
+    </section>
+
+    <!-- SIMULATION -->
+    <section class="panel" id="p-simulate" role="tabpanel" aria-labelledby="t-simulate" hidden>
+      <p class="eyebrow">Try it</p>
+      <h2 class="first">Turn Defender for Cloud on, one component at a time</h2>
+      <p class="sub">Nine scenarios across Azure, AWS, on-premises, code platforms and AI, including attack paths that meet at a choke point. Pick one, choose which Defender for Cloud components are on, and run an attacker’s agent against the estate. Then compare every starting point in the table under the map. <span data-cite="learnIntro,learnMatrix"></span></p>
+      <p class="note">Illustrative: fictional organisations, generic steps and made-up timings, shaped by Microsoft Learn. Alert texts quote Microsoft Learn alert names; where Learn lists only a detection category, the text says so. Posture components assume your team fixed what they found before the attack. It contains no attack instructions.</p>
+
+      <div class="card sim" id="sim">
+        <div class="sim-step sim-head">
+          <h4 class="sim-lab" id="sim-l1"><span class="sn" aria-hidden="true">1</span>Choose a scenario</h4>
+          <div class="sim-pick">
+            <div class="scn-grid" data-sim="scn" role="group" aria-labelledby="sim-l1"></div>
+            <div class="scn-info">
+              <p class="scn-door" data-sim="door" translate="no"></p>
+              <p class="brief" data-sim="brief"></p>
+              <p class="small">Attacker’s goal: <span class="goal" data-sim="goal"></span></p>
+            </div>
+          </div>
+        </div>
+        <div class="sim-step sim-defs">
+          <div class="row"><h4 class="sim-lab" id="sim-l2"><span class="sn" aria-hidden="true">2</span>Turn components on or off</h4><span class="small muted">Start from</span><span data-sim="presets" class="chips"></span></div>
+          <div class="chips" data-sim="defs" role="group" aria-labelledby="sim-l2"></div>
+          <p class="small muted">Hover or long-press a component to see what it covers. Changing components resets the run.</p>
+        </div>
+        <div class="sim-step sim-ctl">
+          <h4 class="sim-lab" id="sim-l3"><span class="sn" aria-hidden="true">3</span>Run the attack</h4>
+          <button type="button" class="btn primary" data-sim="run" aria-pressed="false">▶ Run</button>
+          <button type="button" class="btn" data-sim="step">Step 10 min</button>
+          <button type="button" class="btn" data-sim="reset">Reset</button>
+          <span class="small muted sim-sp" id="sim-sp">Speed</span>
+          <div class="seg" data-sim="speed" role="group" aria-labelledby="sim-sp"></div>
+          <span class="clock" data-sim="clock" aria-live="off">T+00:00</span>
+        </div>
+        <div class="sim-grid">
+          <div>
+            <div class="swipe"><svg class="sim-map" data-sim="map" viewBox="0 0 720 400" role="img" aria-label="Map of the fictional estate. Coral means attacker reach, blue means blocked."></svg></div>
+            <p class="swipe-hint">Swipe sideways to see the whole map.</p>
+            <div class="legend"><span class="k-atk">Attacker reach</span><span class="k-intel">Blocked</span></div>
+          </div>
+          <div class="sim-side">
+            <div><h4>Attacker’s agents</h4><div data-sim="workers"></div></div>
+            <div><h4>Next steps</h4><ol class="queue" data-sim="queue"></ol></div>
+            <div class="stats" data-sim="stats"></div>
+          </div>
+        </div>
+        <div data-sim="result" class="result" role="status" data-reveal hidden></div>
+        <p class="sim-lesson" data-sim="lesson"></p>
+        <div class="sim-cmp" data-sim="compare"></div>
+        <div class="sim-bottom">
+          <div><h4>Attack and Defender log</h4><ol class="log" data-sim="log"></ol></div>
+          <div><h4>One goal becomes a tree of steps</h4><div class="tree" data-sim="tree"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COVERAGE -->
+    <section class="panel" id="p-coverage" role="tabpanel" aria-labelledby="t-coverage" hidden>
+      <p class="eyebrow">Coverage</p>
+      <h2 class="first">Layer by layer, cloud by cloud</h2>
+      <p class="sub">Hybrid and multicloud adoption adds risk at every layer: more identity models, more consoles, more places for data and secrets to hide. Pick a layer to see the risks, what Defender for Cloud does about them, and how well each environment is covered. <span data-cite="mcsrBlog,learnMatrix"></span></p>
+      <figure class="art"><img src="assets/img/coverage.webp" alt="Four floating islands, three with servers, containers and databases and one with an on-premises building, each wrapped in layered rings. A green robot inspects a floating copy of a server disk, a sensor beacon pulses on a server rack, and a blue robot holds a stack of layers marked with a key, a globe, a server, a cube, a database and code brackets." width="1440" height="810" loading="lazy" decoding="async"><figcaption><a href="assets/img/original/coverage.png">AI-generated illustration</a></figcaption></figure>
+      <div class="nums" data-r="numbers" data-k="COV_NUMBERS"></div>
+      <div data-r="layers"></div>
+      <h2 id="coverage-agents">Agentless or with an agent?</h2>
+      <p class="sub">Posture runs without agents, through cloud APIs and disk snapshots. Runtime protection on machines and Kubernetes nodes uses a sensor. Filter by model to see which is which. <span data-cite="learnAgentless,learnCtrArch"></span></p>
+      <div class="card howsee" data-r="howsee"></div>
+      <div data-r="agentmodel"></div>
+      <h2 id="coverage-matrix">Which plan covers which cloud</h2>
+      <p class="sub">Coverage as the multicloud support matrix states it today. Several plans protect Azure services only; posture reaches further than threat protection. <span data-cite="learnMatrix"></span></p>
+      <div data-r="covmatrix"></div>
+      <h2 id="coverage-devops">Code to cloud: DevOps security</h2>
+      <p class="sub">Connect your code platforms to see their posture and findings next to the cloud resources they deploy. What Defender for Cloud gets depends on the platform and the tools you run. <span data-cite="learnDevopsIntro,learnDevops"></span></p>
+      <div data-r="devops"></div>
+    </section>
+
+    <!-- AGENTIC SOC -->
+    <section class="panel" id="p-fix" role="tabpanel" aria-labelledby="t-fix" hidden>
+      <p class="eyebrow">Agentic SOC</p>
+      <h2 class="first">Close the gap between finding and fixing</h2>
+      <p class="sub">Attackers can exploit a vulnerability within hours, while patching often takes days or weeks. Defender for Cloud and Microsoft Perception meet in the Microsoft Defender portal: Defender for Cloud finds exposures and detects attacks across your clouds, and Perception’s agents rank what it finds, plan the fix and carry it out once a person approves. That hand-off from finding to fix is what this tab calls an agentic SOC. <span data-cite="tcIgnite,learnXdr,learnPercOverview"></span></p>
+      <figure class="art"><img src="assets/img/agents.webp" alt="Coral alert cards stream onto a cloud island where a red robot scans a map of paths through a telescope, a blue robot sorts the alerts into stacks, and a green robot hands a shield-and-wrench plan to a person who approves it with a thumbs up. The cards leave as teal check marks." width="1440" height="810" loading="lazy" decoding="async"><figcaption><a href="assets/img/original/agents.png">AI-generated illustration</a></figcaption></figure>
+      <div class="g3 soc-why">
+        <div class="card"><div class="card-head"><span class="tile prod sm" aria-hidden="true"><img class="pi" src="assets/img/products/defender-for-cloud.svg" alt="" width="24" height="24"></span><h3>It runs on Defender for Cloud’s signals</h3></div>
+          <p>Posture findings and attack paths from Defender CSPM, and alerts from the workload protection plans, all land in the Microsoft Defender portal. The Posture Prioritization Agent weighs those findings, and the Triage Agent works the same alert queue. <span data-cite="learnXdr,learnPosture,learnPercCats"></span></p></div>
+        <div class="card"><div class="card-head"><span class="tile sm vio" aria-hidden="true"><svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-wrench"/></svg></span><h3>A finding isn’t a fix</h3></div>
+          <p>Defender for Cloud ranks each attack path by risk and lists the recommendations that close it. The Risk Reduction Agent <span class="pv">Preview</span> turns the top findings into a remediation or temporary protection plan, and a person approves high-impact actions. <span data-cite="learnManageAttackPath,learnRiskRed"></span></p></div>
+        <div class="card"><div class="card-head"><span class="tile sm atk" aria-hidden="true"><svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-clipboard_task"/></svg></span><h3>One queue, the whole attack</h3></div>
+          <p>Defender for Cloud alerts become incidents next to endpoint, identity and email alerts. The Triage Agent covers about 80% of alerts in a typical Microsoft Defender queue, and the Attack Investigation Agent follows an attack across endpoints, identities, email and cloud resources. <span data-cite="learnXdr,bon"></span></p></div>
+      </div>
+
+      <h2 id="fix-loop">The loop, step by step</h2>
+      <div data-r="fixflow"></div>
+      <p class="note">Availability as announced in the Microsoft Ignite 2026 Book of News: Microsoft Perception is generally available, and the Reduce exposure risk playbook is in preview. Some Microsoft Learn pages for Perception still show an older preview notice. Check availability for your own tenant. <span data-cite="bon,learnRiskRed"></span></p>
+
+      <h2 id="fix-agents">Meet the agents</h2>
+      <p class="sub">Perception groups its agents like a security team: red agents expose weaknesses before attackers exploit them, blue agents detect, triage and investigate, and green agents remediate and harden. These are the ones that matter most for cloud posture. The Risk Reduction Agent sits with the green team here because it plans remediation; Learn’s category page doesn’t list it yet. Select View details to see each agent’s role in your cloud. <span data-cite="learnPercOverview,learnPercCats"></span></p>
+      <div class="pt" data-r="pc-team"></div>
+
+      <h2 id="fix-playbooks">Which playbook, when</h2>
+      <p class="sub">Playbooks are reusable workflows. Each one names the agents it runs and the input it needs; all of them can be run by hand, and some can be triggered by automation rules. Pick what’s happening to narrow the list, then select a playbook. <span data-cite="learnPercPlay"></span></p>
+      <div class="pw" data-r="pc-when"></div>
+
+      <h2>Protection before the patch</h2>
+      <div class="g2">
+        <div class="card"><div class="card-head"><span class="tile sm def" aria-hidden="true"><svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-shield_checkmark"/></svg></span><h3>Vulnerability shielding <span class="pv">Preview</span></h3></div>
+          <p>On by default in Microsoft Defender, it applies targeted, temporary protection to vulnerable systems in the gap between exposure and remediation. During an active attack it applies controls on its own, buying time for the permanent patch. <span data-cite="tcIgnite,bon"></span></p></div>
+        <div class="card"><div class="card-head"><span class="tile sm vio" aria-hidden="true"><svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-bot_sparkle"/></svg></span><h3>Agents against agents</h3></div>
+          <p>See Microsoft Perception work against an AI attack framework, step by step, on the companion site <a href="../msft-security-artex/#agentic-soc" translate="no">ARTEX, decoded</a>.</p></div>
+      </div>
+    </section>
+
+    <!-- PLANS & COST -->
+    <section class="panel" id="p-cost" role="tabpanel" aria-labelledby="t-cost" hidden>
+      <p class="eyebrow">Plans &amp; cost</p>
+      <h2 class="first">Count your estate, then estimate</h2>
+      <p class="sub">Defender for Cloud is moving to one billing unit, the Defender Workload Unit (DWU), for subscriptions whose plans you manage in the Microsoft Defender portal <span class="pv">Preview</span>. Each protected workload maps to a set number of DWUs, and the same model drives the estimate, the cost report and the bill. <span data-cite="learnDwuCost,learnPlanChanges"></span></p>
+      <div class="card cnt-cta" data-r="est-cta" id="cost-estimator"></div>
+
+      <h2 id="cost-checklist">The counting checklist</h2>
+      <p class="sub">The rows below follow the estimator’s own rows, so you can copy the numbers straight across. Open “How to count” for what each row includes and a ready-made Azure Resource Graph query. <span data-cite="estimator,learnArgStarter"></span></p>
+      <div class="arg-how">
+        <h3><span class="tile sm def" aria-hidden="true"><svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-play_circle"/></svg></span>How to run a query</h3>
+        <ol class="arg-steps">
+          <li><span class="arg-sh" aria-hidden="true"><span class="arg-ic"><svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-search"/></svg></span><span class="arg-no">01</span></span><b>Open Resource Graph Explorer</b><p>In the Azure portal, search for “resource graph” and select Resource Graph Explorer.</p></li>
+          <li><span class="arg-sh" aria-hidden="true"><span class="arg-ic"><svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-organization"/></svg></span><span class="arg-no">02</span></span><b>Check the scope</b><p>To count only part of your estate, select “Directory”, then choose a directory, management group or subscription.</p></li>
+          <li><span class="arg-sh" aria-hidden="true"><span class="arg-ic"><svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-play"/></svg></span><span class="arg-no">03</span></span><b>Paste and run</b><p>Open “How to count” on a row below and select “Copy query”. Paste it into “Query 1” and select “Run query”.</p></li>
+          <li><span class="arg-sh" aria-hidden="true"><span class="arg-ic"><svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-data_bar_vertical"/></svg></span><span class="arg-no">04</span></span><b>Read the count</b><p>The number is in the “Results” tab. Type it into the matching row of the estimator.</p></li>
+        </ol>
+        <p class="arg-src"><span class="small muted">Steps from the Resource Graph Explorer quickstart.</span> <span data-cite="learnArgPortal"></span></p>
+      </div>
+      <div data-r="count"></div>
+      <h2 id="cost-coverage">See and manage Defender coverage</h2>
+      <p class="sub">After you estimate, turn plans on where you need them. In the Microsoft Defender portal, Environments management <span class="pv">Preview</span> shows plan coverage for your Azure management groups and subscriptions, and where each one is managed. AWS accounts, Google Cloud projects, Azure DevOps and GitLab are still managed in Environment settings in the Azure portal. <span data-cite="mkPlansDp,learnPlanChanges"></span></p>
+      <div data-r="mock-cov"></div>
+      <p class="note">Plans you keep managing in the Azure portal stay on their current billing model during the transition. In the Defender portal, plans are set per tenant, management group or subscription, not per resource, and some plans use a different unit: containers are counted per node and storage per account. <span data-cite="learnPortalFaq,learnPlanChanges"></span></p>
+    </section>
+
+    <!-- FAQ & ACTION -->
+    <section class="panel" id="p-action" role="tabpanel" aria-labelledby="t-action" hidden>
+      <p class="eyebrow">FAQ</p>
+      <h2 class="first">Questions people ask</h2>
+      <p class="sub">Short answers from Microsoft Learn and Microsoft’s public announcements. Open a question to read the answer and its sources.</p>
+      <div data-r="faq"></div>
+
+      <p class="eyebrow mt2">Step 1 of 2 · Assess</p>
+      <h2 class="first" id="readiness">Readiness check: ten questions</h2>
+      <p class="sub">Answer honestly; your answers stay in this browser. Every answer shapes your 30/60/90-day plan below, and each question links to the tab that helps.</p>
+      <div class="card ready">
+        <ol class="rq" data-r="ready"></ol>
+        <div class="score" data-r="score"></div>
+      </div>
+
+      <div class="bridge" aria-hidden="true">
+        <span class="bl"></span>
+        <span class="bp"><svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-clipboard_task"/></svg>Your answers build the plan below<svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-calendar"/></svg></span>
+        <span class="bl"></span>
+        <span class="ba"></span>
+      </div>
+
+      <p class="eyebrow">Step 2 of 2 · Your plan</p>
+      <h2 class="first" id="your-plan">Your 30/60/90-day plan</h2>
+      <p class="sub">Built from your answers, and it updates as you change them. Each “Not yet” or “Partly” adds the actions that close that gap, in the phase where they fit; each “Yes” stays out. The tag on every action shows the question it comes from.</p>
+      <div class="plan-status" data-r="plan-status" data-swap aria-live="polite"></div>
+      <div class="plan" data-r="plan"></div>
+      <div data-r="inplace"></div>
+
+      <h2>What to take to leadership</h2>
+      <div class="g4" data-r="leaders"></div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="panel src" id="p-sources" role="tabpanel" aria-labelledby="t-sources" hidden>
+      <h2 class="first">Sources</h2>
+      <p class="sub">Public sources only: Microsoft Learn, Microsoft’s public announcements and Microsoft reports. Dates show when each page was published or read.</p>
+      <div data-r="sources"></div>
+
+      <div class="about" id="about">
+        <h2 class="first">Disclaimer</h2>
+        <ul>
+          <li>This is an <b>independent, personal learning project</b> by Indra Permana Rusli. He works at Microsoft, but this site isn’t part of that role. The views are his own.</li>
+          <li><b>Microsoft isn’t involved:</b> it hasn’t produced, reviewed, sponsored or endorsed this site. It isn’t official Microsoft documentation, guidance or support.</li>
+          <li><b>Microsoft Security is one possible solution</b>, not the only one. The principles come from public government and industry guidance and apply whatever tools you use.</li>
+          <li><b>Check before you act.</b> Product names, features, licensing and preview status change. Confirm on Microsoft Learn for your own tenant.</li>
+          <li>Simulations, scenarios and the breach story on the Overview tab are <b>illustrative</b>: fictional organisations, generic steps, made-up timings. The story’s numbers come from the reports it cites. None of them contain attack instructions.</li>
+          <li>The agent gallery and playbook table on the Agentic SOC tab follow the layout of Microsoft Perception’s pages. They’re <b>drawn for this site</b>, not screenshots.</li>
+          <li>The click-through mock-ups of Defender coverage and regulatory compliance are <b>drawn for this site</b> after the real products, not screenshots. Every name, count and score in them is fictional.</li>
+          <li>The Plans &amp; cost tab gives no prices: use Microsoft’s official Cloud Security Cost Estimator for an estimate, and your agreement for actual pricing.</li>
+          <li>Everything is provided <b>“as is”, without warranty</b>. Use it at your own risk.</li>
+          <li>Microsoft, Microsoft Defender, Microsoft Defender for Cloud, Microsoft Perception, Microsoft Entra, Microsoft Intune, Microsoft Sentinel, Microsoft Purview, Microsoft Security Copilot, Microsoft 365, Azure, GitHub and related marks are trademarks of the Microsoft group of companies. MITRE ATT&amp;CK<sup>®</sup> is a registered trademark of The MITRE Corporation. AWS, Google Cloud, GitLab and other names belong to their owners.</li>
+          <li>Product icons are Microsoft’s published <a href="https://learn.microsoft.com/azure/architecture/icons/" target="_blank" rel="noopener">Azure</a> and <a href="https://learn.microsoft.com/entra/architecture/architecture-icons" target="_blank" rel="noopener">Microsoft Entra</a> architecture icons, used unmodified as Microsoft permits for diagrams and training material. They illustrate the Microsoft services discussed and don’t imply endorsement. The Azure, AWS and Google Cloud logos only mark those clouds next to their names; the AWS and Google Cloud logos belong to Amazon.com, Inc. or its affiliates and to Google LLC. Other icons are <a href="https://github.com/microsoft/fluentui-system-icons" target="_blank" rel="noopener">Fluent UI System Icons</a> (© Microsoft Corporation, MIT License).</li>
+          <li>The illustrations were generated with GPT Image 2.5 (Sunburst) for this site. Select a caption to open the original file, which keeps its Content Credentials (C2PA).</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p><span translate="no">Cloud, secured</span> · a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 4 December 2026.</p>
+      <p><a href="../">More learning material</a> · <a href="https://github.com/indra-pr/learning/tree/main/msft-security-cloud">Source on GitHub</a> · <a href="#about">Disclaimer</a></p>
+    </div>
+  </footer>
+</body>
+</html>
