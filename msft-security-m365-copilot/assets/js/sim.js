@@ -211,8 +211,8 @@
       const s = tab === "simulate" && D.scen.find(x => x.id === sub);
       if (s) { choose(s, false); setTimeout(() => box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), 80); }
     };
-    const pl = hooks.leave.simulate;
-    hooks.leave.simulate = () => { if (pl) pl(); if (timers.length) { clear(); if (ran) run(false); } };
+    const pl = hooks.leave.get("simulate");
+    hooks.leave.set("simulate", () => { if (pl) pl(); if (timers.length) { clear(); if (ran) run(false); } });
 
     // QA and string recording: every scenario under every preset, plus each switch alone.
     window.SITE_QA = window.SITE_QA || {};
