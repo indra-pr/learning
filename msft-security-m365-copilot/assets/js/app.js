@@ -97,9 +97,9 @@
     play.addEventListener("click", () => { if (timer) stop(); else { touched = true; start(); } });
     set(0);
     if (window.ResizeObserver) new ResizeObserver(place).observe(track);
-    const pe = hooks.enter.how, pl = hooks.leave.how;
-    hooks.enter.how = () => { if (pe) pe(); requestAnimationFrame(place); };
-    hooks.leave.how = () => { if (pl) pl(); if (timer) { clearInterval(timer); timer = null; play.textContent = T("▶ Play"); } };
+    const pe = hooks.enter.get("how"), pl = hooks.leave.get("how");
+    hooks.enter.set("how", () => { if (pe) pe(); requestAnimationFrame(place); });
+    hooks.leave.set("how", () => { if (pl) pl(); if (timer) { clearInterval(timer); timer = null; play.textContent = T("▶ Play"); } });
     if (!reduce && "IntersectionObserver" in window) {
       const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !touched) { io.disconnect(); start(); } }, { threshold: .5 });
       io.observe(track);

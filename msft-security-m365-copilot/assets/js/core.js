@@ -64,9 +64,9 @@
 
   /* ---------- tabs and routing: #tab, #tab-section (scrolls to id "tab-section" or "section"), #about ---------- */
   let TABS = [], current = null;
-  const hooks = { enter: {}, leave: {} };
+  const hooks = { enter: new Map(), leave: new Map() };
   function runHook(group, tab) {
-    const hook = Object.prototype.hasOwnProperty.call(group, tab) && group[tab];
+    const hook = group.get(tab);
     if (typeof hook === "function") hook();
   }
   const ALIASES = S.ALIASES || {};          // renamed tabs keep old links working: { oldTab: "newTab" }
