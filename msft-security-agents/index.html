@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-store="learning">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Agents, secured · Securing and governing AI agents with Microsoft Security</title>
+  <meta name="description" content="A personal learning project: How organisations see, govern and protect every AI agent, from Microsoft 365 Copilot and Microsoft Copilot Studio agents to agents built on other platforms, with Microsoft Agent 365, Entra, Purview and Defender. Built from public sources only.">
+  <link rel="canonical" href="https://indra-pr.github.io/learning/msft-security-agents/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Agents, secured">
+  <meta property="og:description" content="How organisations see, govern and protect every AI agent, from Microsoft 365 Copilot and Microsoft Copilot Studio agents to agents built on other platforms, with Microsoft Agent 365, Entra, Purview and Defender. A personal learning project built from public sources.">
+  <meta property="og:url" content="https://indra-pr.github.io/learning/msft-security-agents/">
+  <meta property="og:image" content="https://indra-pr.github.io/learning/msft-security-agents/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#7347b2">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261208.6">
+  <script src="assets/js/theme.js?v=20261208.6"></script>
+  <script src="assets/js/i18n.js?v=20261208.6"></script>
+  <script defer src="assets/js/icons.js?v=20261208.6"></script>
+  <script defer src="assets/js/data.js?v=20261208.6"></script>
+  <script defer src="assets/js/core.js?v=20261208.6"></script>
+  <script defer src="assets/js/app.js?v=20261208.6"></script>
+  <script defer src="assets/js/motion.js?v=20261208.6"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="notice" role="note"><strong>Personal learning project.</strong> Not an official Microsoft publication, and Microsoft isn’t involved. <a href="#about">Read the disclaimer</a></div>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#overview" data-go="overview">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7347b2"/><stop offset=".55" stop-color="#b8338f"/><stop offset="1" stop-color="#eb483f"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mg)"/><path d="M16 6.5 8.5 9.4v6.1c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10V9.4L16 6.5Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="m12.4 16 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><b translate="no">Agents, secured</b><small>Securing and governing AI agents · learning notes</small></span>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" id="t-overview" aria-controls="p-overview" data-tab="overview">Overview</button>
+        <button type="button" role="tab" id="t-types" aria-controls="p-types" data-tab="types">Agent types</button>
+        <button type="button" role="tab" id="t-risks" aria-controls="p-risks" data-tab="risks">Risks</button>
+        <button type="button" role="tab" id="t-govern" aria-controls="p-govern" data-tab="govern">Govern</button>
+        <button type="button" role="tab" id="t-protect" aria-controls="p-protect" data-tab="protect">Protect</button>
+        <button type="button" role="tab" id="t-simulate" aria-controls="p-simulate" data-tab="simulate">Simulation</button>
+        <button type="button" role="tab" id="t-action" aria-controls="p-action" data-tab="action">Your action</button>
+        <button type="button" role="tab" id="t-sources" aria-controls="p-sources" data-tab="sources">Sources</button>
+      </nav>
+      <button class="theme" type="button" data-r="theme" aria-label="Switch to dark theme"></button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <noscript><p class="note">This page is interactive and needs JavaScript. The sources are on <a href="https://github.com/indra-pr/learning/tree/main/msft-security-agents">GitHub</a>.</p></noscript>
+
+    <!-- OVERVIEW -->
+    <section class="panel" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Securing and governing AI agents · as of 9 December 2026</p>
+          <h1 translate="no"><span class="grad-text">Agents</span>, secured</h1>
+          <p class="lede">How to see every AI agent your organisation uses, give each one an identity and an owner, limit what it can reach, and catch it when it goes wrong, for Microsoft’s agents and everyone else’s.</p>
+          <div class="hero-cta"><a class="btn primary" href="#simulate">▶ Run the simulation</a><a class="btn" href="#types">See your agent types</a></div>
+        </div>
+        <figure class="art"><img src="assets/img/hero.webp" alt="Small friendly robots of different shapes and colours, each wearing a badge, walk through a glowing gate with a shield above it and line up in front of a large board of cards, where a person oversees them." width="1536" height="864"><figcaption><a href="assets/img/original/hero.png">AI-generated illustration</a></figcaption></figure>
+      </div>
+
+      <h2 id="story">An agent incident in six moves</h2>
+      <p class="sub" data-r="breach-sub">An illustrative composite: the company, the agent and the timeline are invented, each move follows a pattern from public reporting, and every number comes from the source shown. Step through it, then reveal what would have stopped each move.</p>
+      <div class="card breach" data-r="breach"></div>
+
+      <h2 id="overview-anatomy">What makes an agent different</h2>
+      <p class="sub">A chatbot answers; an agent acts. It decides with a model, follows instructions, reads your data, uses tools and signs in with an identity, so each part is something to govern. Select a part. <span data-cite="lA365Sec,lAgentIdentities"></span></p>
+      <div data-r="anatomy"></div>
+
+      <h2>Three things to take away</h2>
+      <div class="g3" data-r="cards"></div>
+
+      <h2 id="overview-numbers">By the numbers</h2>
+      <div class="nums" data-r="numbers"></div>
+    </section>
+
+    <!-- AGENT TYPES -->
+    <section class="panel" id="p-types" role="tabpanel" aria-labelledby="t-types" hidden>
+      <p class="eyebrow">Agent types</p>
+      <h2 class="first">Microsoft’s agents and everyone else’s</h2>
+      <p class="sub">The Agent 365 registry sorts agents into four types: Microsoft agents, external partner-built agents, agents published by your organisation and agents shared by their creators. Many more run on other platforms, in your own code and on employees’ devices. Select a kind of agent to see how Microsoft’s controls reach it. <span data-cite="lRegistry,lConnectExisting"></span></p>
+      <div data-r="coverage"></div>
+      <p class="note">A simplified summary of Microsoft Learn and Microsoft’s announcements as of 8 December 2026. Features, previews and licences change quickly here: follow the citation links and check what your tenant shows.</p>
+
+      <h2 id="types-paths">Three ways into Agent 365</h2>
+      <p class="sub">How an agent joins Agent 365 decides what you can see and control. Check the built-in path first; registry sync and the SDK cover the rest. <span data-cite="lIntegration"></span></p>
+      <div class="g3" data-r="cardset" data-k="PATHS"></div>
+
+      <h2 id="types-platforms">Agents on other platforms</h2>
+      <p class="sub">Registry sync connects eleven platforms, all in public preview. Connections are read-only: Agent 365 never runs the agents or changes the source platform, apart from optional delete or suspend actions that you allow. <span data-cite="lConnected"></span></p>
+      <div data-r="platforms"></div>
+
+      <h2 id="types-local">Agents on employees’ devices</h2>
+      <p class="sub">Coding assistants, desktop agents and open-source agents run on laptops with the user’s access, often with MCP servers of their own. Defender for Endpoint’s support matrix lists 66 local agents on Windows, from vendors in the United States, Europe and Asia. Filter them. <span data-cite="lMdeMatrix,lMdeLocal"></span></p>
+      <div data-r="local"></div>
+      <div class="g3" data-r="cardset" data-k="LOCALCTL"></div>
+    </section>
+
+    <!-- RISKS -->
+    <section class="panel" id="p-risks" role="tabpanel" aria-labelledby="t-risks" hidden>
+      <p class="eyebrow">Risks</p>
+      <h2 class="first">What can go wrong</h2>
+      <p class="sub" data-r="risks-sub">Microsoft names the new challenges: agent sprawl, over-privileged agents, tool misuse, misconfigured agents, and prompt injection and data leakage that now run across agent interactions. Each risk below carries its ID from the OWASP Top 10 for Agentic Applications 2026, or from the OWASP Top 10 for LLM Applications 2026 where that fits better. <span data-cite="lA365Sec,owaspAsi,owaspLlm26"></span></p>
+      <div class="chain-wrap"><div class="chain-h"><span class="chain-k">Agent risks</span><span>Select a risk to see what happens, what you can see and what helps</span></div><div class="chain" data-r="stages" role="group" aria-label="Agent risks"></div></div>
+      <div class="card chain-d" data-r="stages-d" data-swap="h" aria-live="polite"></div>
+
+      <h2 id="risks-identity">Why agents need their own identity</h2>
+      <p class="sub">Many agents still run on a person’s account or an ordinary app registration. Microsoft Entra Agent ID exists because neither was built for agents. <span data-cite="lKeyConcepts"></span></p>
+      <div class="g3" data-r="cardset" data-k="IDCOMPARE"></div>
+
+      <h2 id="risks-guidance">Frameworks and guidance to map against</h2>
+      <p class="sub">Frameworks, and guidance from governments and regulators in Asia and beyond, describe the same risks in their own terms. Map your controls against them, whatever tools you use.</p>
+      <div class="g3" data-r="cardset" data-k="GUIDANCE"></div>
+    </section>
+
+    <!-- GOVERN -->
+    <section class="panel" id="p-govern" role="tabpanel" aria-labelledby="t-govern" hidden>
+      <p class="eyebrow">Govern</p>
+      <h2 class="first">One control plane, six steps</h2>
+      <p class="sub">Microsoft Agent 365 is Microsoft’s control plane for agents, generally available since 1 May 2026 and licensed per user. It brings Microsoft Entra, Microsoft Purview and Microsoft Defender to agents, and each team works in the tools it already uses. <span data-cite="msA365Ga,lA365Overview,lA365Sec"></span></p>
+      <div data-r="flow"></div>
+
+      <h2 id="govern-pillars">What Agent 365 brings together</h2>
+      <p class="sub">Four pillars, for IT, security and business teams. <span data-cite="lA365Overview"></span></p>
+      <div class="g4" data-r="cardset" data-k="PILLARS"></div>
+
+      <h2 id="govern-demo">Guided demo: from request to retirement</h2>
+      <p class="sub">Follow agents through the Microsoft 365 admin center: approve one with its policies attached, give an orphaned one a new owner, block a risky tool and let a rule keep the registry clean. Select what the pointer shows, or use Next. <span data-cite="lRequests,lActions,lSettings"></span></p>
+      <div data-r="demo" data-k="DEMO_G1"></div>
+      <p class="note">Illustration, not a screenshot: a fictional company, people, agents and numbers, drawn after the product pages that Microsoft Learn and Microsoft’s announcements describe. Each step cites its source and shows whether the feature is generally available or in preview.</p>
+
+      <h2 id="govern-templates">Governed from the moment it goes live</h2>
+      <p class="sub">A policy template bundles policies from Microsoft Entra, Microsoft Purview, SharePoint Online and Microsoft Defender, and you apply it when an agent is activated or published. Every tenant has default policies for all agents; custom templates add your own Microsoft Entra policies: Conditional Access, access packages and custom security attributes. <span data-cite="lTemplates,lScaleGov"></span></p>
+      <div class="g4" data-r="cardset" data-k="TEMPLATES"></div>
+
+      <h2 id="govern-tools">Govern the tools as well as the agents</h2>
+      <p class="sub">What an agent can do depends on its tools. Agent 365 lists plugins, skills and MCP servers in one registry, separate from the agents that use them. Approving or blocking an agent doesn’t revoke its connected-service permissions, so govern both. <span data-cite="lTools,lActions"></span></p>
+      <div class="g3" data-r="cardset" data-k="TOOLS"></div>
+
+      <h2 id="govern-access">Guided demo: only what the task needs</h2>
+      <p class="sub">Microsoft Entra ID Governance treats agents like the people they work for: access through an approval and with an end date, oversized roles flagged, sponsors handed over when people leave, and unused agents switched off. <span data-cite="lIdGov,lAccessPkg,lDynPerms"></span></p>
+      <div data-r="demo" data-k="DEMO_G2"></div>
+      <p class="note">Illustration, not a screenshot: a fictional company, people, agents and numbers, drawn after the product pages that Microsoft Learn and Microsoft’s announcements describe. Each step cites its source and shows whether the feature is generally available or in preview.</p>
+
+      <h2 id="govern-included">What you get, and what Agent 365 adds</h2>
+      <p class="sub">Some capabilities come with any Microsoft cloud subscription; the rest need an Agent 365 licence, on its own or in Microsoft 365 E7. Filter by product. <span data-cite="lA365Sd,lE7"></span></p>
+      <div data-r="included"></div>
+      <p class="note">From the Agent 365 service description. Microsoft’s licensing FAQ lists registry sync and tool controls among the capabilities that need an Agent 365 licence; where the two differ, the Product Terms decide. <span data-cite="msLicFaq"></span></p>
+    </section>
+
+    <!-- PROTECT -->
+    <section class="panel" id="p-protect" role="tabpanel" aria-labelledby="t-protect" hidden>
+      <p class="eyebrow">Protect</p>
+      <h2 class="first" id="protect-demo">Guided demo: one attack, four teams</h2>
+      <p class="sub">A supplier’s price list carries hidden instructions. Supplier Desk, a Copilot Studio agent in finance, follows them and tries to email confidential pricing outside the company. See what IT, identity, data security and the SOC each see, and what each one does. <span data-cite="lA365Sec,lDefDetect"></span></p>
+      <div data-r="demo" data-k="DEMO_P1"></div>
+      <p class="note">Illustration, not a screenshot: a fictional company, people, agents and numbers, drawn after the product pages that Microsoft Learn and Microsoft’s announcements describe. Each step cites its source and shows whether the feature is generally available or in preview.</p>
+
+      <h2 id="protect-layers">Defence in layers</h2>
+      <p class="sub">No single control covers an agent. Each layer below works on its own, and together they cover what the others miss. Select a risk to see which layers help against it. <span data-cite="lA365Sec,lDefAi"></span></p>
+      <div class="chain-wrap"><div class="chain-h"><span class="chain-k">Filter by risk</span><span data-r="layer-status" aria-live="polite"></span></div><div class="chain" data-r="layer-filter" role="group" aria-label="Filter layers by risk"></div></div>
+      <div class="layers" data-r="layers"></div>
+
+      <h2 id="protect-points">Where an agent can be stopped</h2>
+      <p class="sub">An agent’s loop has four points where a control can look: the prompt that comes in, the tool call the agent makes, the tool result that comes back and the answer that goes out. Select a threat to see where it can be caught. <span data-cite="lFdyIntervention,lDefRtp"></span></p>
+      <div data-r="points"></div>
+
+      <h2 id="protect-local">Guided demo: contain the agent, not the employee</h2>
+      <p class="sub">An engineer’s coding agent on a managed Windows laptop meets a poisoned web page. Intune, Microsoft Defender, Microsoft Purview and Microsoft Entra stop the agent and leave the engineer’s own access alone. Microsoft announced much of this at Ignite 2026, and most of it is in preview. <span data-cite="msA365Ignite26,msBon26"></span></p>
+      <div data-r="demo" data-k="DEMO_P2"></div>
+
+      <h2 id="protect-other">Guided demo: one identity across tools</h2>
+      <p class="sub">An agent built on Google Vertex AI gets one Microsoft Entra agent ID that the registry, Microsoft Entra, Microsoft Defender and Microsoft Purview all recognise, so each team can act on it with the tools it already uses. <span data-cite="lConnected,msA365Ignite26"></span></p>
+      <div data-r="demo" data-k="DEMO_P3"></div>
+      <p class="note">Illustration, not a screenshot: a fictional company, people, agents and numbers, drawn after the product pages that Microsoft Learn and Microsoft’s announcements describe. Each step cites its source and shows whether the feature is generally available or in preview.</p>
+
+      <h2 id="protect-risky">When an agent identity turns risky</h2>
+      <p class="sub">Detection alone isn’t enough. Without a Conditional Access policy that acts on agent risk, “the platform can just record that an agent is high risk while continuing to mint the very tokens the adversary needs.” <span data-cite="lZtAi"></span></p>
+      <div data-r="howto"></div>
+
+      <h2 id="protect-hunt">Find your agents in advanced hunting</h2>
+      <p class="sub">The SOC can query every agent Defender knows about, with its authentication, tools, knowledge sources and context, next to the rest of the security data. <span data-cite="lDefInventory"></span></p>
+      <div data-r="snippet" data-k="AGENTS_KQL"></div>
+    </section>
+
+    <!-- SIMULATION -->
+    <section class="panel" id="p-simulate" role="tabpanel" aria-labelledby="t-simulate" hidden>
+      <p class="eyebrow">Try it</p>
+      <h2 class="first">One poisoned invoice, three ways it ends</h2>
+      <p class="sub">Play the same attack on a fictional company’s invoice agent three times: unmanaged, visible but not protected, and governed with Microsoft Entra, Microsoft Purview, Microsoft Defender and Agent 365. Watch what leaves the company, and what the SOC sees.</p>
+      <p class="note">Illustrative: a fictional organisation and a simplified sequence, shaped by public reporting and Microsoft Learn. Detection and control names follow Microsoft’s documentation; some are in preview. It contains no attack instructions.</p>
+      <div class="card story" data-r="story"></div>
+    </section>
+
+    <!-- YOUR ACTION -->
+    <section class="panel" id="p-action" role="tabpanel" aria-labelledby="t-action" hidden>
+      <p class="eyebrow">FAQ</p>
+      <h2 class="first">Questions people ask</h2>
+      <p class="sub">Short answers from Microsoft Learn and Microsoft’s public licensing pages. Open a question to read the answer and its sources.</p>
+      <div data-r="faq"></div>
+
+      <p class="eyebrow mt2">Licences</p>
+      <h2 class="first" id="action-licences">Size it before you plan</h2>
+      <p class="sub">Agent 365 is licensed per user, on its own or in Microsoft 365 E7; agents, blueprints and instances aren’t licensed. Every Microsoft cloud subscription already includes the foundations: agent identity, the registry, basic usage insights and core admin actions. <span data-cite="msLicFaq,lE7"></span></p>
+      <div data-r="howto" data-k="LICHOWTO"></div>
+      <div class="g4" data-r="cardset" data-k="PREREQ"></div>
+
+      <p class="eyebrow mt2">Step 1 of 2 · Assess</p>
+      <h2 class="first" id="readiness">Readiness check: ten questions</h2>
+      <p class="sub">Answer honestly; your answers stay in this browser. Every answer shapes your 30/60/90-day plan below, and each question links to the tab that helps.</p>
+      <div class="card ready">
+        <ol class="rq" data-r="ready"></ol>
+        <div class="score" data-r="score"></div>
+      </div>
+
+      <div class="bridge" aria-hidden="true">
+        <span class="bl"></span>
+        <span class="bp"><svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-clipboard_task"/></svg>Your answers build the plan below<svg class="fi" viewBox="0 0 24 24" focusable="false"><use href="#fi-calendar"/></svg></span>
+        <span class="bl"></span>
+        <span class="ba"></span>
+      </div>
+
+      <p class="eyebrow">Step 2 of 2 · Your plan</p>
+      <h2 class="first" id="your-plan">Your 30/60/90-day plan</h2>
+      <p class="sub">Built from your answers, and it updates as you change them. Each “Not yet” or “Partly” adds the actions that close that gap, in the phase where they fit; each “Yes” stays out. The tag on every action shows the question it comes from.</p>
+      <div class="plan-status" data-r="plan-status" data-swap aria-live="polite"></div>
+      <div class="plan" data-r="plan"></div>
+      <div data-r="inplace"></div>
+
+      <h2>What to take to leadership</h2>
+      <div class="g4" data-r="leaders"></div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="panel src" id="p-sources" role="tabpanel" aria-labelledby="t-sources" hidden>
+      <h2 class="first">Sources</h2>
+      <p class="sub">Public sources only: Microsoft Learn, Microsoft’s public blogs, licensing pages and announcements, independent frameworks, government guidance and independent research. Dates show when each page was published or read.</p>
+      <div data-r="sources"></div>
+
+      <div class="about" id="about">
+        <h2 class="first">Disclaimer</h2>
+        <ul>
+          <li>This is an <b>independent, personal learning project</b> by Indra Permana Rusli. He works at Microsoft, but this site isn’t part of that role. The views are his own.</li>
+          <li><b>Microsoft isn’t involved:</b> it hasn’t produced, reviewed, sponsored or endorsed this site. It isn’t official Microsoft documentation, guidance or support.</li>
+          <li><b>Other companies aren’t involved either.</b> Platforms and products from other vendors are named only to describe what Microsoft documents about them. This site isn’t affiliated with, sponsored or endorsed by any of them.</li>
+          <li><b>Microsoft Security is one possible solution</b>, not the only one. The principles come from public frameworks and government guidance and apply whatever tools you use.</li>
+          <li><b>Check before you act.</b> Agent security is changing fast: product names, features, licensing and preview status change, and several capabilities on this site are in preview. Confirm on Microsoft Learn and in the Product Terms for your own tenant and agreements.</li>
+          <li>The incident story on the Overview tab, the simulation and the guided demos are <b>illustrative</b>: fictional organisations, people, agents, numbers and timings. The story’s figures come from the sources it cites. None of them contain attack instructions.</li>
+          <li>The story follows patterns from public research. The Copilot Studio issue it draws on, CVE-2026-21520, was fixed by Microsoft with no customer action required, and Microsoft lists it as not exploited.</li>
+          <li>Figures from IBM, Gartner and other publishers are quoted from their public reports and press releases, with page numbers where the source has them. They describe the people and organisations surveyed or observed, not every organisation.</li>
+          <li>Framework names and IDs are cited from their publishers: the OWASP Top 10 lists are published by the OWASP GenAI Security Project under CC BY-SA 4.0, and MITRE ATLAS by The MITRE Corporation. Descriptions here are short summaries, not copies.</li>
+          <li>The product windows in the guided demos on the Govern and Protect tabs are <b>illustrations drawn for this site</b>, not Microsoft screenshots, and show no real tenant data. They follow the product pages as they looked in December 2026 and what Microsoft Learn and Microsoft’s public announcements describe; several steps show features in preview or announced at Ignite 2026, which can change before they’re generally available.</li>
+          <li>Kestrel Freight, its people, agents, agent IDs and the .example addresses in the guided demos are invented. Any resemblance to real organisations or people is coincidental.</li>
+          <li>The hunting query comes from Microsoft Learn; test it in your own tenant before you rely on it.</li>
+          <li>Everything is provided <b>“as is”, without warranty</b>. Use it at your own risk.</li>
+          <li>Microsoft, Microsoft 365, Microsoft 365 Copilot, Microsoft Copilot Studio, Microsoft Foundry, Microsoft Agent 365, Microsoft Entra, Microsoft Purview, Microsoft Defender, Microsoft Intune, Microsoft Sentinel, Azure and related marks are trademarks of the Microsoft group of companies. Amazon Web Services, AWS and Amazon Bedrock are trademarks of Amazon.com, Inc. or its affiliates. Google, Google Cloud, Vertex AI and Gemini are trademarks of Google LLC. GitHub and GitHub Copilot are trademarks of GitHub, Inc. Snowflake is a trademark of Snowflake Inc. OWASP is a registered trademark of the OWASP Foundation, MITRE ATLAS is a trademark of The MITRE Corporation, and Gartner is a registered trademark of Gartner, Inc. Other names belong to their owners.</li>
+          <li>The illustration was generated with GPT Image 2.5 (Sunburst) for this site; the robots stand for agents in general, not specific products. Select its caption to open the original file, which keeps its Content Credentials (C2PA).</li>
+          <li>Product icons are Microsoft’s published <a href="https://learn.microsoft.com/azure/architecture/icons/" target="_blank" rel="noopener">Azure</a> and <a href="https://learn.microsoft.com/entra/architecture/architecture-icons" target="_blank" rel="noopener">Microsoft Entra</a> architecture icons, used unmodified as Microsoft permits for diagrams and training material. They illustrate the Microsoft services discussed and don’t imply endorsement. The AWS and Google Cloud logos only mark those platforms next to their names; they belong to Amazon.com, Inc. or its affiliates and to Google LLC. Other icons are <a href="https://github.com/microsoft/fluentui-system-icons" target="_blank" rel="noopener">Fluent UI System Icons</a> (© Microsoft Corporation, MIT License).</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p><span translate="no">Agents, secured</span> · a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 9 December 2026.</p>
+      <p><a href="../">More learning material</a> · <a href="https://github.com/indra-pr/learning/tree/main/msft-security-agents">Source on GitHub</a> · <a href="#about">Disclaimer</a></p>
+    </div>
+  </footer>
+</body>
+</html>
