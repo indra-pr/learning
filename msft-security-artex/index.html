@@ -16,15 +16,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#7347b2">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css">
-  <script src="assets/js/theme.js"></script>
-  <script src="assets/js/i18n.js"></script>
-  <script defer src="assets/js/icons.js"></script>
-  <script defer src="assets/js/worldmap.js"></script>
-  <script defer src="assets/js/data.js"></script>
-  <script defer src="assets/js/sim.js"></script>
-  <script defer src="assets/js/app.js"></script>
-  <script defer src="assets/js/motion.js"></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261210.3">
+  <script src="assets/js/theme.js?v=20261210.3"></script>
+  <script src="assets/js/i18n.js?v=20261210.3"></script>
+  <script defer src="assets/js/icons.js?v=20261210.3"></script>
+  <script defer src="assets/js/worldmap.js?v=20261210.3"></script>
+  <script defer src="assets/js/data.js?v=20261210.3"></script>
+  <script defer src="assets/js/sim.js?v=20261210.3"></script>
+  <script defer src="assets/js/app.js?v=20261210.3"></script>
+  <script defer src="assets/js/motion.js?v=20261210.3"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -132,7 +132,13 @@
     <!-- SIMULATION -->
     <section class="panel" id="p-simulate" role="tabpanel" aria-labelledby="t-simulate" hidden>
       <p class="eyebrow">Try it</p>
-      <h2 class="first">Run an agent against a fictional organisation</h2>
+      <nav class="road" aria-label="Four runs on this page">
+        <a class="road-s" href="#simulate-agent"><span class="road-n" aria-hidden="true">1</span><span><b>The agent on its own</b><small>What it does, and which defences cut it</small></span></a>
+        <a class="road-s" href="#simulate-disruption"><span class="road-n" aria-hidden="true">2</span><span><b>Defender contains an attack</b><small>Automatic attack disruption, with and without</small></span></a>
+        <a class="road-s" href="#simulate-race"><span class="road-n" aria-hidden="true">3</span><span><b>Both sides on one clock</b><small>Signals, containment, agents and your decision</small></span></a>
+        <a class="road-s" href="#simulate-signals"><span class="road-n" aria-hidden="true">4</span><span><b>What it all runs on</b><small>The sensors that see and the controls that act</small></span></a>
+      </nav>
+      <h2 class="first" id="simulate-agent">Run an agent against a fictional organisation</h2>
       <p class="sub">A simplified model of the ARTEX loop. The planner releases numbered jobs when the facts they need exist, three workers run them, and every finished job wakes the planner. Turn defences on and off, then run it again to see which ones cut which branches.</p>
       <p class="note">Purely illustrative: fictional organisations, generic job types and made-up timings, shaped by public reporting. It isn’t a reproduction of any real intrusion, and it contains no attack instructions.</p>
 
@@ -193,7 +199,7 @@
 
       <h2 id="simulate-disruption">Watch Defender disrupt human-operated ransomware</h2>
       <p class="sub">ARTEX squeezes an intrusion into minutes, so the response has to run at the same speed. Automatic attack disruption joins signals from across Microsoft Defender into one incident, identifies the attacker’s assets and the likely next moves, then contains every compromised asset at once. Play the same attack with and without it. <span data-cite="aad,humor"></span> <a class="pc-link" href="#defend-contain">Part of the Contain at machine speed layer →</a></p>
-      <p class="note">Illustrative: a fictional organisation and a simplified attack path, shaped by how Microsoft Learn describes human-operated ransomware and automatic attack disruption. Signal names are generic and the sequence is simplified. <span data-cite="humorXdr"></span></p>
+      <p class="note">Illustrative: a fictional organisation and a simplified attack path, shaped by how Microsoft Learn describes human-operated ransomware and automatic attack disruption. Signal names are generic and the sequence is simplified. <span data-cite="humorXdr,aad"></span></p>
       <div class="card dis" data-r="disruption"></div>
       <h2>What the disruption run shows</h2>
       <div class="g3">
@@ -201,6 +207,22 @@
         <div class="card"><h3>It acts on the next move</h3><p>Predictive shielding uses your exposure graph, threat intelligence and past incidents to protect the likely next targets before the attacker gets there. Parts of it are in preview. <span data-cite="predShield,mdeNew"></span></p></div>
         <div class="card"><h3>Fast, with people in control</h3><p>Defender keeps detector precision at 99% or higher for containment actions. Every action can be undone, critical assets can be excluded, and the SOC takes over from there. <span data-cite="aad,disrupt"></span></p></div>
       </div>
+
+      <h2 id="simulate-race">Race the agent: both sides on one clock</h2>
+      <p class="sub">The ransomware run ends where the SOC takes over. The race carries on from there, against ARTEX itself: each move the agent makes raises a signal, the signals become one incident, attack disruption contains what the attacker controls, and Perception’s agents investigate and prepare the fixes for you to decide on. Pick a scenario and press Play. <span data-cite="ms1125,aad,percCats"></span> <a class="pc-link" href="#agentic-soc-team">Meet Perception’s agents →</a></p>
+      <p class="note">Illustrative: a fictional organisation and simplified steps, shaped by Microsoft’s reporting on Storm-3358 and on agents abusing exposed secrets. The timings are made up, except the five minutes from a GitHub search to Key Vault data, which Microsoft observed. Alert names are ones Microsoft lists for this activity; pairing one with a step is illustrative. <span data-cite="ms1106,ms1105"></span></p>
+      <div class="card rc" data-r="race"></div>
+      <h2>What the race shows</h2>
+      <div class="g3">
+        <div class="card"><h3>Blocked agents re-plan</h3><p>Containment ended each run, not the agent’s goal: it went back to the open door, or switched to a stolen key. Microsoft describes agents that retry variations of a technique, or move on to the next stage, at machine speed. <span data-cite="ms1106"></span></p></div>
+        <div class="card"><h3>Containment doesn’t wait; changes do</h3><p>Attack disruption contains what the attacker controls without waiting for anyone. Changes to your environment are different: agents prepare them, a person decides, and the owner carries them out. <span data-cite="aad,opModel"></span></p></div>
+        <div class="card"><h3>What containment can’t undo</h3><p>Containment stops what the attacker controls now, but it can’t take back what was taken. Tokens already issued stay valid until they expire, and stolen secrets work until they’re rotated, so close the flaw the agent used and rotate what it saw. <span data-cite="ms1105"></span></p></div>
+      </div>
+
+      <h2 id="simulate-signals">Signals in, actions out</h2>
+      <p class="sub">Every step of the race needed two things: a sensor that saw the move, and a control that could act on it. Microsoft describes these layers under its security agents: signals and sensors for awareness, context for understanding, and actuators that turn decisions into protection. Select a product to see what it sees and what attack disruption can do through it. <span data-cite="isocBlog,aad"></span></p>
+      <div class="card sio" data-r="signals"></div>
+      <p class="note">A product you haven’t deployed is both a blind spot and a missing lever. The actions are the ones Microsoft Learn lists for automatic attack disruption and predictive shielding; check availability and licensing for your own tenant. <span data-cite="aad,predShield"></span></p>
     </section>
 
     <!-- DETECT -->
@@ -399,7 +421,7 @@
     <section class="panel src" id="p-sources" role="tabpanel" aria-labelledby="t-sources" hidden>
       <p class="eyebrow">Receipts</p>
       <h2 class="first">Sources and method</h2>
-      <p class="sub">Everything here comes from public sources: government advisories, Microsoft’s public blog and Microsoft Learn, and named security researchers. Figures carry their source and date. Where sources disagree, the page says so or uses the more conservative one. Microsoft product claims were checked against Microsoft Learn on 2 December 2026. Nothing here comes from private or customer material.</p>
+      <p class="sub">Everything here comes from public sources: government advisories, Microsoft’s public blog and Microsoft Learn, and named security researchers. Figures carry their source and date. Where sources disagree, the page says so or uses the more conservative one. Microsoft product claims were checked against Microsoft Learn on 2 December 2026. The two newest simulations, and every Learn source that carries a date, were checked on 10 December 2026. Nothing here comes from private or customer material.</p>
       <div data-r="sources"></div>
 
       <div class="about" id="about">
@@ -409,7 +431,7 @@
           <li><b>Microsoft isn’t involved:</b> it hasn’t produced, reviewed, sponsored or endorsed this site. It isn’t official Microsoft documentation, guidance or support.</li>
           <li><b>Microsoft Security is one possible solution</b>, not the only one. The defensive principles come from public government and industry guidance and apply whatever tools you use.</li>
           <li><b>Check before you act.</b> Product names, features, licensing and preview status change. Confirm on Microsoft Learn for your own tenant. Vet indicators before blocking on them.</li>
-          <li>The simulation is <b>illustrative</b>: fictional organisations, generic steps, made-up timings. It contains no attack instructions.</li>
+          <li>The simulations are <b>illustrative</b>: fictional organisations, generic steps and made-up timings, except where a source is cited. They contain no attack instructions.</li>
           <li>The Microsoft Perception window on the Agentic SOC tab is <b>an illustration drawn for this site</b>, not a Microsoft screenshot. Its findings are the ones Microsoft published for runs in its own simulation environment.</li>
           <li>Everything is provided <b>“as is”, without warranty</b>. Use it at your own risk.</li>
           <li>Microsoft, Microsoft Defender, Microsoft Entra, Microsoft Intune, Microsoft Sentinel, Microsoft Purview, Microsoft Security Copilot, Azure and related marks are trademarks of the Microsoft group of companies. MITRE ATT&amp;CK<sup>®</sup> is a registered trademark of The MITRE Corporation. Other names belong to their owners.</li>
@@ -424,7 +446,7 @@
 
   <footer class="foot">
     <div class="wrap">
-      <p>ARTEX, decoded · a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 2 December 2026.</p>
+      <p>ARTEX, decoded · a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 10 December 2026.</p>
       <p><a href="../">More learning material</a> · <a href="https://github.com/indra-pr/learning/tree/main/msft-security-artex">Source on GitHub</a> · <a href="#about" data-go="sources">Disclaimer</a></p>
     </div>
   </footer>

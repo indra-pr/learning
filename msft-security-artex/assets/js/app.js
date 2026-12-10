@@ -39,7 +39,7 @@
   const FLAG = cc => el("img", { class: "flag", src: FLAG_SRC(cc), alt: "", width: "20", height: "15", decoding: "async" });
 
   /* ---------- citations ---------- */
-  const SHORT = { ms1125: "Microsoft, 25 Nov", ms1129: "Microsoft, 29 Nov", ms1021: "Microsoft, 21 Oct", ms1029: "Microsoft, 29 Oct", ms1105: "Microsoft, 5 Nov", ms1106: "Microsoft, 6 Nov", ms1117: "Microsoft, 17 Nov", mddr: "MDDR 2026", naming: "Microsoft Learn", retention: "Learn: Entra retention", graphlogs: "Learn: Graph logs", disrupt: "Microsoft Learn", percLearn: "Learn: Perception", percCats: "Learn: agent categories", percPlay: "Learn: playbooks", percGet: "Microsoft", isoc: "Learn: ISOC", recon: "Learn: Recon Agent", idrr: "Learn: Identity Risk Reduction", triageAg: "Learn: Triage Agent", easm: "Learn: Defender EASM", sentinel: "Learn: Sentinel", mdeResp: "Learn: MDE response", audit: "Learn: Purview Audit", msemNew: "Learn: what’s new", fbi: "FBI FLASH", cisa: "CISA", ncsc: "NCSC", csa: "CSA paper", csapr: "CSA", infrawatch: "Infrawatch", rl: "ReversingLabs", spectrum: "Spectrum", gitguardian: "GitGuardian", starlog: "Starlog", artexsh: "ARTEX.sh", divd: "DIVD", u42: "Unit 42", appel: "Jeffrey Appel", csaWorkos: "CSA research note", ahLearn: "Learn: advanced hunting", aad: "Learn: attack disruption", predShield: "Learn: predictive shielding", mdeNew: "Learn: MDE what’s new", humor: "Learn: ransomware", humorXdr: "Learn: ransomware playbook", ref: "Cybersecurity Compass" };
+  const SHORT = { ms1125: "Microsoft, 25 Nov", ms1129: "Microsoft, 29 Nov", ms1021: "Microsoft, 21 Oct", ms1029: "Microsoft, 29 Oct", ms1105: "Microsoft, 5 Nov", ms1106: "Microsoft, 6 Nov", ms1117: "Microsoft, 17 Nov", mddr: "MDDR 2026", naming: "Microsoft Learn", retention: "Learn: Entra retention", graphlogs: "Learn: Graph logs", disrupt: "Learn: configure disruption", percLearn: "Learn: Perception", percCats: "Learn: agent categories", percPlay: "Learn: playbooks", percGet: "Microsoft", isoc: "Learn: ISOC", recon: "Learn: Recon Agent", idrr: "Learn: Identity Risk Reduction", triageAg: "Learn: Triage Agent", easm: "Learn: Defender EASM", sentinel: "Learn: Sentinel", mdeResp: "Learn: MDE response", audit: "Learn: Purview Audit", msemNew: "Learn: what’s new", fbi: "FBI FLASH", cisa: "CISA", ncsc: "NCSC", csa: "CSA paper", csapr: "CSA", infrawatch: "Infrawatch", rl: "ReversingLabs", spectrum: "Spectrum", gitguardian: "GitGuardian", starlog: "Starlog", artexsh: "ARTEX.sh", divd: "DIVD", u42: "Unit 42", appel: "Jeffrey Appel", csaWorkos: "CSA research note", ahLearn: "Learn: advanced hunting", aad: "Learn: attack disruption", predShield: "Learn: predictive shielding", mdeNew: "Learn: MDE what’s new", humor: "Learn: ransomware", humorXdr: "Learn: ransomware playbook", ref: "Cybersecurity Compass", isocBlog: "Microsoft, 23 Sep", opModel: "Learn: operating model" };
   const USED = new Set();
   function cites(keys) {
     const span = el("span", { class: "cites" });
@@ -889,6 +889,9 @@
     const P = A.PERCEPTION; if (!P || !$("[data-r=pc-app]")) return;
     const AG = id => P.agents.find(a => a.id === id);
     const short = n => n.replace(/ Agent$/, "");
+    // A playbook is in preview when it needs an agent that is.
+    const pbPv = p => p.a.some(id => AG(id).pv);
+    const PV = () => el("span", { class: "pv" }, "Preview");
 
     /* Two orbits: the attacker's agent loop and the defender's. A dot circles each ring and lights each station as it passes. */
     function orbit(kind, name, sub, nodes) {
@@ -914,7 +917,7 @@
     /* Microsoft's introduction video. Nothing loads from YouTube until the visitor presses play (privacy-enhanced mode). */
     const vid = $("[data-r=pc-video]");
     if (vid) {
-      const VID = "mKE9tIwOlq4", vTitle = "Introducing Microsoft Perception: The Next Evolution of Agentic Security";
+      const VID = "mKE9tIwOlq4", VURL = "https://www.youtube.com/watch?v=mKE9tIwOlq4", vTitle = "Introducing Microsoft Perception: The Next Evolution of Agentic Security";
       const play = el("button", { type: "button", class: "pc-vid-play", "aria-label": "Play video: " + vTitle }, [
         el("span", { class: "pc-vid-bg", "aria-hidden": "true" }),
         el("span", { class: "pc-vid-btn", "aria-hidden": "true" }, IC("play")),
@@ -930,7 +933,7 @@
         el("p", { class: "eyebrow" }, "Watch · 1 min 34 s"),
         el("h3", null, vTitle),
         el("p", null, "Microsoft’s own introduction to Perception, from the Microsoft Security channel. It plays here in YouTube’s privacy-enhanced mode, and nothing loads until you press play."),
-        el("a", { class: "btn sm", href: "https://www.youtube.com/watch?v=" + VID, target: "_blank", rel: "noopener" }, [IC("play_circle"), "Open in YouTube ↗"])
+        el("a", { class: "btn sm", href: VURL, target: "_blank", rel: "noopener" }, [IC("play_circle"), "Open in YouTube ↗"])
       ]));
     }
 
@@ -952,7 +955,7 @@
       const pbChip = n => {
         const p = P.playbooks.find(x => x.n === n);
         const avs = el("span", { class: "cm-avs", "aria-hidden": "true" }, p.a.map(id => { const a = AG(id); return el("span", { class: "cm-av tm-" + a.team }, IC(a.ic)); }));
-        return el("a", { class: "cm-pb", href: "#agentic-soc", "data-jump": n === "Protect against a threat" ? "agentic-soc-run" : "agentic-soc-when", title: TF("~{0} Agents: {1}.", T(p.d), p.a.map(id => AG(id).n).join(", ")) }, [avs, el("span", null, n)]);
+        return el("a", { class: "cm-pb", href: "#agentic-soc", "data-jump": n === "Protect against a threat" ? "agentic-soc-run" : "agentic-soc-when", title: TF("~{0} Agents: {1}.", T(p.d), p.a.map(id => AG(id).n).join(", ")) }, [avs, el("span", null, n), pbPv(p) ? PV() : null]);
       };
       let k = 0;
       const meter = el("div", { class: "cm-meter", "aria-hidden": "true" }, P.cisa.map(g => el("span", { class: "cm-mg" }, g.items.map(x => { const s = el("i", { class: x.p ? "on" : "" }); s.style.setProperty("--i", String(k++)); return s; }))));
@@ -1232,7 +1235,7 @@
         const btn = el("button", { type: "button", class: "ag-btn" }, "View details");
         const card = el("article", { class: "ag-card tm-" + a.team, "aria-label": a.n }, [
           el("span", { class: "ag-ic", "aria-hidden": "true" }, IC(a.ic)),
-          el("div", { class: "ag-id" }, [el("h4", null, a.n), el("span", { class: "ag-pub" }, "Microsoft")]),
+          el("div", { class: "ag-id" }, [el("h4", null, a.pv ? [a.n, PV()] : a.n), el("span", { class: "ag-pub" }, "Microsoft")]),
           el("span", { class: "ag-st" }, [el("i", { "aria-hidden": "true" }), P.teams[a.team].n]),
           el("p", { class: "ag-desc" }, a.d),
           el("div", { class: "ag-foot" }, [btn, el("span", { class: "ag-meta" }, [IC("play_circle"), N("{0} playbook", "{0} playbooks", pbs.length)])])
@@ -1292,7 +1295,7 @@
       const pbs = P.playbooks.filter(p => p.a.indexOf(a.id) >= 0);
       openSide("ag-pane tm-" + a.team,
         [el("span", { class: "ag-ic", "aria-hidden": "true" }, IC(a.ic)),
-          el("div", null, [el("h3", { id: "ag-pane-h" }, a.n), el("span", { class: "ag-pub" }, "Microsoft"), el("span", { class: "ag-st" }, [el("i", { "aria-hidden": "true" }), P.teams[a.team].n + ". " + P.teams[a.team].d + "."])])],
+          el("div", null, [el("h3", { id: "ag-pane-h" }, a.pv ? [a.n, PV()] : a.n), el("span", { class: "ag-pub" }, "Microsoft"), el("span", { class: "ag-st" }, [el("i", { "aria-hidden": "true" }), P.teams[a.team].n + ". " + P.teams[a.team].d + "."])])],
         [
           el("section", null, [el("h4", null, "Description"), el("p", null, a.d)]),
           el("div", { class: "pt-vs" }, [el("b", null, [IC("bot"), "Against ARTEX"]), el("p", null, a.vs)]),
@@ -1301,7 +1304,7 @@
             if (on) s.style.setProperty("--c", tacColor(i));
             return s;
           })), el("small", { class: "muted" }, "This site’s mapping, for orientation.")]),
-          el("section", { class: "pt-pb" }, [el("h4", null, pbs.length === 1 ? "Playbook it runs in" : "Playbooks it runs in"), el("ul", null, pbs.map(p => el("li", null, [IC("play_circle"), el("span", null, [el("b", null, p.n), el("small", null, p.d)])])))]),
+          el("section", { class: "pt-pb" }, [el("h4", null, pbs.length === 1 ? "Playbook it runs in" : "Playbooks it runs in"), el("ul", null, pbs.map(p => el("li", null, [IC("play_circle"), el("span", null, [el("b", null, pbPv(p) ? [p.n, PV()] : p.n), el("small", null, p.d)])])))]),
           el("div", { class: "pt-src" }, cites(a.s))
         ], from);
     }
@@ -1342,7 +1345,7 @@
     const rowsPw = P.playbooks.map(p => {
       const more = Math.max(0, p.a.length - 3);
       const tr = el("tr", { class: "pw-r", tabindex: "0" }, [
-        el("td", { class: "pw-n" }, el("b", null, p.n)),
+        el("td", { class: "pw-n" }, el("b", null, pbPv(p) ? [p.n, PV()] : p.n)),
         el("td", { class: "pw-d" }, el("span", null, p.d)),
         el("td", null, el("span", { class: "pw-avs", "aria-label": p.a.map(id => AG(id).n).join(", ") }, p.a.slice(0, 3).map(pwAv).concat(more ? [el("span", { class: "pw-more" }, "+" + more)] : []))),
         el("td", { class: "pw-i" }, p.in || "—"),
@@ -1383,13 +1386,13 @@
       const go = p.n === pb.n ? el("a", { class: "btn primary sm pw-go", href: "#agentic-soc", "data-jump": "agentic-soc-run" }, [IC("play"), "Replay it against ARTEX"]) : null;
       if (go) go.addEventListener("click", closePane);
       openSide("ag-pane pw-pane",
-        [el("span", { class: "pw-ph-ic", "aria-hidden": "true" }, IC("play_circle")), el("div", null, [el("h3", { id: "ag-pane-h" }, p.n), el("span", { class: "ag-pub" }, "Playbook · Microsoft")])],
+        [el("span", { class: "pw-ph-ic", "aria-hidden": "true" }, IC("play_circle")), el("div", null, [el("h3", { id: "ag-pane-h" }, pbPv(p) ? [p.n, PV()] : p.n), el("span", { class: "ag-pub" }, "Playbook · Microsoft")])],
         [
           go,
           el("section", null, [el("h4", null, "Description"), el("p", null, p.d)]),
           el("section", null, [el("h4", null, "Required inputs"), el("p", null, p.in || "None")]),
           el("section", null, [el("h4", null, "Trigger"), el("p", null, p.tr === "Manual" ? "Manual" : "Manual, or an automation rule when a new alert arrives")]),
-          el("section", { class: "pw-agents" }, [el("h4", null, p.a.length === 1 ? "Agent" : "Agents"), el("ul", null, p.a.map(id => { const a = AG(id); return el("li", null, [el("span", { class: "ag-ic sm tm-" + a.team, "aria-hidden": "true" }, IC(a.ic)), el("span", null, [el("b", null, a.n), el("small", null, a.d)])]); }))]),
+          el("section", { class: "pw-agents" }, [el("h4", null, p.a.length === 1 ? "Agent" : "Agents"), el("ul", null, p.a.map(id => { const a = AG(id); return el("li", null, [el("span", { class: "ag-ic sm tm-" + a.team, "aria-hidden": "true" }, IC(a.ic)), el("span", null, [el("b", null, a.pv ? [a.n, PV()] : a.n), el("small", null, a.d)])]); }))]),
           scs.length ? el("section", null, [el("h4", null, "When to run it against ARTEX"), el("ul", { class: "pw-when" }, scs.map(w => el("li", null, [IC(w.ic), el("span", null, [el("b", null, w.h), w.p])])))]) : null,
           el("div", { class: "pt-src" }, cites(["percPlay"]))
         ], from);
@@ -1413,8 +1416,8 @@
         el("div", { class: "card pc-keep" }, [el("div", { class: "card-head" }, [tile("arrow_sync", "sm def"), el("h3", null, "Keep it current")]),
           el("p", null, ["Rerun Protect against a threat on every new ARTEX report you trust: Microsoft’s, Wiz’s or your own team’s. ", cites(["ms1129"])]),
           el("ol", { class: "pk-loop" }, [["document_text", "New report"], ["play", "Run the playbook"], ["person_available", "You approve"], ["shield_checkmark", "Detections and fixes"]].map(([ic, l]) => el("li", null, [IC(ic), el("span", null, l)])))]),
-        el("div", { class: "card" }, [el("div", { class: "card-head" }, [tile("globe_shield", "sm vio"), el("h3", null, ["ISOC in Microsoft Defender ", el("span", { class: "pv" }, "Preview")])]),
-          el("p", null, ["Brings XDR and SIEM capabilities together in the Defender portal, so your team and Perception agents work from the same signals, context and workflows. ", cites(["isoc"])])]),
+        el("div", { class: "card" }, [el("div", { class: "card-head" }, [tile("globe_shield", "sm vio"), el("h3", null, "ISOC in Microsoft Defender")]),
+          el("p", null, ["Brings XDR and SIEM capabilities together in the Defender portal, so your team and Perception agents work from the same signals, context and workflows. Its core capabilities are generally available. ", cites(["ms1117", "isoc"])])]),
         el("div", { class: "card" }, [el("div", { class: "card-head" }, [tile("code", "sm vio"), el("h3", null, ["Codename MDASH ", el("span", { class: "pv" }, "Preview")])]),
           el("p", null, ["Agentic code scanning in Defender. Its findings can feed Perception’s Run web pen test playbook to check whether a suspected weakness is exploitable in the deployed app; that capability is in Perception’s limited public preview. ", cites(["msemNew"])])])
       ]),
@@ -1584,7 +1587,7 @@
     { k: "defender", n: "Microsoft Defender", d: "XDR, endpoints, identities, cloud apps, cloud and exposure management", ic: "shield_checkmark" },
     { k: "purview", n: "Microsoft Purview", d: "Audit and data security", ic: "document_search" },
     { k: "sentinel", n: "Microsoft Sentinel", d: "SIEM, hunting and honeytokens", ic: "p:sentinel" },
-    { k: "isoc", n: "ISOC in Microsoft Defender", d: "Integrated Security Operations Center: XDR and SIEM in one place", ic: "globe_shield", pv: true },
+    { k: "isoc", n: "ISOC in Microsoft Defender", d: "Integrated Security Operations Center: XDR and SIEM in one place", ic: "globe_shield" },
     { k: "copilot", n: "Microsoft Security Copilot", d: "AI agents for everyday security work", ic: "bot_sparkle" },
     { k: "mdash", n: "Codename MDASH", d: "Agentic scanning of your own code", ic: "code", pv: true },
     { k: "perception", n: "Microsoft Perception", d: "Red, blue and green team agents working as one system", ic: "sparkle" },
@@ -1648,7 +1651,7 @@
     $$("[data-cite]").forEach(s => s.replaceWith(cites(s.getAttribute("data-cite").split(","))));
     const groups = [
       ["Government advisories", ["fbi", "cisa", "ncsc"]],
-      ["Microsoft (public)", ["mddr", "ms1129", "ms1125", "ms1117", "ms1106", "ms1105", "ms1029", "ms1021", "percGet"]],
+      ["Microsoft (public)", ["mddr", "ms1129", "ms1125", "ms1117", "ms1106", "ms1105", "ms1029", "ms1021", "isocBlog", "percGet"]],
       ["Independent research", ["csa", "csapr", "infrawatch", "rl", "spectrum", "gitguardian", "starlog", "artexsh", "divd", "u42", "appel", "csaWorkos"]],
       ["Format inspiration", ["ref"]]
     ];
@@ -1659,6 +1662,22 @@
       box.appendChild(el("ol", null, ks.map(k => { const s = A.SOURCES[k]; return el("li", null, [el("span", { class: "pub" }, s.pub + ". "), el("a", { href: s.u, target: "_blank", rel: "noopener" }, s.t), (/[.!?…]$/.test(s.t) ? " " : ". ") + s.d + "."]); })));
     });
     renderLearn(box);
+  }
+
+  /* ---------- page guide: the end of every tab says where the story goes next (and back), so the tabs read as one journey ---------- */
+  function renderPager() {
+    const P = A.PAGER || {};
+    const tabs = $$(".tabs [role=tab]").map(b => [b.dataset.tab, b.textContent.trim()]);
+    const card = (t, dir, k) => el("a", { class: "pg " + dir, href: "#" + t[0] }, [
+      el("span", { class: "pg-k" }, dir === "prev" ? [IC("arrow_right"), el("span", null, k)] : [el("span", null, k), IC("arrow_right")]),
+      el("b", null, t[1]), P[t[0]] ? el("small", null, P[t[0]]) : null]);
+    tabs.forEach(([k], i) => {
+      const panel = $("#p-" + k); if (!panel) return;
+      panel.appendChild(el("nav", { class: "pager", "aria-label": "Pages" }, [
+        i > 0 ? card(tabs[i - 1], "prev", "Previous") : el("span"),
+        i < tabs.length - 1 ? card(tabs[i + 1], "next", "Next") : card(tabs[0], "next", "Back to the start")
+      ]));
+    });
   }
 
   /* ---------- automatic attack disruption (Simulation tab) ---------- */
@@ -1890,6 +1909,440 @@
     hooks.leave.simulate = () => { if (prevLeave) prevLeave(); pause(); };
   }
 
+  /* ---------- the race (Simulation tab) ---------- */
+  /* An ARTEX-style agent and Microsoft Security on one clock. Each move raises a signal, the signals become one incident, attack disruption
+     contains what the attacker controls, Perception's agents prepare the fixes and a person decides. The state of any step is replayed from
+     the first one, so the timeline can jump anywhere; only a forward step animates. */
+  function renderRace() {
+    const box = $("[data-r=race]"), R = A.RACE; if (!box || !R) return;
+    const SVGNS = "http://www.w3.org/2000/svg";
+    const sv = (tag, at) => { const e = document.createElementNS(SVGNS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+    const secs = t => { const p = t.split(":"); return (+p[0]) * 60 + (+p[1]); };
+    const fmt = n => "T+" + String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(Math.floor(n % 60)).padStart(2, "0");
+    const TAG = { imp: "Data taken", cont: "Contained", blk: "Blocked", risk: "Next target", safe: "Fixed" };
+    const BADGE = { hit: "alert", imp: "alert", cont: "shield_checkmark", blk: "prohibited", risk: "target", safe: "checkmark" };
+    let key = Object.keys(R.scen)[0], sc = R.scen[key], at = -1, choice = null, timer = null, phaseT = 0, clockRaf = 0, clockNow = 0;
+    let nodes = {}, edges = [];
+
+    // Controls
+    const scSeg = el("div", { class: "seg", role: "group", "aria-label": "Scenario" });
+    const scBtns = Object.keys(R.scen).map(k => {
+      const b = el("button", { type: "button", "aria-pressed": String(k === key), "data-k": k }, R.scen[k].n);
+      b.addEventListener("click", () => { if (key !== k) pick(k); });
+      scSeg.appendChild(b); return b;
+    });
+    const play = el("button", { type: "button", class: "btn primary", "aria-pressed": "false" }, "▶ Play");
+    const stepB = el("button", { type: "button", class: "btn" }, "Step →");
+    const rst = el("button", { type: "button", class: "btn" }, "Reset");
+    const clock = el("span", { class: "clock rc-clock" }, "T+00:00");
+    const basis = el("p", { class: "small muted rc-basis" });
+    const sayK = el("b", { class: "dis-k" }), sayT = el("span");
+    const live = el("p", { class: "sr-only", role: "status" });
+
+    // The attacker's side
+    const aStat = el("span", { class: "rc-stat" });
+    const aGoal = el("b");
+    const planner = el("span", { class: "rc-w pl" }, [IC("brain_circuit"), el("span", null, "Planner")]);
+    const wbox = el("div", { class: "rc-ws" });
+    const mvT = el("b", { class: "rc-mt" }), mvP = el("p", { class: "rc-mp" });
+    const log = el("ol", { class: "rc-log", "aria-label": "Agent log" });
+    const atk = el("section", { class: "rc-pan rc-atk", "aria-label": "The attacker’s agents" }, [
+      el("div", { class: "rc-ph" }, [tile("bot", "sm atk"), el("div", null, [el("b", { translate: "no" }, "ARTEX"), el("small", null, "The attacker’s agents")]), aStat]),
+      el("p", { class: "rc-goal" }, [el("span", null, "Goal"), aGoal]),
+      el("div", { class: "rc-team" }, [planner, wbox]),
+      el("div", { class: "rc-move" }, [el("h4", null, "Current move"), mvT, mvP]),
+      el("h4", { class: "rc-lh" }, "Agent log"), log
+    ]);
+
+    // The organisation
+    const board = el("div", { class: "rc-board", role: "group", "aria-label": "Your organisation" });
+    const svg = sv("svg", { class: "rc-svg", "aria-hidden": "true", focusable: "false" });
+    const map = el("section", { class: "rc-pan rc-map", "aria-label": "Your organisation" }, [
+      el("div", { class: "rc-ph" }, [tile("building_multiple", "sm vio"), el("div", null, [el("b", null, "Your organisation"), el("small", null, "Fictional")])]),
+      board,
+      el("div", { class: "rc-leg", "aria-hidden": "true" }, [["atk", "Attacker reach"], ["sig", "Signal raised"], ["def", "Contained or blocked"], ["risk", "Next target"], ["safe", "Fixed"]].map(([k, l]) => el("span", { class: "k-" + k }, l)))
+    ]);
+
+    // The defender's side
+    const rows = R.rows.map(r => el("li", { class: "rc-r" }, [el("span", { class: "rc-ri", "aria-hidden": "true" }, IC(r.ic)), el("span", { class: "rc-rt" }, [el("b", null, r.t), r.p ? el("small", { translate: "no" }, r.p) : el("small", null, r.d)])]));
+    const resp = el("p", { class: "rc-resp" });
+    const alertBox = el("div", { class: "rc-al" });
+    const acts = el("ul", { class: "rc-acts" });
+    const fixes = el("ul", { class: "rc-fixes" });
+    const yesB = el("button", { type: "button", class: "btn primary sm rc-yes" }, [IC("checkmark_circle"), el("span", null, "Approve the fixes")]);
+    const noB = el("button", { type: "button", class: "btn sm" }, "Not now");
+    const ask = el("div", { class: "rc-ask", hidden: "" }, [
+      el("p", { class: "rc-ak" }, [IC("person_available"), el("span", null, "Your decision")]),
+      el("p", { class: "rc-aq" }, "Fixes prepared by Perception’s agents, ranked by the Posture Prioritization Agent:"),
+      fixes,
+      el("div", { class: "rc-ab" }, [yesB, noB]),
+      el("p", { class: "small muted rc-an" }, ["Agents prepare the change; a person decides, and the owner carries it out. ", cites(["opModel", "percCats"])])
+    ]);
+    const def = el("section", { class: "rc-pan rc-def", "aria-label": "Microsoft Security" }, [
+      el("div", { class: "rc-ph" }, [tile("shield_checkmark", "sm def"), el("div", null, [el("b", { translate: "no" }, "Microsoft Security"), el("small", null, "The defender’s side")])]),
+      el("ol", { class: "rc-rows" }, rows),
+      el("div", { class: "rc-out" }, [el("h4", null, "Response"), resp, alertBox, acts, ask])
+    ]);
+
+    // Timeline
+    const fill = el("span", { class: "rc-fill" });
+    const track = el("ol", { class: "rc-track", "aria-label": "Steps of the race" });
+    const tl = el("div", { class: "rc-tl" }, [el("div", { class: "rc-bar", "aria-hidden": "true" }, fill), track]);
+    const res = el("div", { class: "result rc-res", role: "status", hidden: "" });
+
+    box.append(
+      el("div", { class: "rc-top" }, [scSeg, play, stepB, rst, el("span", { class: "rc-cl" }, [el("small", null, "Elapsed, illustrative"), clock])]),
+      basis,
+      el("p", { class: "dis-say rc-say", "aria-hidden": "true" }, [sayK, sayT]),
+      el("div", { class: "rc-grid" }, [map, atk, def]),
+      tl, res, live
+    );
+
+    function buildScenario() {
+      basis.textContent = "";
+      basis.append(T(sc.basis) + " ", cites(sc.s));
+      aGoal.textContent = T(sc.goal);
+      wbox.textContent = "";
+      sc.workers.forEach(w => wbox.appendChild(el("span", { class: "rc-w" }, [IC("bot"), el("span", { translate: "no" }, w)])));
+      // The organisation: circles on a grid, the paths drawn over them.
+      board.textContent = ""; svg.textContent = ""; nodes = {}; edges = [];
+      const defs = sv("defs", {});
+      ["idle", "hot", "done", "cut"].forEach(k => {
+        const m = sv("marker", { id: "rah-" + k, viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" });
+        m.appendChild(sv("path", { d: "M0,0 L10,5 L0,10 z", class: "rah " + k })); defs.appendChild(m);
+      });
+      svg.appendChild(defs); board.appendChild(svg);
+      board.append(el("div", { class: "rc-z z0", "aria-hidden": "true" }, el("span", null, "On the internet")), el("div", { class: "rc-z z1", "aria-hidden": "true" }, el("span", null, "Inside your organisation")));
+      sc.nodes.forEach(([id, c, r, ic, label, ext]) => {
+        const b = el("i", { class: "rc-b", "aria-hidden": "true" }), tag = el("span", { class: "rc-tag" });
+        const base = "rc-n" + (r === 1 ? " r1" : "") + (ext ? " ext" : "");
+        const n = el("div", { class: base }, [el("span", { class: "rc-c", "aria-hidden": "true" }, [IC(ic), b]), el("span", { class: "rc-l" }, label), tag]);
+        // Grid rows 1 and 4 are flexible space around the path, so the zones fill the panel and the path stays centred.
+        n.style.gridColumn = String(c); n.style.gridRow = String(r + 1);
+        board.appendChild(n);
+        nodes[id] = { el: n, b, tag, base, st: null };
+      });
+      sc.edges.forEach(([a, b]) => {
+        const p = sv("path", { class: "rc-e idle", "marker-end": "url(#rah-idle)" });
+        const x = sv("g", { class: "rc-x" }); x.appendChild(sv("circle", { r: "8" })); x.appendChild(sv("path", { d: "M-3,-3 L3,3 M3,-3 L-3,3" }));
+        svg.appendChild(p); svg.appendChild(x);
+        edges.push({ a, b, p, x, st: null, d: "" });
+      });
+      // Timeline markers
+      track.textContent = "";
+      tl.style.setProperty("--n", String(sc.steps.length));
+      sc.steps.forEach((s, i) => {
+        const b = el("button", { type: "button", class: "rc-mk" + (s.human ? " hu" : "") }, [el("span", { class: "rc-md", "aria-hidden": "true" }, s.human ? IC("person_available") : String(i + 1)), el("span", { class: "rc-ml" }, s.a)]);
+        b.setAttribute("aria-label", TF("~Step {0} of {1}: {2}", i + 1, sc.steps.length, T(s.a)));
+        b.addEventListener("click", () => { pause(); go(i, false); });
+        track.appendChild(el("li", null, b));
+      });
+      requestAnimationFrame(layout);
+    }
+    // Paths follow the circles wherever the grid puts them, so they're redrawn whenever the board changes size.
+    function layout() {
+      const br = board.getBoundingClientRect(); if (!br.width) return;
+      svg.setAttribute("viewBox", "0 0 " + br.width.toFixed(1) + " " + br.height.toFixed(1));
+      const cen = id => { const r = nodes[id].el.querySelector(".rc-c").getBoundingClientRect(); return [r.left - br.left + r.width / 2, r.top - br.top + r.height / 2, r.width / 2]; };
+      edges.forEach(e => {
+        const [x1, y1, r1] = cen(e.a), [x2, y2, r2] = cen(e.b);
+        const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+        const sx = x1 + dx / len * (r1 + 4), sy = y1 + dy / len * (r1 + 4), ex = x2 - dx / len * (r2 + 9), ey = y2 - dy / len * (r2 + 9);
+        e.d = "M" + sx.toFixed(1) + "," + sy.toFixed(1) + " L" + ex.toFixed(1) + "," + ey.toFixed(1);
+        e.p.setAttribute("d", e.d);
+        e.x.setAttribute("transform", "translate(" + ((sx + ex) / 2).toFixed(1) + " " + ((sy + ey) / 2).toFixed(1) + ")");
+      });
+    }
+    if (window.ResizeObserver) new ResizeObserver(() => layout()).observe(board);
+    window.addEventListener("load", layout);
+
+    /* The state after step k. pre = before the containment of step k lands (the forward animation shows that in two beats). */
+    function stateAt(k, pre) {
+      const S = { n: {}, tag: {}, sig: new Set(), cut: new Set(), reach: new Set(), hot: null, log: [], row: -1, now: null, stat: "Ready", w: -1, off: false, step: null };
+      let contained = false;
+      for (let i = 0; i <= k; i++) {
+        const s = sc.steps[i], last = i === k, early = last && pre;
+        S.step = s;
+        if (s.hit) { S.reach.add(s.hit); S.n[s.hit] = s.imp && !early ? "imp" : (S.n[s.hit] === "cont" ? "cont" : "hit"); if (s.sig) S.sig.add(s.hit); if (last) S.hot = s.hit; }
+        s.log.forEach(l => S.log.push([l[0], l[1], "a", i]));
+        if (s.row != null && !(early && s.contain)) { S.row = Math.max(S.row, s.row); if (last) S.now = s.row; }
+        else if (s.row != null && early) S.row = Math.max(S.row, s.row - 1);
+        if (s.contain && !early) {
+          contained = true;
+          s.contain.forEach(c => { S.n[c.n] = "cont"; });
+          (s.blocked || []).forEach(id => { S.n[id] = "blk"; sc.edges.forEach(([a, b]) => { if (b === id && S.n[a]) S.cut.add(a + ">" + b); }); });
+          s.after.forEach(l => S.log.push([l[0], l[1], "b", i]));
+        }
+        if (s.risk) S.n[s.risk] = "risk";
+        S.w = s.w != null ? s.w : S.w;
+      }
+      const s = S.step;
+      S.stat = !s ? "Ready" : s.contain && !pre ? "Blocked" : contained ? (s.human ? "Waiting" : "Re-planning") : "Running";
+      S.off = contained;
+      if (s && s.human && choice) {
+        const d = s[choice];
+        d.log.forEach(l => S.log.push([l[0], l[1], choice === "yes" ? "b" : "a", k]));
+        (d.safe || []).forEach(id => { S.n[id] = "safe"; S.tag[id] = d.tag || "Fixed"; });
+        (d.hit || []).forEach(id => { S.reach.add(id); S.n[id] = d.imp ? "imp" : "hit"; S.hot = id; });
+        S.stat = choice === "yes" ? "Goal abandoned" : "Got back in";
+        S.off = choice === "yes";
+      }
+      return S;
+    }
+
+    function setNode(id, st, tagText, sig) {
+      const n = nodes[id]; n.st = st || null;
+      n.el.className = n.base + (st ? " st-" + st : "") + (sig && st === "hit" ? " sig" : "");
+      n.tag.textContent = tagText ? T(tagText) : "";
+      n.b.textContent = "";
+      const bi = st === "hit" ? (sig ? "alert" : null) : BADGE[st];
+      if (bi) n.b.appendChild(IC(bi));
+    }
+    function setEdge(e, st, x) {
+      e.st = st; e.p.setAttribute("class", "rc-e " + st); e.p.setAttribute("marker-end", "url(#rah-" + st + ")");
+      e.x.setAttribute("class", "rc-x" + (x ? " on" : ""));
+    }
+    // A dot runs along the path the attacker just took.
+    function fly(e) {
+      if (reduce || !e.d) return;
+      const c = sv("circle", { r: "5", class: "rc-dot" });
+      const m = sv("animateMotion", { dur: ".9s", path: e.d, fill: "freeze" });
+      c.appendChild(m); svg.appendChild(c);
+      if (m.beginElement) m.beginElement();
+      setTimeout(() => c.remove(), 1000);
+    }
+
+    function paint(S, fresh, still) {
+      const s = S.step;
+      // Organisation
+      Object.keys(nodes).forEach(id => setNode(id, S.n[id], S.tag[id] || (S.n[id] && TAG[S.n[id]]) || "", S.sig.has(id)));
+      Object.values(nodes).forEach(n => n.el.classList.remove("now"));
+      if (S.hot && nodes[S.hot] && (S.n[S.hot] === "hit" || S.n[S.hot] === "imp")) nodes[S.hot].el.classList.add("now");
+      edges.forEach(e => {
+        const x = S.cut.has(e.a + ">" + e.b), went = S.reach.has(e.a) && S.reach.has(e.b);
+        if (x) setEdge(e, "cut", true);
+        else if (went) setEdge(e, e.b === S.hot ? "hot" : "done", false);
+        else setEdge(e, "idle", false);
+        if (fresh && !still && !x && went && e.b === S.hot) fly(e);
+      });
+      // Attacker
+      aStat.textContent = T(S.stat);
+      aStat.className = "rc-stat s-" + ({ "Ready": "idle", "Running": "run", "Blocked": "blk", "Re-planning": "re", "Waiting": "re", "Goal abandoned": "done", "Got back in": "run" })[S.stat];
+      planner.classList.toggle("on", !!s && !S.off);
+      $$(".rc-w", wbox).forEach((w, i) => { w.classList.toggle("on", !S.off && i === S.w && !!s); w.classList.toggle("off", S.off); });
+      if (!s) { mvT.textContent = T("Waiting to start"); mvP.textContent = T("Press Play, or step through the race."); }
+      else if (s.human && choice) { mvT.textContent = T(s[choice].mv); mvP.textContent = T(s[choice].at); }
+      else { mvT.textContent = T(s.a); mvP.textContent = T(s.at); }
+      const had = log.children.length;
+      log.textContent = "";
+      S.log.forEach(([who, msg, cls], i) => {
+        const li = el("li", { class: "rc-li " + cls }, [el("span", { class: "rc-lp", translate: "no" }, who + " ›"), el("span", null, msg)]);
+        if (fresh && i >= had) { li.classList.add("new"); li.style.setProperty("--d", ((i - had) * .32).toFixed(2) + "s"); }
+        log.appendChild(li);
+      });
+      log.scrollTop = log.scrollHeight;
+      // Defender
+      rows.forEach((r, i) => { r.classList.toggle("on", i <= S.row); r.classList.toggle("now", i === S.now); });
+      alertBox.textContent = ""; acts.textContent = "";
+      if (!s) resp.textContent = T("Sensors are on. Nothing has happened yet.");
+      else if (s.human && choice) resp.textContent = T(s[choice].def);
+      else if (s.contain && S.stat !== "Blocked") resp.textContent = T("Another alert joins the incident, and Defender weighs the attack as a whole.");
+      else resp.textContent = T(s.def);
+      if (s && s.sig) alertBox.append(el("span", { class: "rc-alk" }, "Alert"), el("span", { class: "dis-pc", translate: "no" }, s.sig[0]), el("span", { class: "rc-aln", translate: "no" }, s.sig[1]));
+      if (s && s.prod) alertBox.append(el("span", { class: "rc-alk" }, "What works here"), ...s.prod.map(p => el("span", { class: "dis-pc", translate: "no" }, p)));
+      alertBox.hidden = !alertBox.children.length;
+      if (s && s.contain && S.stat === "Blocked") {
+        s.contain.forEach((c, i) => {
+          const li = el("li", { class: "rc-act" }, [el("span", { class: "dis-ai", "aria-hidden": "true" }, IC("flash")), el("div", null, [
+            el("b", null, c.t), el("span", { class: "dis-chips", translate: "no" }, c.a.map(a => el("span", { class: "dis-chip", translate: "no" }, a))), el("small", { translate: "no" }, c.p)])]);
+          if (fresh) li.style.setProperty("animation-delay", (i * .15).toFixed(2) + "s");
+          acts.appendChild(li);
+        });
+      }
+      acts.hidden = !acts.children.length;
+      const asking = !!(s && s.human && !choice);
+      ask.hidden = !asking;
+      if (asking && !fixes.children.length) s.fixes.forEach(f => fixes.appendChild(el("li", null, [IC("checkmark"), el("span", null, f)])));
+      if (!asking) fixes.textContent = "";
+      res.hidden = !(s && s.human && choice);
+      if (!res.hidden) { res.className = "result rc-res " + (choice === "yes" ? "good" : "bad"); res.textContent = T(s[choice].res); }
+      // Timeline and narration
+      $$(".rc-mk", track).forEach((m, i) => { m.classList.toggle("done", i < at); m.classList.toggle("cur", i === at); if (i === at) m.setAttribute("aria-current", "step"); else m.removeAttribute("aria-current"); });
+      fill.style.width = (at < 0 ? 0 : at / (sc.steps.length - 1) * 100).toFixed(1) + "%";
+      if (!s) { sayK.textContent = T("Ready"); sayT.textContent = T("Pick a scenario and press Play."); }
+      else { sayK.textContent = TF("~Step {0} of {1}", at + 1, sc.steps.length); sayT.textContent = asking ? T("Your decision: approve the fixes, or not now.") : T(s.human && choice ? s[choice].mv : s.a); }
+    }
+    function tick(to, fresh) {
+      cancelAnimationFrame(clockRaf);
+      if (!fresh || reduce) { clockNow = to; clock.textContent = fmt(to); return; }
+      const from = clockNow, t0 = performance.now(), dur = 900;
+      const run = now => { const p = Math.min(1, (now - t0) / dur); clockNow = from + (to - from) * p; clock.textContent = fmt(clockNow); if (p < 1) clockRaf = requestAnimationFrame(run); };
+      clockRaf = requestAnimationFrame(run);
+    }
+    function go(k, fresh) {
+      clearTimeout(phaseT);
+      at = k; choice = null;
+      const s = sc.steps[k];
+      tick(s ? secs(s.t) : 0, fresh);
+      if (fresh && s && s.contain && !reduce) {
+        paint(stateAt(k, true), true);
+        phaseT = setTimeout(() => { paint(stateAt(k, false), true, true); live.textContent = T(s.def); }, 1100);
+      } else paint(at < 0 ? stateAt(-1) : stateAt(k), fresh);
+      if (s) live.textContent = T(s.human ? "Your decision: approve the fixes, or not now." : s.a);
+      if (s && s.human) { pause(); if (fresh) yesB.classList.add("hint"); }
+    }
+    function decide(c) {
+      const s = sc.steps[at]; if (!s || !s.human || choice) return;
+      choice = c; yesB.classList.remove("hint");
+      paint(stateAt(at), true);
+      live.textContent = T(s[c].res);
+    }
+    yesB.addEventListener("click", () => decide("yes"));
+    noB.addEventListener("click", () => decide("no"));
+
+    function stepOnce() {
+      const s = sc.steps[at];
+      if (s && s.human && !choice) { pause(); ask.classList.remove("flash"); void ask.offsetWidth; ask.classList.add("flash"); return; }
+      if (at >= sc.steps.length - 1) { pause(); return; }
+      go(at + 1, true);
+    }
+    function pause() { if (timer) clearInterval(timer); timer = null; play.textContent = T("▶ Play"); play.setAttribute("aria-pressed", "false"); }
+    function start() {
+      if (at >= sc.steps.length - 1 && choice) reset();
+      const s = sc.steps[at];
+      if (s && s.human && !choice) { stepOnce(); return; }
+      play.textContent = T("❚❚ Pause"); play.setAttribute("aria-pressed", "true");
+      stepOnce(); if (timer === null && play.getAttribute("aria-pressed") === "true") timer = setInterval(stepOnce, reduce ? 2800 : 3400);
+    }
+    function reset() { pause(); clearTimeout(phaseT); yesB.classList.remove("hint"); go(-1, false); }
+    function pick(k) {
+      key = k; sc = R.scen[k];
+      scBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+      buildScenario(); reset();
+    }
+    play.addEventListener("click", () => (timer ? pause() : start()));
+    stepB.addEventListener("click", () => { pause(); if (at >= sc.steps.length - 1 && choice) reset(); stepOnce(); });
+    rst.addEventListener("click", reset);
+    buildScenario(); reset();
+
+    const prevEnter = hooks.enter.simulate, prevLeave = hooks.leave.simulate;
+    hooks.enter.simulate = () => { if (prevEnter) prevEnter(); requestAnimationFrame(layout); };
+    hooks.leave.simulate = () => { if (prevLeave) prevLeave(); pause(); };
+
+    // Every state, for the translation recorder and the QA harness: both scenarios, every step, both decisions.
+    return {
+      qa: async () => {
+        const wait = ms => new Promise(r => setTimeout(r, ms));
+        for (const k of Object.keys(R.scen)) {
+          pick(k);
+          for (let i = 0; i < sc.steps.length; i++) {
+            // A containment step shows a first beat before the containment lands: paint it too, whatever the motion setting.
+            if (sc.steps[i].contain) { at = i; choice = null; paint(stateAt(i, true), false); await wait(20); }
+            go(i, false); await wait(20);
+          }
+          decide("no"); await wait(20);
+          go(sc.steps.length - 1, false); decide("yes"); await wait(20);
+        }
+        pick(Object.keys(R.scen)[0]);
+      }
+    };
+  }
+
+  /* ---------- signals in, actions out (Simulation tab) ---------- */
+  /* Microsoft's three layers under its security agents: sensors and signals, context, actuators. Select a product to see what it sees and
+     which automatic actions Microsoft Learn lists for it. Paths are drawn from the boxes' positions, so they follow every layout. */
+  function renderSignals() {
+    const box = $("[data-r=signals]"), G = A.SIGNALS; if (!box || !G) return;
+    const SVGNS = "http://www.w3.org/2000/svg";
+    const sv = (tag, at) => { const e = document.createElementNS(SVGNS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+    let sel = G.sensors[0].id;
+    const btn = {}, grp = {}, pin = {}, pout = {};
+    const actChip = ([n, d, pv], ps) => el("li", { class: "sio-a" + (ps ? " ps" : "") }, [el("b", { translate: "no" }, n), pv || ps ? el("span", { class: "pv" }, "Preview") : null, el("small", null, d)]);
+
+    const ins = el("ul", { class: "sio-list" }, G.sensors.map(s => {
+      const b = el("button", { type: "button", class: "sio-s", "aria-pressed": "false" }, [tile(s.ic, "xs" + (isProd(s.ic) ? "" : " def")), el("span", null, [el("b", { translate: "no" }, s.p), el("small", null, s.k)])]);
+      b.addEventListener("click", () => select(s.id));
+      btn[s.id] = b;
+      return el("li", null, b);
+    }));
+    const core = el("div", { class: "sio-core" }, [el("span", { class: "sio-ci", "aria-hidden": "true" }, IC("branch_fork")), el("b", null, "One incident"), el("small", { translate: "no" }, "Defender XDR")]);
+    const hub = el("div", { class: "sio-hub" }, [
+      core,
+      el("ul", { class: "sio-ctx" }, G.ctx.map(c => el("li", null, [IC("lightbulb"), el("span", null, c)]))),
+      el("p", { class: "sio-gate" }, [IC("shield_checkmark"), el("span", null, "Contains only at high confidence: 99% or higher detector precision")]),
+      el("p", { class: "sio-gate" }, [IC("arrow_clockwise"), el("span", null, "Every automatic action can be undone")])
+    ]);
+    const outs = el("div", { class: "sio-out" }, G.sensors.filter(s => s.acts.length || s.ps).map(s => {
+      const g = el("div", { class: "sio-g" }, [
+        el("p", { class: "sio-gh", translate: "no" }, s.p),
+        el("div", { class: "sio-chips" }, [
+          ...s.acts.map(([n, d, pv]) => { const c = el("span", { class: "sio-c" + (pv ? " pvw" : ""), translate: "no" }, n); c.setAttribute("title", T(d)); return c; }),
+          ...(s.ps || []).map(([n, d]) => { const c = el("span", { class: "sio-c ps", translate: "no" }, n); c.setAttribute("title", T(d)); return c; })
+        ])
+      ]);
+      g.addEventListener("click", () => select(s.id));
+      grp[s.id] = g;
+      return g;
+    }));
+    const svg = sv("svg", { class: "sio-svg", "aria-hidden": "true", focusable: "false" });
+    G.sensors.forEach(s => {
+      pin[s.id] = sv("path", { class: "sio-p in" }); svg.appendChild(pin[s.id]);
+      if (grp[s.id]) { pout[s.id] = sv("path", { class: "sio-p out" }); svg.appendChild(pout[s.id]); }
+    });
+    const grid = el("div", { class: "sio-grid" }, [
+      svg,
+      el("div", { class: "sio-col" }, [el("h4", null, [IC("pulse"), el("span", null, "Signals in")]), el("p", { class: "small muted" }, "Sensors"), ins]),
+      el("div", { class: "sio-col mid" }, [el("h4", null, [IC("lightbulb"), el("span", null, "Context")]), el("p", { class: "small muted" }, "Understanding"), hub]),
+      el("div", { class: "sio-col" }, [el("h4", null, [IC("flash"), el("span", null, "Actions out")]), el("p", { class: "small muted" }, "Actuators"), outs,
+        el("p", { class: "sio-key small muted" }, [el("span", { class: "sio-c ps", "aria-hidden": "true" }), el("span", { translate: "no" }, "Predictive shielding"), el("span", { class: "pv" }, "Preview"),
+          el("span", { class: "sio-c pvw", "aria-hidden": "true" }), el("span", null, "Preview action")])])
+    ]);
+    const det = el("div", { class: "sio-det", "aria-live": "polite" });
+    box.append(grid, det);
+
+    function layout() {
+      const gr = grid.getBoundingClientRect(); if (!gr.width) return;
+      svg.setAttribute("viewBox", "0 0 " + gr.width.toFixed(1) + " " + gr.height.toFixed(1));
+      const hr = core.getBoundingClientRect(), hx1 = hr.left - gr.left, hx2 = hr.right - gr.left, hy = hr.top - gr.top + hr.height / 2;
+      const curve = (x1, y1, x2, y2) => { const m = (x1 + x2) / 2; return "M" + x1.toFixed(1) + "," + y1.toFixed(1) + " C" + m.toFixed(1) + "," + y1.toFixed(1) + " " + m.toFixed(1) + "," + y2.toFixed(1) + " " + x2.toFixed(1) + "," + y2.toFixed(1); };
+      G.sensors.forEach(s => {
+        const r = btn[s.id].getBoundingClientRect();
+        pin[s.id].setAttribute("d", curve(r.right - gr.left + 2, r.top - gr.top + r.height / 2, hx1 - 6, hy));
+        if (grp[s.id]) { const q = grp[s.id].getBoundingClientRect(); pout[s.id].setAttribute("d", curve(hx2 + 6, hy, q.left - gr.left - 2, q.top - gr.top + Math.min(24, q.height / 2))); }
+      });
+    }
+    if (window.ResizeObserver) new ResizeObserver(() => layout()).observe(grid);
+    window.addEventListener("load", layout);
+
+    function select(id) {
+      sel = id;
+      const s = G.sensors.find(x => x.id === id);
+      G.sensors.forEach(x => {
+        btn[x.id].setAttribute("aria-pressed", String(x.id === id));
+        pin[x.id].classList.toggle("on", x.id === id);
+        if (grp[x.id]) { grp[x.id].classList.toggle("on", x.id === id); grp[x.id].classList.toggle("dim", x.id !== id); pout[x.id].classList.toggle("on", x.id === id); }
+      });
+      core.classList.remove("ping"); void core.offsetWidth; core.classList.add("ping");
+      det.textContent = "";
+      const list = s.acts.map(a => actChip(a, false)).concat((s.ps || []).map(a => actChip(a, true)));
+      det.append(
+        el("div", { class: "sio-dh" }, [tile(s.ic, "sm" + (isProd(s.ic) ? "" : " def")), el("div", null, [el("b", { translate: "no" }, s.p), el("small", null, s.k)])]),
+        el("dl", { class: "sio-dl" }, [
+          el("div", null, [el("dt", null, "What it sees"), el("dd", null, s.sees)]),
+          el("div", null, [el("dt", null, "In an ARTEX attack"), el("dd", null, s.artex)])
+        ]),
+        el("h4", { class: "sio-ah" }, "What Defender can do through it, automatically"),
+        list.length ? el("ul", { class: "sio-al" }, list)
+          : el("p", { class: "sio-none" }, [IC("info"), el("span", null, "No automatic action of its own in Microsoft Learn’s list. Its signals help Defender build the incident, and the actions run through the other products.")]),
+        el("p", { class: "small muted sio-src" }, ["Sources: ", cites((s.src || ["aad"]).concat(s.ps ? ["predShield"] : []))])
+      );
+    }
+    select(sel);
+    const prevEnter = hooks.enter.simulate;
+    hooks.enter.simulate = () => { if (prevEnter) prevEnter(); requestAnimationFrame(layout); };
+    return { qa: async () => { for (const s of G.sensors) { select(s.id); await new Promise(r => setTimeout(r, 20)); } select(G.sensors[0].id); } };
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     initTheme(); initTabs();
@@ -1902,7 +2355,12 @@
       hooks.leave.simulate = () => window.ARTEX_SIM.stop();
     }
     renderDisruption();
+    const race = renderRace(), sig = renderSignals();
+    // Every interactive state of the Simulation tab's newest components, for the translation recorder and the QA harness.
+    window.SITE_QA = window.SITE_QA || {};
+    window.SITE_QA.simulate = async () => { if (race) await race.qa(); if (sig) await sig.qa(); };
     renderSources();
+    renderPager();
     route();
     // Keep every tab visible in every language: re-check after translation, fonts and resizes.
     let fitT = 0;

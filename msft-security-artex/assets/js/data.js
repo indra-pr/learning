@@ -12,22 +12,22 @@ window.ARTEX = (function () {
     ms1106: { pub: "Microsoft Threat Intelligence", t: "ARTEX abuse expands as cybercriminals target financial sector", d: "6 Nov 2026", u: "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/" },
     ms1117: { pub: "Microsoft Security Blog", t: "Security for the agentic era, powered by Microsoft Perception", d: "17 Nov 2026", u: "https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/" },
     ms1129: { pub: "Microsoft Security Blog", t: "Defending against ARTEX with Microsoft Perception", d: "29 Nov 2026", u: "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/" },
-    percLearn: { pub: "Microsoft Learn", t: "What is Perception?", d: "Read 2 Dec 2026", u: "https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-overview" },
-    percCats: { pub: "Microsoft Learn", t: "Agent categories in Perception", d: "Read 2 Dec 2026", u: "https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-agent-categories" },
-    percPlay: { pub: "Microsoft Learn", t: "Work with playbooks in Perception", d: "Read 2 Dec 2026", u: "https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-playbooks" },
+    percLearn: { pub: "Microsoft Learn", t: "What is Microsoft Perception?", d: "Updated 3 Dec 2026", u: "https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-overview" },
+    percCats: { pub: "Microsoft Learn", t: "Agent categories in Perception", d: "Updated 18 Nov 2026", u: "https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-agent-categories" },
+    percPlay: { pub: "Microsoft Learn", t: "Work with playbooks in Perception", d: "Updated 22 Nov 2026", u: "https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-playbooks" },
     percGet: { pub: "Microsoft", t: "Microsoft Perception: get started", d: "Product page", u: "https://www.microsoft.com/en-us/security/business/microsoft-perception-agentic-system" },
-    isoc: { pub: "Microsoft Learn", t: "ISOC in Microsoft Defender", d: "Read 2 Dec 2026", u: "https://learn.microsoft.com/en-us/defender-xdr/isoc-overview" },
-    recon: { pub: "Microsoft Learn", t: "Use the Recon Agent in Microsoft Perception", d: "Read 2 Dec 2026", u: "https://learn.microsoft.com/en-us/security/agentic-security/recon-agent" },
-    idrr: { pub: "Microsoft Learn", t: "Identity Risk Reduction Agent in Perception", d: "Read 2 Dec 2026", u: "https://learn.microsoft.com/en-us/security/agentic-security/identity-risk-reduction-agent" },
-    triageAg: { pub: "Microsoft Learn", t: "Triage Agent", d: "Read 2 Dec 2026", u: "https://learn.microsoft.com/en-us/security/agentic-security/triage-agent" },
-    easm: { pub: "Microsoft Learn", t: "Defender EASM overview", d: "Read 2 Dec 2026", u: "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/overview" },
-    sentinel: { pub: "Microsoft Learn", t: "What is Microsoft Sentinel SIEM?", d: "Read 2 Dec 2026", u: "https://learn.microsoft.com/en-us/azure/sentinel/overview" },
-    mdeResp: { pub: "Microsoft Learn", t: "Take response actions on a device in Microsoft Defender for Endpoint", d: "Read 2 Dec 2026", u: "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts" },
-    audit: { pub: "Microsoft Learn", t: "Learn about auditing solutions in Microsoft Purview", d: "Read 2 Dec 2026", u: "https://learn.microsoft.com/en-us/purview/audit-solutions-overview" },
-    msemNew: { pub: "Microsoft Learn", t: "What’s new in Microsoft Security Exposure Management", d: "Read 2 Dec 2026", u: "https://learn.microsoft.com/en-us/security-exposure-management/whats-new" },
-    mddr: { pub: "Microsoft", t: "Microsoft Digital Defense Report 2026", d: "1 Oct 2026", u: "https://aka.ms/Microsoft-Digital-Defense-Report-2026" },
-    naming: { pub: "Microsoft Learn", t: "How Microsoft names threat actors", d: "Updated 12 Nov 2026", u: "https://learn.microsoft.com/en-us/defender-xdr/microsoft-threat-actor-naming" },
-    disrupt: { pub: "Microsoft Learn", t: "Configure automatic attack disruption in Microsoft Defender XDR", d: "Updated 11 Aug 2026", u: "https://learn.microsoft.com/en-us/defender-xdr/configure-attack-disruption" },
+    isoc: { pub: "Microsoft Learn", t: "ISOC in Microsoft Defender", d: "Updated 5 Dec 2026", u: "https://learn.microsoft.com/en-us/defender-xdr/isoc-overview" },
+    recon: { pub: "Microsoft Learn", t: "Use the Recon Agent in Microsoft Perception", d: "Updated 19 Nov 2026", u: "https://learn.microsoft.com/en-us/security/agentic-security/recon-agent" },
+    idrr: { pub: "Microsoft Learn", t: "Identity Risk Reduction Agent in Perception", d: "Updated 18 Nov 2026", u: "https://learn.microsoft.com/en-us/security/agentic-security/identity-risk-reduction-agent" },
+    triageAg: { pub: "Microsoft Learn", t: "Triage Agent", d: "Updated 3 Dec 2026", u: "https://learn.microsoft.com/en-us/security/agentic-security/triage-agent" },
+    easm: { pub: "Microsoft Learn", t: "Defender EASM overview", d: "Updated 24 Apr 2026", u: "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/overview" },
+    sentinel: { pub: "Microsoft Learn", t: "What is Microsoft Sentinel SIEM?", d: "Updated 5 Dec 2026", u: "https://learn.microsoft.com/en-us/azure/sentinel/overview" },
+    mdeResp: { pub: "Microsoft Learn", t: "Take response actions on a device in Microsoft Defender for Endpoint", d: "Updated 5 Dec 2026", u: "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts" },
+    audit: { pub: "Microsoft Learn", t: "Learn about auditing solutions in Microsoft Purview", d: "Updated 8 Dec 2026", u: "https://learn.microsoft.com/en-us/purview/audit-solutions-overview" },
+    msemNew: { pub: "Microsoft Learn", t: "What’s new in Microsoft Security Exposure Management", d: "Updated 21 Nov 2026", u: "https://learn.microsoft.com/en-us/security-exposure-management/whats-new" },
+    mddr: { pub: "Microsoft", t: "Microsoft Digital Defense Report 2026", d: "1 Oct 2026", u: "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/Microsoft-Digital-Defense-Report-2026-v1.1.pdf" },
+    naming: { pub: "Microsoft Learn", t: "How Microsoft names threat actors", d: "Updated 18 Nov 2026", u: "https://learn.microsoft.com/en-us/defender-xdr/microsoft-threat-actor-naming" },
+    disrupt: { pub: "Microsoft Learn", t: "Configure automatic attack disruption in Microsoft Defender XDR", d: "Updated 5 Dec 2026", u: "https://learn.microsoft.com/en-us/defender-xdr/configure-attack-disruption" },
     retention: { pub: "Microsoft Learn", t: "Microsoft Entra data retention", d: "Updated 25 Mar 2026", u: "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention" },
     graphlogs: { pub: "Microsoft Learn", t: "Access Microsoft Graph activity logs for tenant monitoring", d: "Updated 25 Nov 2026", u: "https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview" },
     fbi: { pub: "FBI (TLP:CLEAR)", t: "FLASH-20261113-001: Threat Overview of ARTEX Autonomous Penetration Testing Framework", d: "13 Nov 2026", u: "https://www.ic3.gov/CSA/2026/261113.pdf" },
@@ -45,12 +45,14 @@ window.ARTEX = (function () {
     u42: { pub: "Unit 42 (Palo Alto Networks)", t: "Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors", d: "12 Nov 2026", u: "https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/" },
     appel: { pub: "Jeffrey Appel", t: "ARTEX Old Attacks at Speed, and how Microsoft Defender keeps up", d: "16 Nov 2026", u: "https://jeffreyappel.nl/artex-old-attacks-at-machine-speed-and-how-microsoft-defender-keeps-up/" },
     csaWorkos: { pub: "Cloud Security Alliance", t: "The Researcher’s Agent Got Out: Containing Autonomous Offensive Tools", d: "8 Nov 2026", u: "https://labs.cloudsecurityalliance.org/research/csa-research-note-workos-artex-scope-escape-20261108-csa-sty/" },
-    ahLearn: { pub: "Microsoft Learn", t: "Proactively hunt for threats with advanced hunting in Microsoft Defender", d: "Read 2 Dec 2026", u: "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview" },
-    aad: { pub: "Microsoft Learn", t: "Automatic attack disruption in Microsoft Defender", d: "Read 3 Dec 2026", u: "https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption" },
-    predShield: { pub: "Microsoft Learn", t: "Predictive shielding in Microsoft Defender (Preview)", d: "Read 3 Dec 2026", u: "https://learn.microsoft.com/en-us/defender-xdr/shield-predict-threats" },
-    mdeNew: { pub: "Microsoft Learn", t: "New features in Microsoft Defender for Endpoint", d: "Read 3 Dec 2026", u: "https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint" },
-    humor: { pub: "Microsoft Learn", t: "What is ransomware?", d: "Read 3 Dec 2026", u: "https://learn.microsoft.com/en-us/security/ransomware/human-operated-ransomware" },
-    humorXdr: { pub: "Microsoft Learn", t: "Detecting human-operated ransomware attacks with Microsoft Defender XDR", d: "Read 3 Dec 2026", u: "https://learn.microsoft.com/en-us/defender-xdr/playbook-detecting-ransomware-m365-defender" },
+    ahLearn: { pub: "Microsoft Learn", t: "Proactively hunt for threats with advanced hunting in Microsoft Defender", d: "Updated 5 Dec 2026", u: "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview" },
+    aad: { pub: "Microsoft Learn", t: "Automatic attack disruption in Microsoft Defender", d: "Updated 5 Dec 2026", u: "https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption" },
+    isocBlog: { pub: "Microsoft Security Blog", t: "Reimagining the SOC for the agentic era in Microsoft Defender", d: "23 Sep 2026", u: "https://www.microsoft.com/en-us/security/blog/2026/09/23/reimagining-the-soc-for-the-agentic-era-in-microsoft-defender/" },
+    opModel: { pub: "Microsoft Learn", t: "Understand the agentic security operating model", d: "Updated 8 Dec 2026", u: "https://learn.microsoft.com/en-us/security/agentic-security/operations/agentic-operating-model" },
+    predShield: { pub: "Microsoft Learn", t: "Predictive shielding in Microsoft Defender (Preview)", d: "Updated 5 Dec 2026", u: "https://learn.microsoft.com/en-us/defender-xdr/shield-predict-threats" },
+    mdeNew: { pub: "Microsoft Learn", t: "New features in Microsoft Defender for Endpoint", d: "Updated 4 Dec 2026", u: "https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint" },
+    humor: { pub: "Microsoft Learn", t: "What is ransomware?", d: "Updated 27 Apr 2026", u: "https://learn.microsoft.com/en-us/security/ransomware/human-operated-ransomware" },
+    humorXdr: { pub: "Microsoft Learn", t: "Detecting human-operated ransomware attacks with Microsoft Defender XDR", d: "Updated 5 Dec 2026", u: "https://learn.microsoft.com/en-us/defender-xdr/playbook-detecting-ransomware-m365-defender" },
     ref: { pub: "Cybersecurity Compass", t: "DIVD-2026-00014: anatomy of an agentic intrusion using ARTEX", d: "30 Nov 2026", u: "https://cybersecuritycompass.github.io/artexanatomy/" }
   };
 
@@ -307,7 +309,7 @@ window.ARTEX = (function () {
     { id: "detect", n: "Correlate signals and hunt", ic: "data_trending", st: ["recon", "initial", "exec", "persist", "cred", "discovery", "lateral", "collect", "c2"], why: "Behaviour survives IP rotation. Correlate identity, endpoint, cloud and app signals into one incident, and hunt for the behaviour.", p: [
       ["Microsoft Defender XDR", "Correlated incidents and advanced hunting across products.", "https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender", "f:shield_checkmark"],
       ["Microsoft Sentinel", "SIEM analytics and hunting across all your logs.", "https://learn.microsoft.com/en-us/azure/sentinel/overview", "p:sentinel"],
-      ["ISOC in Microsoft Defender (preview)", "Integrated Security Operations Center: XDR and SIEM, threat intelligence, automation and AI in the Defender portal, with signals shared by your team and Perception agents. For eligible Microsoft Defender Suite, Microsoft 365 E5 or E7 customers.", "https://learn.microsoft.com/en-us/defender-xdr/isoc-overview", "f:globe_shield"],
+      ["ISOC in Microsoft Defender", "Integrated Security Operations Center: XDR and SIEM, threat intelligence, automation and AI in the Defender portal, with signals shared by your team and Perception agents. For eligible Microsoft Defender Suite, Microsoft 365 E5 or E7 customers.", "https://learn.microsoft.com/en-us/defender-xdr/isoc-overview", "f:globe_shield"],
       ["Microsoft Graph activity logs", "See exactly what an app did through Microsoft Graph.", "https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview", "f:organization"],
       ["Microsoft Purview Audit", "Search what users, admins and apps did across Microsoft 365. Audit (Standard) keeps records for 180 days; Audit (Premium) keeps Entra ID, Exchange, OneDrive and SharePoint records for a year.", "https://learn.microsoft.com/en-us/purview/audit-solutions-overview", "f:document_search"]
     ], s: ["ms1125", "cisa"] },
@@ -401,7 +403,7 @@ window.ARTEX = (function () {
       { id: "inv", team: "blue", ic: "search", n: "Attack Investigation Agent", d: "Reconstructs the full attack story: verdict, timeline, techniques, indicators and affected entities.", vs: "ARTEX often runs two or three attack chains at once. Investigation stitches the evidence into one story.", st: ["exec", "persist", "cred", "discovery", "lateral", "collect"], s: ["percCats", "ms1125"] },
       { id: "det", team: "blue", ic: "code_block", n: "Detection Authoring Agent", d: "Finds gaps in detection coverage and writes detection rules to close them.", vs: "Forks and variants change their indicators. Detections built on behaviour keep working.", st: ["exec", "persist", "cred", "collect", "c2"], s: ["percCats", "ms1129"] },
       { id: "posture", team: "green", ic: "shield_checkmark", n: "Posture Prioritization Agent", d: "Ranks posture issues by real-world risk, exposure, exploitability and asset criticality: what to fix first, and why.", vs: "Agents act on whatever they find. Fix the reachable, exploitable weaknesses first.", st: ["recon", "initial", "cred"], s: ["percCats", "ms1129"] },
-      { id: "identity", team: "green", ic: "shield_lock", n: "Identity Risk Reduction Agent", d: "Finds gaps in identity protection and recommends Conditional Access changes for admins to review and approve.", vs: "Password spraying is ARTEX’s noisy route in. Phishing-resistant sign-in and full Conditional Access coverage blunt it.", st: ["initial", "cred", "persist"], s: ["percCats", "percPlay"] }
+      { id: "identity", team: "green", ic: "shield_lock", n: "Identity Risk Reduction Agent", pv: true, d: "Finds gaps in identity protection and recommends Conditional Access changes for admins to review and approve.", vs: "Password spraying is ARTEX’s noisy route in. Phishing-resistant sign-in and full Conditional Access coverage blunt it.", st: ["initial", "cred", "persist"], s: ["percCats", "percPlay", "idrr"] }
     ],
     /* Playbooks as listed on Microsoft Learn, with their participating agents. */
     playbooks: [
@@ -427,7 +429,7 @@ window.ARTEX = (function () {
         { a: "Segment networks", pb: ["Identify attack paths"], p: "The choke points Recon finds show where a boundary cuts the most attack paths.", also: "Azure Firewall and network security groups enforce the boundaries.", s: ["recon"] }
       ] },
       { h: "Enhance detection", ic: "pulse", items: [
-        { a: "Collect logs in a SIEM that attackers can’t tamper with", also: "Microsoft Sentinel is the SIEM. ISOC in Defender (preview) brings SIEM and XDR together, so your team and Perception’s agents work from the same signals.", s: ["sentinel", "isoc"] },
+        { a: "Collect logs in a SIEM that attackers can’t tamper with", also: "Microsoft Sentinel is the SIEM. ISOC in Defender brings SIEM and XDR together, so your team and Perception’s agents work from the same signals.", s: ["sentinel", "isoc"] },
         { a: "Improve detections for automated intrusions", pb: ["Detect emerging threats", "Protect against a threat", "Triage alert"], p: "Each new report on an agentic framework becomes tenant-aware KQL detections for your team to review. Triage classifies alerts as they arrive, with its reasoning, so a burst of agent activity doesn’t bury the real attack.", s: ["percPlay", "triageAg", "ms1129"] }
       ] },
       { h: "Practise incident response", ic: "people_team", items: [
@@ -645,5 +647,148 @@ _Im_NetworkSession(starttime=todatetime(ago(lookback)), endtime=now())
     ]
   };
 
-  return { SOURCES, TAKEAWAYS, THEN_NOW, NUMBERS, TIMELINE, ACTORS, COUNTRIES, LOOP, TOOLS, DOORS, CHAIN, DETECTIONS, HUNTS, TELEMETRY, CLOCK, SIGNS, LAYERS, READINESS, PLAN, THIS_WEEK, LEADERSHIP, PERCEPTION, APPENDIX, DISRUPT };
+  /* Simulation tab: the race. An ARTEX-style agent and Microsoft Security on one clock.
+     The steps follow Microsoft's reporting on Storm-3358 (6 Nov) and on agents abusing exposed secrets (5 Nov). Alert names are ones
+     Microsoft lists for this activity; pairing one with a step is illustrative. Defender's actions follow Microsoft Learn (attack disruption,
+     agent categories, the agentic operating model). The organisation, the log wording and the timings are illustrative, except the five
+     minutes from a GitHub search to Key Vault data, which Microsoft observed. */
+  const RACE = {
+    // The defender's side, in the order its layers act. p = product names (kept in English), d = a description.
+    rows: [
+      { ic: "pulse", t: "Sensors see it", p: "Defender · Entra ID · Sentinel" },
+      { ic: "branch_fork", t: "One incident", p: "Defender XDR" },
+      { ic: "lightbulb", t: "Context added", d: "Threat intelligence and exposure" },
+      { ic: "flash", t: "Contained automatically", p: "Attack disruption" },
+      { ic: "bot_sparkle", t: "Agents investigate", p: "Microsoft Perception" },
+      { ic: "person_available", t: "A person decides", d: "Approves the fixes" }
+    ],
+    scen: {
+      web: {
+        n: "Web app to the cloud", basis: "Shaped by Microsoft’s reporting on Storm-3358", s: ["ms1106", "ms1125"],
+        goal: "Reach the finance database", workers: ["Recon", "Exploit", "Credential", "Pivot"],
+        // id, column, row (2 = the main path, 1 = a branch above it), icon, label, outside the organisation
+        nodes: [["portal", 1, 2, "globe", "Customer portal"], ["server", 2, 2, "server", "Web server"], ["acct", 3, 2, "person_key", "Service account"],
+          ["db", 4, 2, "database", "Finance database"], ["hosts", 3, 1, "server", "Other servers"]],
+        edges: [["portal", "server"], ["server", "acct"], ["acct", "db"], ["acct", "hosts"]],
+        steps: [
+          { t: "00:00", w: 0, a: "Scan the internet-facing apps", at: "Recon workers send hundreds of varied requests in a minute and retry each failure with a small change.",
+            log: [["planner", "goal set: reach the finance database"], ["recon", "412 paths requested from one address"], ["recon", "the upload form accepts files without sign-in"]],
+            hit: "portal", row: 0, sig: ["Microsoft Sentinel", "Malformed user agent"],
+            def: "Web and WAF logs in Microsoft Sentinel show a burst of varied requests from one source. On its own, it’s one noisy source among many." },
+          { t: "04:00", w: 1, a: "Upload a web shell", at: "The exploit worker uploads a script through the anonymous upload form, then runs commands with it.",
+            log: [["exploit", "upload accepted"], ["exploit", "command output received"]],
+            hit: "server", row: 0, sig: ["Defender for Endpoint", "Suspicious shell execution from PHP application"],
+            def: "Defender for Endpoint on the web server sees the web server process start a shell." },
+          { t: "07:00", w: 1, a: "Pull down a remote access tool", at: "It downloads a remote access trojan with curl, so it keeps access even if the upload flaw is fixed.",
+            log: [["exploit", "curl download complete"], ["exploit", "remote access tool running"]],
+            hit: "server", row: 1, sig: ["Defender for Endpoint", "Suspicious curl behavior"],
+            def: "A second alert on the same server. Defender XDR joins the alerts into one incident." },
+          { t: "10:00", w: 2, a: "Read secrets on the server", at: "It reads configuration files and finds a service account’s password.",
+            log: [["credential", "6 configuration files read"], ["credential", "service account password found"]],
+            hit: "acct", row: 2, sig: ["Defender for Endpoint", "Suspicious access of sensitive files"],
+            def: "Context joins the incident: threat intelligence on the source, and what the account can reach, including the finance database." },
+          { t: "12:00", w: 3, a: "Move to other servers", at: "The pivot worker signs in to other servers with the stolen account, on its way to the finance database.",
+            log: [["pivot", "remote session opened with the service account"], ["pivot", "next: the finance database"]],
+            hit: "hosts", row: 3, sig: ["Defender for Endpoint", "Remote Desktop session"],
+            def: "Attack disruption acts on the incident with high confidence: it contains the web server and disables the service account. Every onboarded device blocks the server, and the account can’t sign in.",
+            contain: [{ n: "server", t: "The web server", a: ["Contain device"], p: "Defender for Endpoint" },
+              { n: "acct", t: "The service account", a: ["Disable user", "Revoke user session"], p: "Defender for Identity · Microsoft Entra ID" }],
+            blocked: ["hosts", "db"],
+            after: [["pivot", "connection refused: host contained"], ["credential", "sign-in failed: account disabled"], ["planner", "path blocked, re-planning"]] },
+          { t: "15:00", w: 0, a: "Look for another way in", at: "Its foothold is gone. The planner goes back to the internet-facing apps: the upload flaw is still open.",
+            log: [["planner", "the upload flaw is still open: retry queued"]],
+            risk: "portal", row: 4,
+            def: "Perception’s Attack Investigation Agent, started by an analyst or automatically if you set that up, rebuilds the attack story: verdict, timeline, techniques and affected assets." },
+          { t: "18:00", human: true, a: "Waiting to retry", at: "The door it used is still open, so it will try again.",
+            log: [["planner", "retry scheduled"]], row: 5,
+            fixes: ["Require sign-in on the upload form", "Rotate the secrets found on the server", "Put the app behind a web application firewall in prevention mode"],
+            yes: { mv: "Goal abandoned", at: "Its retry hit a closed door, and nothing else is open.", def: "Approved. The owners close the upload form and rotate the secrets, so the agent’s retry fails.", log: [["exploit", "upload rejected: sign-in required"], ["planner", "no path left: goal abandoned"]], safe: ["portal"],
+              res: "Contained in minutes, then closed: attack disruption stopped the agent’s run, and the fixes you approved closed the door it used." },
+            no: { mv: "Back in through the same door", at: "The upload form still accepts files without sign-in.", def: "Not applied. The server and the account stay contained, but the upload form still accepts files without sign-in.", log: [["exploit", "upload accepted"], ["planner", "foothold regained"]], hit: ["portal"],
+              res: "Contained, but not closed: the upload form still accepts files without sign-in, and the agent got back in the same way." } }
+        ]
+      },
+      secret: {
+        n: "Leaked secret to app identity", basis: "Shaped by Microsoft’s reporting on agents abusing exposed secrets", s: ["ms1105"],
+        goal: "Take the secrets in Key Vault", workers: ["Recon", "Credential", "Collect", "Pivot"],
+        nodes: [["repo", 1, 2, "code", "Public code repository", 1], ["app", 2, 2, "apps", "App identity"], ["subs", 3, 2, "cloud", "Azure subscriptions"],
+          ["kv", 4, 2, "vault", "Key Vault"], ["vm", 3, 1, "server", "Virtual machines"], ["store", 4, 1, "database", "Storage account"]],
+        edges: [["repo", "app"], ["app", "subs"], ["subs", "kv"], ["subs", "vm"], ["kv", "store"]],
+        steps: [
+          { t: "00:00", w: 0, a: "Search public code for secrets", at: "The agent searches GitHub with the organisation’s name and secret keywords, and finds an app’s client secret in a configuration file.",
+            log: [["planner", "goal set: take the secrets in Key Vault"], ["recon", "37 code searches sent"], ["recon", "client secret found in a public repository"]],
+            hit: "repo", row: null, prod: ["GitHub Secret Protection"],
+            def: "Nothing in your tenant sees this: the search happens on GitHub. Secret scanning and push protection are the controls that work here." },
+          { t: "00:40", w: 1, a: "Sign in as the app", at: "It signs in as the app’s service principal with the leaked secret, through anonymising infrastructure.",
+            log: [["credential", "token issued for the app"], ["planner", "next: map the environment"]],
+            hit: "app", row: 0, sig: ["Entra ID Protection", "Suspicious Sign-ins"],
+            def: "Microsoft Entra ID Protection flags a risky sign-in by the app’s service principal." },
+          { t: "01:30", w: 0, a: "Map the environment",           at: "It lists subscriptions, resource groups and permissions. When a request fails, it changes the API version and tries again about 28 seconds later.",
+            log: [["recon", "400 Bad Request: retrying with another API version"], ["recon", "200 OK: 4 subscriptions, 23 resource groups"]],
+            hit: "subs", row: 1, sig: ["Defender for Cloud", "Azure Resource Manager operation from suspicious IP address"],
+            def: "A signal from a second product. Defender XDR joins it with the sign-in into one incident." },
+          { t: "03:10", w: 2, a: "Read the vault’s secrets", at: "It lists the secrets in Key Vault and reads them, a storage account key among them.",
+            log: [["collect", "3 vaults listed"], ["collect", "41 secrets read"]],
+            hit: "kv", row: 2, sig: ["Defender for Key Vault", "Suspicious secret listing and query in a key vault"],
+            def: "Context joins the incident: threat intelligence on the source address, and everything the app can read." },
+          { t: "05:00", w: 2, a: "Take the data", at: "It copies the secrets out, five minutes after its first search. Microsoft saw a real agent move this fast.",
+            log: [["collect", "secrets copied out"], ["pivot", "next: Run Command on the virtual machines"]],
+            hit: "kv", imp: true, row: 3, sig: ["Defender XDR", "Potentially compromised OAuth application identified through attack activity analysis"],
+            def: "Attack disruption takes protective measures on the compromised app through Defender for Cloud Apps.",
+            contain: [{ n: "app", t: "The app", a: ["OAuth app compromise"], p: "Defender for Cloud Apps" }],
+            blocked: ["vm"],
+            after: [["pivot", "Run Command refused: app blocked"], ["planner", "app blocked, re-planning with the secrets already taken"]] },
+          { t: "05:40", w: 1, a: "Use the stolen secrets", at: "It can’t carry on as the app, so it switches to the storage account key it took from the vault.",
+            log: [["planner", "switching to the stolen storage key"]],
+            risk: "store", row: 4,
+            def: "The Attack Investigation Agent rebuilds the story: which vaults the app read and which secrets now need rotating. Tokens already issued stay valid until they expire, and stolen secrets work until they’re rotated." },
+          { t: "06:20", human: true, a: "Holding working secrets", at: "Every secret it took still works until someone rotates it.",
+            log: [["credential", "storage key still valid"]], row: 5,
+            fixes: ["Remove the app’s client secrets", "Rotate every secret the app could read", "Move the app to a managed identity"],
+            yes: { mv: "Goal abandoned", at: "The stolen key is rejected, and nothing it took still works.", def: "Approved. The owners remove the app’s secrets and rotate the vault, so the stolen storage key is rejected.", log: [["credential", "storage key rejected"], ["planner", "no working secrets left: goal abandoned"]], safe: ["store", "kv"], tag: "Rotated",
+              res: "Contained in minutes, and what it took no longer works: attack disruption stopped the app, and the rotation you approved made the stolen secrets useless." },
+            no: { mv: "Back in with a stolen key", at: "The storage account key it took from the vault still works.", def: "Not applied. The app stays contained, but every secret it took still works.", log: [["credential", "storage key accepted"], ["collect", "storage data copied"]], hit: ["store"], imp: true,
+              res: "The app is contained, but the secrets it took still work: the agent copied data from storage with a stolen key." } }
+        ]
+      }
+    }
+  };
+
+  /* Simulation tab: signals in, actions out. The layers follow Microsoft's description of the cyber stack under its agents (23 Sep 2026):
+     sensors and signals, context, actuators. The actions are the automatic attack disruption and predictive shielding actions Microsoft Learn
+     lists (updated 5 Dec 2026). Action names stay in English, as in the Defender portal. pv = preview. Isolate device is marked preview
+     because Configure automatic attack disruption (updated 5 Dec 2026) says automatic device isolation is in preview. */
+  const SIGNALS = {
+    ctx: ["Correlation across products", "Threat intelligence", "Exposure insights"],
+    sensors: [
+      { id: "mde", p: "Defender for Endpoint", k: "Endpoints and servers", ic: "laptop", src: ["aad", "disrupt"], sees: "Devices and servers: processes, files and network connections", artex: "Web shells, curl downloads, port scans and remote desktop sessions",
+        acts: [["Contain device", "Every onboarded device blocks communication from the compromised device."], ["Isolate device", "Blocks most network traffic of a compromised device, which stays connected to the security services it needs.", 1],
+          ["Contain IP", "Every onboarded device blocks communication from the IP address of a device that isn’t onboarded."], ["Contain user", "Temporarily blocks a compromised user on every onboarded device, against lateral movement and remote encryption."]],
+        ps: [["Proactive user containment", "Contains a user predicted to be at high risk before the incident escalates."], ["GPO hardening", "Blocks potential Group Policy abuse."], ["Safeboot hardening", "Blocks potential tampering through Safe Mode reboots."]] },
+      { id: "mdi", p: "Defender for Identity", k: "On-premises identities", ic: "person_key", sees: "Active Directory: Kerberos, LDAP, replication and sign-ins", artex: "Kerberoasting, DCSync and password spraying",
+        acts: [["Disable user", "Disables the account in Active Directory and, for synced or cloud accounts, in Microsoft Entra ID."]] },
+      { id: "entra", p: "Microsoft Entra ID", k: "Cloud identities", ic: "p:entra-id", sees: "Sign-ins and their risk, for users and workload identities", artex: "Password spraying, sign-ins from threat actor infrastructure and leaked app secrets",
+        acts: [["Revoke user session", "Ends the account’s active sessions."], ["Suspend user in Entra", "Suspends the account in Microsoft Entra ID to prevent further access."]] },
+      { id: "mdo", p: "Defender for Office 365", k: "Email and collaboration", ic: "mail", sees: "Email and collaboration tools", artex: "The phishing message that hands an attacker a first account", acts: [] },
+      { id: "mdca", p: "Defender for Cloud Apps", k: "SaaS and OAuth apps", ic: "apps", sees: "SaaS and OAuth apps: consents, role grants, Graph and mail access", artex: "Apps granting themselves roles, and suspicious Graph and mail access",
+        acts: [["OAuth app compromise", "Takes protective measures on a potentially compromised OAuth app."]] },
+      { id: "mdc", p: "Defender for Cloud", k: "Azure workloads", ic: "p:defender-for-cloud", sees: "Azure workloads: Key Vault, Storage, Resource Manager and App Service", artex: "Secret listing in a key vault, and data pulled from storage", acts: [] },
+      { id: "sentinel", p: "Microsoft Sentinel", k: "Third-party sources", ic: "p:sentinel", sees: "Third-party and custom sources through data connectors: firewalls, AWS and Okta", artex: "Bursts of web requests in WAF and firewall logs",
+        acts: [["Attach deny policy to AWS user", "Revokes the permissions of a compromised AWS IAM user or role.", 1], ["Suspend user in Okta", "Suspends a compromised Okta account.", 1]] }
+    ]
+  };
+
+  /* The end of every tab: where the story goes next. One teaser per tab, each answering the question the tab before it raised. */
+  const PAGER = {
+    overview: "What ARTEX is, how fast it moves and who is using it.",
+    agent: "How one goal turns into a team of agents, and the three doors they use.",
+    simulate: "Watch an agent run, then race it with Microsoft Security.",
+    detect: "What an agent at work looks like in your logs, and how to hunt for it.",
+    defend: "Twelve layers that raise the cost of autonomy, mapped to the kill chain.",
+    "agentic-soc": "Agents against agents: Microsoft Perception, with people in control.",
+    action: "Three things to start this week, a readiness check and your 30/60/90-day plan.",
+    sources: "Every source with its date, and the disclaimer."
+  };
+
+  return { SOURCES, TAKEAWAYS, THEN_NOW, NUMBERS, TIMELINE, ACTORS, COUNTRIES, LOOP, TOOLS, DOORS, CHAIN, DETECTIONS, HUNTS, TELEMETRY, CLOCK, SIGNS, LAYERS, READINESS, PLAN, THIS_WEEK, LEADERSHIP, PERCEPTION, APPENDIX, DISRUPT, RACE, SIGNALS, PAGER };
 })();
