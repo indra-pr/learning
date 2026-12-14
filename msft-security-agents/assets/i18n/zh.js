@@ -976,5 +976,5 @@ SITE_I18N_LOAD({"Switch to dark theme":"切换到深色主题",
 "One agent ID across tools":"一个智能体 ID，跨工具通用",
 "Illustration":"示意图",
 ", not Microsoft screenshots, and show no real tenant data. They follow the product pages as they looked in December 2026 and what Microsoft Learn and Microsoft’s public announcements describe; several steps show features in preview or announced at Ignite 2026, which can change before they’re generally available.":"，并非 Microsoft 屏幕截图，也不显示任何真实的租户数据。它们依据 2026年12月时的产品页面，以及 Microsoft Learn 和 Microsoft 公开公告中的描述绘制；有几个步骤展示的是处于预览阶段或在 Ignite 2026 上宣布的功能，这些功能在正式发布之前可能会发生变化。",
-"· a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 9 December 2026.":"· 个人学习项目，与 Microsoft 无关联，也未获得 Microsoft 认可。最后更新：2026年12月9日。",
-"Securing and governing AI agents · as of 9 December 2026":"保护和治理 AI 智能体 · 截至 2026年12月9日"});
+"Securing and governing AI agents · as of 9 December 2026":"保护和治理 AI 智能体 · 截至 2026年12月9日",
+"· a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 14 December 2026.":"· 个人学习项目，与 Microsoft 无关联，也未获得 Microsoft 认可。最后更新：2026年12月14日。"});

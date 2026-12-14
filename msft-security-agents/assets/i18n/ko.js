@@ -976,5 +976,5 @@ SITE_I18N_LOAD({"Switch to dark theme":"어두운 테마로 전환",
 "One agent ID across tools":"여러 도구에 걸친 하나의 에이전트 ID",
 "Illustration":"예시 그림",
 ", not Microsoft screenshots, and show no real tenant data. They follow the product pages as they looked in December 2026 and what Microsoft Learn and Microsoft’s public announcements describe; several steps show features in preview or announced at Ignite 2026, which can change before they’re generally available.":"으로, Microsoft 스크린샷이 아니며 실제 테넌트 데이터를 보여 주지 않습니다. 이 창은 2026년 12월 당시의 제품 페이지와 Microsoft Learn 및 Microsoft의 공개 발표에서 설명하는 내용을 따르며, 여러 단계에서 미리 보기 단계의 기능이나 Ignite 2026에서 발표된 기능을 보여 줍니다. 이러한 기능은 정식 출시 전에 변경될 수 있습니다.",
-"· a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 9 December 2026.":"· 개인 학습 프로젝트이며, Microsoft와 제휴하거나 Microsoft의 보증을 받지 않았습니다. 최종 업데이트: 2026년 12월 9일.",
-"Securing and governing AI agents · as of 9 December 2026":"AI 에이전트 보안 및 거버넌스 · 2026년 12월 9일 기준"});
+"Securing and governing AI agents · as of 9 December 2026":"AI 에이전트 보안 및 거버넌스 · 2026년 12월 9일 기준",
+"· a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 14 December 2026.":"· 개인 학습 프로젝트이며, Microsoft와 제휴하거나 Microsoft의 보증을 받지 않았습니다. 최종 업데이트: 2026년 12월 14일."});

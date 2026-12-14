@@ -976,5 +976,5 @@ SITE_I18N_LOAD({"Switch to dark theme":"สลับเป็นธีมสี�
 "One agent ID across tools":"Agent ID เดียวในทุกเครื่องมือ",
 "Illustration":"ภาพประกอบ",
 ", not Microsoft screenshots, and show no real tenant data. They follow the product pages as they looked in December 2026 and what Microsoft Learn and Microsoft’s public announcements describe; several steps show features in preview or announced at Ignite 2026, which can change before they’re generally available.":"โดยเฉพาะ ไม่ใช่ภาพหน้าจอของ Microsoft และไม่ได้แสดงข้อมูลจริงของผู้เช่าใดๆ ภาพเหล่านี้อิงตามหน้าผลิตภัณฑ์ตามที่ปรากฏในเดือนธันวาคม 2026 และสิ่งที่ Microsoft Learn และประกาศสาธารณะของ Microsoft อธิบายไว้ โดยหลายขั้นตอนแสดงฟีเจอร์ที่อยู่ในช่วงพรีวิวหรือที่ประกาศในงาน Ignite 2026 ซึ่งอาจเปลี่ยนแปลงได้ก่อนที่จะพร้อมใช้งานทั่วไป",
-"· a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 9 December 2026.":"· โครงการเรียนรู้ส่วนตัว ไม่มีส่วนเกี่ยวข้องและไม่ได้รับการรับรองจาก Microsoft อัปเดตล่าสุด 9 ธ.ค. 2026",
-"Securing and governing AI agents · as of 9 December 2026":"การรักษาความปลอดภัยและการกำกับดูแลเอเจนต์ AI · ณ วันที่ 9 ธ.ค. 2026"});
+"Securing and governing AI agents · as of 9 December 2026":"การรักษาความปลอดภัยและการกำกับดูแลเอเจนต์ AI · ณ วันที่ 9 ธ.ค. 2026",
+"· a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 14 December 2026.":"· โครงการเรียนรู้ส่วนตัว ไม่มีส่วนเกี่ยวข้องและไม่ได้รับการรับรองจาก Microsoft อัปเดตล่าสุด 14 ธ.ค. 2026"});

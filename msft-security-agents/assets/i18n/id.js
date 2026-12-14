@@ -967,5 +967,5 @@ SITE_I18N_LOAD({"Switch to dark theme":"Beralih ke tema gelap",
 "One agent ID across tools":"Satu ID agen di semua alat",
 "Illustration":"Ilustrasi",
 ", not Microsoft screenshots, and show no real tenant data. They follow the product pages as they looked in December 2026 and what Microsoft Learn and Microsoft’s public announcements describe; several steps show features in preview or announced at Ignite 2026, which can change before they’re generally available.":", bukan cuplikan layar Microsoft, dan tidak menampilkan data penyewa yang sebenarnya. Jendela tersebut mengikuti halaman produk sebagaimana tampil pada Desember 2026 serta apa yang dijelaskan di Microsoft Learn dan pengumuman publik Microsoft; beberapa langkah menampilkan fitur yang masih dalam pratinjau atau diumumkan di Ignite 2026, yang dapat berubah sebelum tersedia secara umum.",
-"· a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 9 December 2026.":"· proyek pembelajaran pribadi, tidak berafiliasi dengan atau didukung oleh Microsoft. Terakhir diperbarui 9 Des 2026.",
-"Securing and governing AI agents · as of 9 December 2026":"Keamanan dan tata kelola agen AI · per 9 Des 2026"});
+"Securing and governing AI agents · as of 9 December 2026":"Keamanan dan tata kelola agen AI · per 9 Des 2026",
+"· a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 14 December 2026.":"· proyek pembelajaran pribadi, tidak berafiliasi dengan atau didukung oleh Microsoft. Terakhir diperbarui 14 Des 2026."});

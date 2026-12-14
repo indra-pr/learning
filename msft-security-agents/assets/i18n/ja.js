@@ -977,5 +977,5 @@ SITE_I18N_LOAD({"Switch to dark theme":"ダーク テーマに切り替える",
 "One agent ID across tools":"ツールをまたぐ 1 つのエージェント ID",
 "Illustration":"イラスト",
 ", not Microsoft screenshots, and show no real tenant data. They follow the product pages as they looked in December 2026 and what Microsoft Learn and Microsoft’s public announcements describe; several steps show features in preview or announced at Ignite 2026, which can change before they’re generally available.":"であり、Microsoft のスクリーンショットではありません。実際のテナント データは表示されていません。画面は 2026年12月時点の製品ページと、Microsoft Learn および Microsoft の公開発表に記載されている内容に基づいていますが、一部のステップではプレビュー段階の機能や Ignite 2026 で発表された機能を紹介しており、これらは一般提供までに変更される可能性があります。",
-"· a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 9 December 2026.":"· 個人の学習プロジェクトであり、Microsoft とは提携しておらず、Microsoft による承認も受けていません。最終更新日: 2026年12月9日",
-"Securing and governing AI agents · as of 9 December 2026":"AI エージェントの保護とガバナンス · 2026年12月9日時点"});
+"Securing and governing AI agents · as of 9 December 2026":"AI エージェントの保護とガバナンス · 2026年12月9日時点",
+"· a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 14 December 2026.":"· 個人の学習プロジェクトであり、Microsoft とは提携しておらず、Microsoft による承認も受けていません。最終更新日: 2026年12月14日"});
