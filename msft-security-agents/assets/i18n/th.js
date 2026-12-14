@@ -988,4 +988,6 @@ SITE_I18N_LOAD({"Switch to dark theme":"สลับเป็นธีมสี�
 "~Local agents: {0} alone is enough":"เอเจนต์ภายในเครื่อง: ใช้ {0} อย่างเดียวก็เพียงพอ",
 "~+ {0}, billed pay-as-you-go":"+ {0} คิดค่าบริการแบบจ่ายตามการใช้งาน",
 "The last column names the smallest licences sold on their own that Microsoft Learn lists for each capability; bundles aren’t shown. Agent 365 bought on its own also needs a qualifying plan:":"คอลัมน์สุดท้ายระบุสิทธิ์การใช้งานขั้นต่ำที่ขายแยกต่างหากตามที่ Microsoft Learn ระบุไว้สำหรับแต่ละความสามารถ โดยไม่แสดงแพ็กเกจรวม ทั้งนี้ Agent 365 ที่ซื้อแยกต่างหากยังต้องมีแผนที่เข้าเกณฑ์ด้วย:",
-"~Risk signals: {0}":"สัญญาณความเสี่ยง: {0}"});
+"~Risk signals: {0}":"สัญญาณความเสี่ยง: {0}",
+"Comes with the Purview Audit and eDiscovery in your Microsoft 365 or Office 365 plan":"มาพร้อมกับ Purview Audit และ eDiscovery ในแผน Microsoft 365 หรือ Office 365 ของคุณ",
+"The Licensing FAQ asks less for cloud agents":"คำถามที่พบบ่อยเกี่ยวกับสิทธิ์การใช้งานกำหนดไว้น้อยกว่าสำหรับเอเจนต์บนระบบคลาวด์"});

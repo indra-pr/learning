@@ -986,4 +986,6 @@ SITE_I18N_LOAD({"Switch to dark theme":"Chuyển sang giao diện tối",
 "~Local agents: {0} alone is enough":"Tác nhân cục bộ: chỉ cần {0} là đủ",
 "~+ {0}, billed pay-as-you-go":"+ {0}, thanh toán theo mức sử dụng",
 "The last column names the smallest licences sold on their own that Microsoft Learn lists for each capability; bundles aren’t shown. Agent 365 bought on its own also needs a qualifying plan:":"Cột cuối cùng nêu các giấy phép tối thiểu được bán riêng mà Microsoft Learn liệt kê cho từng tính năng; không hiển thị các gói kết hợp. Agent 365 khi mua riêng cũng cần một gói đủ điều kiện:",
-"~Risk signals: {0}":"Tín hiệu rủi ro: {0}"});
+"~Risk signals: {0}":"Tín hiệu rủi ro: {0}",
+"Comes with the Purview Audit and eDiscovery in your Microsoft 365 or Office 365 plan":"Đi kèm Purview Audit và eDiscovery trong gói Microsoft 365 hoặc Office 365 của bạn",
+"The Licensing FAQ asks less for cloud agents":"Câu hỏi thường gặp về cấp phép yêu cầu ít hơn đối với tác nhân trên đám mây"});

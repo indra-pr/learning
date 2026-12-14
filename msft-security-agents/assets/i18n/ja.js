@@ -989,4 +989,6 @@ SITE_I18N_LOAD({"Switch to dark theme":"ダーク テーマに切り替える",
 "~Local agents: {0} alone is enough":"ローカル エージェント: {0} のみで十分",
 "~+ {0}, billed pay-as-you-go":"+ {0} (従量課金制)",
 "The last column names the smallest licences sold on their own that Microsoft Learn lists for each capability; bundles aren’t shown. Agent 365 bought on its own also needs a qualifying plan:":"最後の列には、Microsoft Learn が各機能について示している、単体で購入できる最小のライセンスを記載しています。バンドル製品は記載していません。Agent 365 を単体で購入する場合は、対象となるプランも必要です:",
-"~Risk signals: {0}":"リスク シグナル: {0}"});
+"~Risk signals: {0}":"リスク シグナル: {0}",
+"Comes with the Purview Audit and eDiscovery in your Microsoft 365 or Office 365 plan":"お使いの Microsoft 365 または Office 365 プランの Purview Audit と eDiscovery に含まれます",
+"The Licensing FAQ asks less for cloud agents":"ライセンスに関する FAQ では、クラウド エージェントの要件はこれより少なくなっています"});

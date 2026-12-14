@@ -979,4 +979,6 @@ SITE_I18N_LOAD({"Switch to dark theme":"Beralih ke tema gelap",
 "~Local agents: {0} alone is enough":"Agen lokal: {0} saja sudah cukup",
 "~+ {0}, billed pay-as-you-go":"+ {0}, ditagih bayar sesuai pemakaian",
 "The last column names the smallest licences sold on their own that Microsoft Learn lists for each capability; bundles aren’t shown. Agent 365 bought on its own also needs a qualifying plan:":"Kolom terakhir menyebutkan lisensi terkecil yang dijual terpisah yang dicantumkan Microsoft Learn untuk setiap kemampuan; paket bundel tidak ditampilkan. Agent 365 yang dibeli terpisah juga memerlukan paket yang memenuhi syarat:",
-"~Risk signals: {0}":"Sinyal risiko: {0}"});
+"~Risk signals: {0}":"Sinyal risiko: {0}",
+"Comes with the Purview Audit and eDiscovery in your Microsoft 365 or Office 365 plan":"Sudah tercakup dalam Purview Audit dan eDiscovery di paket Microsoft 365 atau Office 365 Anda",
+"The Licensing FAQ asks less for cloud agents":"FAQ lisensi mensyaratkan lebih sedikit untuk agen cloud"});

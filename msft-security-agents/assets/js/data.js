@@ -110,6 +110,7 @@ window.SITE = (function () {
     lWinAgentGov: learn("Agent governance (Windows 11)", "windows/security/application-security/agent-governance"),
     lIntuneOpenClaw: learn("Local AI Agent Baseline - OpenClaw security baseline settings reference for Microsoft Intune", "intune/device-security/security-baselines/ref-openclaw-settings"),
     lIntuneBaselines: learn14("Configure Security Baseline Policies in Microsoft Intune", "intune/device-security/security-baselines/configure-baselines"),
+    lPvSd: learn14("Microsoft Purview service description", "office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"),
 
     // Microsoft public pages and blogs
     msLicFaq: { pub: "Microsoft Licensing", t: "Microsoft Licensing FAQs: Microsoft Agent 365", d: R, u: "https://www.microsoft.com/licensing/faqs/122" },
@@ -171,7 +172,7 @@ window.SITE = (function () {
     lW365Def: "Learn: Windows 365 for Agents", lW365Prov: "Learn: Cloud PCs for Agents", lFdyGov: "Learn: Foundry governance", lFdyFleet: "Learn: Foundry fleet", lFdyGuardrails: "Learn: guardrails",
     lFdyIntervention: "Learn: intervention points", lFdyShields: "Learn: Prompt Shields", lFdyA365: "Learn: Foundry and Agent 365", lCsGov: "Learn: Copilot Studio governance",
     lCsSharing: "Learn: sharing limits", lCsZoned: "Learn: zoned governance", lCsProtection: "Learn: protection status", lCopilotControls: "Learn: Copilot controls",
-    lE7: "Learn: Microsoft 365 E7", lIntuneOpenClaw: "Learn: OpenClaw baseline", lIntuneBaselines: "Learn: Intune baselines", lMxc: "Learn: Execution Containers", lWinAgentGov: "Learn: Windows agent governance",
+    lE7: "Learn: Microsoft 365 E7", lIntuneOpenClaw: "Learn: OpenClaw baseline", lIntuneBaselines: "Learn: Intune baselines", lPvSd: "Learn: Purview service description", lMxc: "Learn: Execution Containers", lWinAgentGov: "Learn: Windows agent governance",
     msLicFaq: "Licensing FAQ", msA365Ga: "Security Blog, 1 May 2026", msA365Ignite26: "Agent 365 blog, Nov 2026", msBon26: "Book of News, Nov 2026",
     msBuild26: "Security Blog, Jun 2026", msDefIgnite26: "Defender blog, Nov 2026", msE7Blog: "Microsoft blog, Mar 2026",
     ddr26: "MDDR 2026", wti26: "Work Trend Index 2026", msCyberPulse: "Cyber Pulse, Feb 2026", msCyberPulseEmea: "Cyber Pulse, EMEA",
@@ -1001,7 +1002,8 @@ window.SITE = (function () {
   ];
 
   // Core capability (with a Microsoft cloud subscription) vs premium (Agent 365 licence), from the service description.
-  // Fifth item: the minimum standalone licence(s) Microsoft Learn names (checked 14 Dec 2026): l = licence names, t = a phrase,
+  // Fifth item: the minimum standalone licence(s) Microsoft Learn names (checked 14 Dec 2026, then rechecked with the
+  // /learn-license method against the service descriptions and licensing pages): l = licence names, t = a phrase,
   // x = a qualifier for some agents (its {0} takes licence names).
   const CLOUD = { t: "Any Microsoft cloud subscription" }, A365 = { l: ["Microsoft Agent 365"] };
   const MDE2 = ["Microsoft Defender for Endpoint Plan 2"];
@@ -1016,7 +1018,7 @@ window.SITE = (function () {
       ["Admin actions: publish, deploy, block, delete, approve, reassign owner", 0, 1, 1, CLOUD],
       ["Control which tools Microsoft platform agents can use, tenant-wide", 0, 1, 1, CLOUD],
       ["Usage insights for Microsoft agents", 0, 1, 1, CLOUD],
-      ["Audit logs and eDiscovery of agent activity", 2, 1, 0, CLOUD],
+      ["Audit logs and eDiscovery of agent activity", 2, 1, 0, { t: "No standalone licence", x: ["Comes with the Purview Audit and eDiscovery in your Microsoft 365 or Office 365 plan"] }],
       ["Block common ways OpenClaw runs on managed Windows devices", 4, 3, 3, { l: ["Microsoft Intune Plan 1"], x: ["With Intune’s OpenClaw security baseline (preview)"] }],
       ["Sync shadow AI endpoint agents found by Defender", 3, 3, 3, { t: "No standalone licence", x: ["~Discovery in Defender only: {0}", MDE2] }],
       ["Graph API for the registry and governance actions", 0, 0, 1, A365],
@@ -1026,7 +1028,7 @@ window.SITE = (function () {
       ["Rules that automate lifecycle actions", 0, 0, 1, A365],
       ["Access packages and lifecycle workflows for agents", 1, 0, 1, { l: ["Microsoft Agent 365", "Microsoft Entra ID P1"] }],
       ["Conditional Access and ID Protection for agents", 1, 0, 1, { l: ["Microsoft Agent 365", "Microsoft Entra ID P1"], x: ["~ID Protection and agent risk: + {0}", ["Microsoft Entra ID P2"]] }],
-      ["Network controls for agents (Secure Access Service Edge)", 1, 0, 1, { l: ["Microsoft Agent 365", "Microsoft Entra ID P1"], x: ["~Local agents: + {0}", ["Microsoft Entra Internet Access"]] }],
+      ["Network controls for agents (Secure Access Service Edge)", 1, 0, 1, { l: ["Microsoft Agent 365", "Microsoft Entra ID P1", "Microsoft Entra Internet Access"], x: ["The Licensing FAQ asks less for cloud agents"] }],
       ["Sensitivity labels honoured by agents", 2, 0, 1, A365],
       ["Data loss prevention for agents", 2, 0, 1, A365],
       ["Data Security Posture Management with AI observability", 2, 0, 1, A365],

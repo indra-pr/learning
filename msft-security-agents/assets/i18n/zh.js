@@ -988,4 +988,6 @@ SITE_I18N_LOAD({"Switch to dark theme":"切换到深色主题",
 "~Local agents: {0} alone is enough":"本地智能体：仅需 {0}",
 "~+ {0}, billed pay-as-you-go":"+ {0}，按即用即付计费",
 "The last column names the smallest licences sold on their own that Microsoft Learn lists for each capability; bundles aren’t shown. Agent 365 bought on its own also needs a qualifying plan:":"最后一列列出 Microsoft Learn 为每项功能列明的、可单独购买的最低许可证；不显示捆绑套件。单独购买 Agent 365 还需要符合条件的计划：",
-"~Risk signals: {0}":"风险信号：{0}"});
+"~Risk signals: {0}":"风险信号：{0}",
+"Comes with the Purview Audit and eDiscovery in your Microsoft 365 or Office 365 plan":"包含在你的 Microsoft 365 或 Office 365 计划的 Purview Audit 和 eDiscovery 中",
+"The Licensing FAQ asks less for cloud agents":"许可常见问题解答对云智能体的要求更少"});
