@@ -1077,12 +1077,22 @@
     const tog = el("button", { type: "button", class: "chip toggle inc-only", "aria-pressed": "false" }, [IC("filter"), "Only what Agent 365 adds"]);
     tog.addEventListener("click", () => { only = !only; sync(); });
     const count = el("p", { class: "inc-c", "aria-live": "polite" });
-    const rows = D.rows.map(([f, s, core]) => el("div", { class: "inc-row" }, [
+    // Minimum standalone licence: l = licence names (kept English) or t = a phrase; x = [qualifier, names for its {0}].
+    const LH = "Minimum standalone licence";
+    const lic = L => {
+      const x = L.x ? el("span", { class: "inc-x" }) : null;
+      if (x) x.textContent = L.x[1] ? TF(L.x[0], L.x[1].join(" + ")) : T(L.x[0]);
+      const names = L.l && L.l.reduce((a, n, i) => a.concat(i ? [" + "] : [], [el("span", { class: "inc-n", translate: "no" }, n)]), []);
+      return el("span", { class: "inc-l" }, [el("span", { class: "inc-lab" }, LH),
+        names ? el("span", { class: "inc-ln", translate: "no" }, names) : el("span", { class: "inc-ln" }, L.t), x]);
+    };
+    const rows = D.rows.map(([f, s, core, , L]) => el("div", { class: "inc-row" }, [
       el("span", { class: "inc-f" }, f),
       el("span", { class: "inc-s" }, [C.badge(ICS[s]), el("span", { translate: "no" }, D.surfaces[s])]),
-      el("span", { class: "inc-st " + ST[core][0] }, ST[core][1])
+      el("span", { class: "inc-st " + ST[core][0] }, ST[core][1]),
+      lic(L)
     ]));
-    const tbl = el("div", { class: "inc-t", "data-filter-rows": ".inc-row" }, [el("div", { class: "inc-hd", "aria-hidden": "true" }, [el("span", null, "Capability"), el("span", null, "Product"), el("span", null, "Who gets it")])].concat(rows));
+    const tbl = el("div", { class: "inc-t", "data-filter-rows": ".inc-row" }, [el("div", { class: "inc-hd", "aria-hidden": "true" }, [el("span", null, "Capability"), el("span", null, "Product"), el("span", null, "Who gets it"), el("span", null, LH)])].concat(rows));
     box.append(el("div", { class: "inc-ctl" }, [fl, tog]), count, tbl);
     function sync() {
       fb.forEach((b, i) => b.setAttribute("aria-pressed", String(opts[i][1] === surf)));

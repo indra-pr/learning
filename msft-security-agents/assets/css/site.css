@@ -2656,7 +2656,7 @@ html[data-theme="dark"] .gd-body.hasfly::after { background: rgba(0, 0, 0, .45);
 .inc-only { margin-bottom: 6px; }
 .inc-c { margin: 4px 0 10px; font-size: .86rem; font-weight: 600; color: var(--mut); }
 .inc-t { border-top: 1px solid var(--line); }
-.inc-hd, .inc-row { display: grid; grid-template-columns: minmax(0, 1fr) 220px 260px; gap: 14px; align-items: center; padding: 9px 6px; border-bottom: 1px solid var(--line); }
+.inc-hd, .inc-row { display: grid; grid-template-columns: minmax(0, 1fr) 200px 160px 270px; gap: 14px; align-items: center; padding: 9px 6px; border-bottom: 1px solid var(--line); }
 .inc-hd { font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); }
 .inc-row.dim { display: none; }
 .inc-f { font-size: .9rem; }
@@ -2664,10 +2664,21 @@ html[data-theme="dark"] .gd-body.hasfly::after { background: rgba(0, 0, 0, .45);
 .inc-s .pbadge { width: 28px; height: 28px; border-radius: 8px; }
 .inc-s .pbadge .pi { width: 18px; height: 18px; }
 .inc-s .pbadge.f .fi { width: 16px; height: 16px; }
-.inc-st { justify-self: start; padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600; }
+.inc-st { justify-self: start; padding: 3px 10px; border-radius: 12px; font-size: .75rem; font-weight: 600; line-height: 1.35; }
 .inc-y { background: var(--teal-s); color: var(--teal); }
 .inc-p { background: var(--vio-s); color: var(--vio); }
 .inc-e { background: var(--def-s); color: var(--def); }
+.inc-l { display: flex; flex-direction: column; gap: 2px; font-size: .84rem; line-height: 1.35; }
+.inc-ln { font-weight: 600; }
+.inc-n { white-space: nowrap; }
+.inc-x { font-size: .78rem; color: var(--mut); }
+.inc-lab { display: none; }
+@media (max-width: 1040px) {
+  .inc-hd { display: none; }
+  .inc-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
+  .inc-f, .inc-l { grid-column: 1 / -1; }
+  .inc-lab { display: block; font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); }
+}
 
 /* Where an agent can be stopped */
 .pts { padding: 22px; }
@@ -2719,9 +2730,6 @@ html[data-theme="dark"] .gd-body.hasfly::after { background: rgba(0, 0, 0, .45);
   .pl-c .fi { width: 16px; height: 16px; }
   .pl-lab { display: inline; font-weight: 600; color: var(--ink); }
   .pl-foot { padding: 12px 16px 0; }
-  .inc-hd { display: none; }
-  .inc-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
-  .inc-f { grid-column: 1 / -1; }
   .rg-top { flex-wrap: wrap; row-gap: 6px; padding: 8px 12px; }
   .rg-top > b { font-size: 13px; }
   .rg-search, .rg-ics { display: none; }
