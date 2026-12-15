@@ -780,6 +780,105 @@ html[data-theme="dark"] .dis-ban { background: #4a3a06; color: #ffe9a8; }
   .pg.next { order: -1; }
 }
 
+/* Overview: the latest news, linked to what to do about it. */
+.pc-callout.news { margin: 30px 0 6px; background: linear-gradient(135deg, var(--atk-s), var(--vio-s)); }
+.pc-callout.news .pc-go { color: var(--atk); }
+.pc-callout.news b { margin-right: 3px; }
+.news-k { display: block; margin-bottom: 3px; font: 600 .72rem var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--atk); }
+
+/* Your action: beyond patching. What has been done on the left, the ways in on the right. */
+.bp { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 26px; padding: 24px; }
+.bp h4 { margin: 18px 0 8px; }
+.bp-r h4 { margin-top: 0; }
+.bp-q { margin: 0 0 8px; font-weight: 600; }
+.bp-steps { list-style: none; margin: 0; padding: 0; }
+.bp-s { display: grid; grid-template-columns: 22px 30px minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); transition: opacity .25s; }
+.bp-s:last-child { border-bottom: 0; }
+.bp-s input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--teal); }
+.bp-s label { cursor: pointer; font-weight: 600; font-size: .92rem; }
+.bp-s small { display: block; margin-top: 2px; font-weight: 400; font-size: .8rem; line-height: 1.45; color: var(--mut); }
+.bp-si { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); color: var(--def); }
+.bp-si .fi { width: 16px; height: 16px; }
+.bp-s.dim { opacity: .5; }
+.bp-ways { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.bp-w { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); border-left: 4px solid var(--line2); background: var(--panel); transition: border-color .3s, background-color .3s, box-shadow .3s, opacity .3s; }
+.bp-wi { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: #fff; background: var(--line2); transition: background .3s; }
+.bp-wi .fi { width: 18px; height: 18px; }
+.bp-wh { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.bp-wh b { font-size: .95rem; }
+.bp-wh code { font-size: .74rem; padding: 1px 6px; border-radius: 6px; background: var(--panel2); border: 1px solid var(--line); }
+.bp-pill, .bp-try { font: 600 .66rem var(--font); letter-spacing: .06em; text-transform: uppercase; }
+.bp-pill { padding: 2px 8px; border-radius: 999px; }
+.bp-try { margin-left: auto; }
+.bp-wt { margin: 4px 0 6px; font-size: .86rem; line-height: 1.5; color: var(--mut); }
+.bp-w.s-open { border-left-color: var(--atk); }
+.bp-w.s-open .bp-wi { background: linear-gradient(135deg, var(--mag), var(--atk2)); }
+.bp-w.s-open .bp-pill { background: var(--atk-s); color: var(--atk); }
+.bp-w.s-wait { border-left-color: var(--amber); }
+.bp-w.s-wait .bp-wi { background: linear-gradient(135deg, var(--amber), #e0901e); }
+.bp-w.s-wait .bp-pill { background: var(--amber-s); color: var(--amber); }
+.bp-w.s-shut { border-left-color: var(--teal); }
+.bp-w.s-shut .bp-wi { background: linear-gradient(135deg, var(--teal), #1f9e7a); }
+.bp-w.s-shut .bp-pill { background: var(--teal-s); color: var(--teal); }
+.bp-w.s-idle { opacity: .62; border-style: dashed; border-left-style: solid; }
+.bp-w.s-idle .bp-pill { background: var(--panel2); color: var(--mut); border: 1px solid var(--line); }
+.bp-w.probe { box-shadow: 0 0 0 3px color-mix(in srgb, var(--atk) 30%, transparent); }
+.bp-w.in { background: color-mix(in srgb, var(--atk-s) 55%, var(--panel)); }
+.bp-w.in .bp-try { color: var(--atk); }
+.bp-w.blocked .bp-try { color: var(--teal); }
+.bp-res { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; padding: 12px 14px; border-radius: 14px; }
+.bp-res .fi { flex: none; width: 22px; height: 22px; margin-top: 1px; }
+.bp-res b { display: block; }
+.bp-res span { display: block; font-size: .88rem; color: var(--ink); }
+.bp-res.bad { background: var(--atk-s); color: var(--atk); }
+.bp-res.ok { background: var(--teal-s); color: var(--teal); }
+.bp-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.bp-tout { margin: 10px 0 0; min-height: 1.4em; font-size: .9rem; font-weight: 600; }
+.bp-tout.bad { color: var(--atk); }
+.bp-tout.ok { color: var(--teal); }
+.bp-more { margin-top: 16px; }
+.bp-more .pc-link { margin: 4px 0 0; }
+
+/* Your action: three recovery moves, in order. */
+.ir-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.ir-m { position: relative; }
+.ir-m .card-head { justify-content: space-between; }
+.ir-m .n { font: 600 2.4rem var(--font-d); line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ir-m:not(:last-child)::after { content: ""; position: absolute; right: -16px; top: 50%; width: 10px; height: 14px; margin-top: -7px; background: var(--line2); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.ir-list { list-style: none; margin: 0; padding: 0; }
+.ir-list li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line); font-size: .9rem; }
+.ir-list input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--teal); }
+.ir-list label { cursor: pointer; }
+.ir-list li.done label { color: var(--mut); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--teal) 60%, transparent); }
+.ir-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+.ir-meter { flex: 1 1 200px; margin: 0; }
+.ir-prog { margin: 0; font-size: .85rem; color: var(--mut); }
+
+/* Defend: the Secure Now initiatives and the layers they strengthen. */
+.sn-c p { font-size: .92rem; }
+.sn-lay { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 12px; }
+.sn-k { margin-right: 2px; font: 600 .7rem var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+.sn-lay .chip { padding: 4px 10px; font-size: .76rem; text-decoration: none; }
+.sn-lay .chip .fi { width: 14px; height: 14px; color: var(--def); }
+.sn-lay .chip:hover { border-color: var(--def); }
+.sn-links { list-style: none; display: grid; gap: 4px; margin: 0; padding: 10px 0 0; border-top: 1px dashed var(--line); font-size: .85rem; }
+
+/* Reference: a note under the indicator table. */
+.ref-more { display: flex; gap: 8px; align-items: flex-start; margin: 10px 2px 0; }
+.ref-more .fi { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--def); }
+
+@media (max-width: 900px) {
+  .bp { grid-template-columns: minmax(0, 1fr); }
+  .ir-cols { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .ir-m:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -13px; width: 14px; height: 10px; margin: 0 0 0 -7px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+}
+@media (max-width: 640px) {
+  .bp { padding: 16px; gap: 20px; }
+  .bp .seg { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; border-radius: 16px; }
+  .bp .seg button { text-align: left; border-radius: 12px; padding: 8px 14px; }
+  .bp .seg .sl-ind { border-radius: 12px; }
+}
+
 /* Simulation: the race. The attacker's agents, the organisation and the defender on one clock. */
 .rc { padding: 20px; }
 .rc [hidden] { display: none !important; }
@@ -1892,7 +1991,7 @@ button.qtag:hover { border-color: var(--vio); color: var(--vio); }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 @media print {
-  .top, .notice, .sim, .dis, .rc, .sio, .road, .pager, .theme, .hero-cta { display: none !important; }
+  .top, .notice, .sim, .dis, .rc, .sio, .road, .pager, .theme, .hero-cta, .bp-act, .bp-tout, .ir-foot .btn { display: none !important; }
   .panel[hidden] { display: block !important; }
   body { background: #fff; }
 }

@@ -12,6 +12,14 @@ window.ARTEX = (function () {
     ms1106: { pub: "Microsoft Threat Intelligence", t: "ARTEX abuse expands as cybercriminals target financial sector", d: "6 Nov 2026", u: "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/" },
     ms1117: { pub: "Microsoft Security Blog", t: "Security for the agentic era, powered by Microsoft Perception", d: "17 Nov 2026", u: "https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/" },
     ms1129: { pub: "Microsoft Security Blog", t: "Defending against ARTEX with Microsoft Perception", d: "29 Nov 2026", u: "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/" },
+    ms1211: { pub: "Microsoft Security Blog", t: "Beyond patching: Protecting your business against AI-enabled attacks like ARTEX", d: "11 Dec 2026", u: "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/" },
+    mti1211: { pub: "Microsoft Threat Intelligence", t: "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance", d: "11 Dec 2026", u: "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/" },
+    msrcOob: { pub: "Microsoft Security Response Center", t: "Customer guidance for the out-of-band IIS security update CVE-2026-105519", d: "10 Dec 2026", u: "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519" },
+    cve142748: { pub: "Microsoft Security Update Guide", t: "CVE-2026-142748: .NET Framework Remote Code Execution Vulnerability", d: "8 Dec 2026", u: "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748" },
+    cve105519: { pub: "Microsoft Security Update Guide", t: "CVE-2026-105519: Microsoft Internet Information Services Remote Code Execution Vulnerability", d: "10 Dec 2026", u: "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519" },
+    wafNemes: { pub: "Azure Network Security Blog", t: "Addressing NemesIIS (CVE-2026-142748): upgrade guidance and Azure WAF mitigations", d: "8 Dec 2026", u: "https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-nemesiis-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359" },
+    waf105519: { pub: "Azure Network Security Blog", t: "Addressing CVE-2026-105519: Upgrade guidance and Azure WAF mitigations", d: "10 Dec 2026", u: "https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-105519-upgrade-guidance-and-azure-waf-mitigations/4581166" },
+    mkeys: { pub: "Microsoft Threat Intelligence", t: "Code injection attacks using publicly disclosed ASP.NET machine keys", d: "6 Feb 2025", u: "https://www.microsoft.com/en-us/security/blog/2025/02/06/code-injection-attacks-using-publicly-disclosed-asp-net-machine-keys/" },
     percLearn: { pub: "Microsoft Learn", t: "What is Microsoft Perception?", d: "Updated 3 Dec 2026", u: "https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-overview" },
     percCats: { pub: "Microsoft Learn", t: "Agent categories in Perception", d: "Updated 18 Nov 2026", u: "https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-agent-categories" },
     percPlay: { pub: "Microsoft Learn", t: "Work with playbooks in Perception", d: "Updated 22 Nov 2026", u: "https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-playbooks" },
@@ -25,12 +33,14 @@ window.ARTEX = (function () {
     mdeResp: { pub: "Microsoft Learn", t: "Take response actions on a device in Microsoft Defender for Endpoint", d: "Updated 5 Dec 2026", u: "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts" },
     audit: { pub: "Microsoft Learn", t: "Learn about auditing solutions in Microsoft Purview", d: "Updated 8 Dec 2026", u: "https://learn.microsoft.com/en-us/purview/audit-solutions-overview" },
     msemNew: { pub: "Microsoft Learn", t: "What’s new in Microsoft Security Exposure Management", d: "Updated 21 Nov 2026", u: "https://learn.microsoft.com/en-us/security-exposure-management/whats-new" },
+    bsm: { pub: "Microsoft Learn", t: "Baseline security mode settings", d: "Updated 17 Nov 2026", u: "https://learn.microsoft.com/en-us/microsoft-365/baseline-security-mode/baseline-security-mode-settings" },
     mddr: { pub: "Microsoft", t: "Microsoft Digital Defense Report 2026", d: "1 Oct 2026", u: "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/Microsoft-Digital-Defense-Report-2026-v1.1.pdf" },
     naming: { pub: "Microsoft Learn", t: "How Microsoft names threat actors", d: "Updated 18 Nov 2026", u: "https://learn.microsoft.com/en-us/defender-xdr/microsoft-threat-actor-naming" },
     disrupt: { pub: "Microsoft Learn", t: "Configure automatic attack disruption in Microsoft Defender XDR", d: "Updated 5 Dec 2026", u: "https://learn.microsoft.com/en-us/defender-xdr/configure-attack-disruption" },
     retention: { pub: "Microsoft Learn", t: "Microsoft Entra data retention", d: "Updated 25 Mar 2026", u: "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention" },
     graphlogs: { pub: "Microsoft Learn", t: "Access Microsoft Graph activity logs for tenant monitoring", d: "Updated 25 Nov 2026", u: "https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview" },
     fbi: { pub: "FBI (TLP:CLEAR)", t: "FLASH-20261113-001: Threat Overview of ARTEX Autonomous Penetration Testing Framework", d: "13 Nov 2026", u: "https://www.ic3.gov/CSA/2026/261113.pdf" },
+    fbiPsa: { pub: "FBI (public service announcement)", t: "I-120526-PSA: Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector", d: "5 Dec 2026", u: "https://www.ic3.gov/PSA/2026/PSA261205" },
     cisa: { pub: "CISA", t: "Defending Against Malicious Use of Agentic Offensive Frameworks", d: "30 Nov 2026", u: "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" },
     ncsc: { pub: "NCSC (UK)", t: "Familiar weaknesses, exploited faster: defending against agentic cyber attacks", d: "Nov 2026", u: "https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks" },
     csa: { pub: "Cloud Security Alliance", t: "The Third Wave: ARTEX and Agentic Offensive Frameworks (AOFs)", d: "25 Nov 2026", u: "https://cloudsecurityalliance.org/artifacts/aof" },
@@ -109,7 +119,9 @@ window.ARTEX = (function () {
     { d: "2026-11-23", when: "23–24 Nov", k: "intel", t: "8,105 attack servers and counting", x: "Infrawatch sees servers running agentic offensive frameworks grow from about 3,200 (6 Nov) to 8,105 (24 Nov), ARTEX on 5,083 of them. Of 128 AI-assisted intrusions it analysed, 22 succeeded and 23 failed where the outcome was known.", s: ["infrawatch"] },
     { d: "2026-11-25", when: "25 Nov", k: "intel", t: "Microsoft: what defenders need to know", x: "Microsoft names six actors using ARTEX (Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon) and publishes detections, hunting queries and mitigations. The CSA releases “The Third Wave” the same day.", s: ["ms1125", "csa"] },
     { d: "2026-11-27", when: "27 Nov", k: "tool", t: "615 public copies", x: "ARTEX.sh lists 615 public forks and copies on GitHub, from plain mirrors to rebuilt and offensive derivatives.", s: ["artexsh"] },
-    { d: "2026-11-30", when: "30 Nov", k: "gov", t: "CISA alert on agentic offensive frameworks", x: "CISA names ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI. They don’t change attackers’ techniques or targets; they raise speed and scale. Reduce exposure, improve detection, rehearse response.", s: ["cisa"] }
+    { d: "2026-11-30", when: "30 Nov", k: "gov", t: "CISA alert on agentic offensive frameworks", x: "CISA names ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI. They don’t change attackers’ techniques or targets; they raise speed and scale. Reduce exposure, improve detection, rehearse response.", s: ["cisa"] },
+    { d: "2026-12-05", when: "5 Dec", k: "gov", t: "FBI: agentic attacks since October", x: "An FBI public service announcement adds ARTEX fingerprints and 102 IP addresses to vet. Since at least October 2026, actors have run agentic campaigns against organisations worldwide in critical infrastructure sectors, government and law enforcement included.", s: ["fbiPsa"] },
+    { d: "2026-12-11", when: "8–11 Dec", k: "intel", t: "ARTEX exploits a critical ASP.NET flaw", x: "Microsoft fixes NemesIIS (CVE-2026-142748) in ASP.NET on 8 December and a separate IIS flaw (CVE-2026-105519) on 10 December; both are being exploited. On 11 December it reports ARTEX in many of the attacks on NemesIIS, and warns that patching alone may not be enough: attackers who took a server’s keys can get back in.", s: ["mti1211", "ms1211"] }
   ];
 
   const ACTORS = [
@@ -180,7 +192,7 @@ window.ARTEX = (function () {
   };
 
   const DOORS = [
-    { ic: "web_asset", n: "1", h: "Exposed apps and forgotten systems", p: "Agents start with port scans and web path enumeration and act on whatever they find: partner portals, legacy services, apps another business unit built. Storm-3358 exploited anonymous file upload and SSRF, then pulled remote access trojans down with curl and netcat.", s: ["ms1125", "fbi", "ms1106"] },
+    { ic: "web_asset", n: "1", h: "Exposed apps and forgotten systems", p: "Agents start with port scans and web path enumeration and act on whatever they find: partner portals, legacy services, apps another business unit built. Storm-3358 exploited anonymous file upload and SSRF, then pulled remote access trojans down with curl and netcat. In December, Microsoft saw ARTEX exploit NemesIIS, a critical ASP.NET flaw.", s: ["ms1125", "fbi", "ms1106", "mti1211"] },
     { ic: "person_key", n: "2", h: "Identities and trusted apps", p: "Password spraying is the noisy route. The quiet one is an already-consented third-party app whose credentials were stolen: it reached downstream tenants, and in one case an app assigned itself Global Administrator.", s: ["ms1021", "ms1125"] },
     { ic: "code", n: "3", h: "Secrets left in code", p: "Agents search public repositories for keys and client secrets. Deleting a leaked secret from the repo doesn’t fix it: the credential works until it is revoked or rotated.", s: ["ms1105", "ncsc"] }
   ];
@@ -202,7 +214,9 @@ window.ARTEX = (function () {
   /* Detections Microsoft lists for ARTEX-related activity (25 Nov 2026). They can also fire on unrelated activity. */
   const DETECTIONS = [
     { ic: "f:laptop", p: "Microsoft Defender for Endpoint", g: "endpoint", a: ["Process launched in the background", "Suspicious file dropped and launched", "Suspicious file or content ingress", "Hidden file executed", "Suspicious process executed by network service", "Suspicious piped command launched", "Suspicious process launched by service", "Suspicious process launched from a world-writable directory", "Suspicious script launched", "Suspicious shell execution from PHP application", "Suspicious shell command execution", "Possible Web Server compromise activity", "Suspicious cron job creation", "Executable permission added to file or directory", "Obfuscation or deobfuscation activity", "Possible time based evasion", "Suspicious decoding of encoded content into script", "Suspicious file and directory permission modification", "Suspicious file or information obfuscation detected", "Suspicious path deletion", "Suspicious access of sensitive files", "Suspicious port scan activity", "Enumeration of files with sensitive data", "Suspicious file copy operations", "Suspicious process collected data from local system", "Remote Desktop session", "Possible reverse shell", "Suspicious connection to remote service", "Suspicious curl behavior"] },
+    { ic: "f:laptop", p: "Defender for Endpoint · ASP.NET and IIS", g: "endpoint", a: ["IIS worker process loaded suspicious .NET assembly", "Possible IIS compromise", "Possible IIS web shell", "Suspicious behavior by Web server process", "Suspicious web shell detected", "Possible web server post-exploitation activity", "Possible web shell file and post-exploitation activity", "Possible web shell installation", "Potential human-operated malicious activity", "Process loaded suspicious .NET assembly", "Suspicious processes indicative of a web shell", "Suspicious w3wp.exe activity in Exchange", "Suspicious IIS worker process behavior", "Possible exploitation of Exchange Server vulnerabilities", "Possible exploitation of SharePoint server vulnerabilities"] },
     { ic: "f:shield", p: "Microsoft Defender Antivirus", g: "endpoint", a: ["Behavior:Win64/ArtexAI"] },
+    { ic: "f:shield", p: "Defender Antivirus · ASP.NET and IIS", g: "endpoint", a: ["Exploit:Script/IISNemes.A!gen", "Exploit:Script/IISNemes.A!exchg", "Exploit:Script/IISNemes.A!sp", "Exploit:Script/IISNemes.BB", "Exploit:Script/IISNemes.BC", "Exploit:Script/IISNemes.BD", "Behavior:Win32/SuspSharePointInstance.G", "Behavior:Win32/SharePointLoadShell.G", "Exploit:Win32/IISMemLeak.BT", "Exploit:Script/IISLeak.A"] },
     { ic: "f:person_key", p: "Microsoft Defender for Identity", g: "identity", a: ["Possible Kerberoasting attack", "Possible Kerberoasting attack following a suspicious LDAP query", "Possible Kerberoasting attack using a stealthy LDAP search", "Possible Kerberoasting LDAP reconnaissance", "Possible SPN enumeration via LDAP", "DCSync attack (replication of directory services)", "Suspected brute-force attack (Kerberos, NTLM)", "Suspected brute-force attack on Lightweight Directory Access Protocol (LDAP) authentication", "Suspected password spray attack (Kerberos, NTLM)", "Suspected password spray attack on Lightweight Directory Access Protocol (LDAP) authentication", "Suspected account enumeration (Kerberos, NTLM, AD FS)", "Suspicious LDAP query targeting sensitive attributes", "Discovery tool was observed", "Malicious sign in from a randomized user agent", "Possible service principal account secret leak", "Possibly compromised service principal account signed in", "Suspicious service principal sign-in following credential addition", "Suspicious Entra Graph API query observed"] },
     { ic: "p:id-protection", p: "Microsoft Entra ID Protection (users)", g: "identity", a: ["Verified threat actor IP", "Password spray", "Microsoft Entra threat intelligence", "Malicious IP address", "Anonymous IP address", "Atypical travel", "Unfamiliar sign-in properties", "Leaked credentials"] },
     { ic: "p:workload-id", p: "Microsoft Entra ID Protection (workload identities)", g: "identity", a: ["Leaked Credentials", "Suspicious Sign-ins", "Anomalous service principal activity", "Microsoft Entra threat intelligence", "Suspicious application", "Malicious application"] },
@@ -214,6 +228,7 @@ window.ARTEX = (function () {
     { ic: "p:defender-for-cloud", p: "Defender for Resource Manager", g: "cloud", a: ["Azure Resource Manager operation from suspicious IP address", "Azure Resource Manager operation from suspicious proxy IP address", "Suspicious Azure role assignment detected (Preview)"] },
     { ic: "p:defender-for-cloud", p: "Defender for Databases", g: "cloud", a: ["Potential SQL injection", "A possible vulnerability to SQL Injection", "Suspected brute force attack", "Suspected successful brute force attack", "Login from a suspicious IP"] },
     { ic: "p:defender-for-cloud", p: "Defender for Cloud: threat protection for AI", g: "cloud", a: ["Suspicious user agent detected", "Access from suspicious IP", "Access from a Tor IP", "Access anomaly in AI resource", "Suspicious invocation of a high-risk ‘Initial Access’ operation by a service principal detected (AI resources)", "Suspected wallet attack – volume anomaly"] },
+    { ic: "p:defender-for-cloud", p: "Defender for Cloud · ASP.NET and IIS", g: "cloud", a: ["Attempt to run high privilege command detected", "Detected decoding of an executable using built-in certutil.exe tool", "Detected encoded executable in command line data", "Detected file download from a known malicious source", "Detected obfuscated command line", "Executable found running from a suspicious location", "Possible credential dumping detected", "Potential ASP.NET path-handling abuse detected", "Raw data download detected", "Suspicious Activity Detected", "Suspicious download using Certutil detected", "Suspicious PowerShell Activity Detected", "Suspicious PowerShell cmdlets executed", "Suspicious PowerShell execution detected", "Suspicious process executed", "Unusual process execution detected"] },
     { ic: "p:sentinel", p: "Microsoft Sentinel analytics rules", g: "siem", a: ["Password spray attack against Microsoft Entra ID application", "Malformed user agent", "Abnormal Deny Rate for Source IP (Azure Firewall solution)", "Abnormal Port to Protocol (Azure Firewall solution)"] }
   ];
 
@@ -223,7 +238,10 @@ window.ARTEX = (function () {
     { ic: "f:shield_checkmark", n: "Commands that read several kinds of credential and secret files", w: "Defender XDR advanced hunting", x: "Three or more kinds of secret files within ten minutes: /etc/shadow, .env, SSH keys, .aws/credentials, .kube/config, wp-config.php, web.config, appsettings.json.", pre: "Defender for Endpoint on those servers" },
     { ic: "f:shield_checkmark", n: "Service principal sign-ins for several applications from one IP address", w: "Defender XDR advanced hunting", x: "One IP signing in to three or more apps in an hour with failures and a success. Errors 7000215 and 7000222 mean someone is trying an invalid or expired client secret.", pre: "Microsoft Entra ID P2 for service principal sign-in events" },
     { ic: "p:sentinel", n: "Machine-speed web request bursts and default ARTEX user agents", w: "Microsoft Sentinel", x: "Client IPs requesting 100 or more distinct paths with 50 or more client errors in one minute, or sending the artex-enrich and norma user agents.", pre: "IIS, App Service or Application Gateway WAF logs in the workspace" },
-    { ic: "p:sentinel", n: "Application credential changes and role assignments by the same identity", w: "Microsoft Sentinel", x: "An identity adds a credential to an app and assigns a role within the same hour.", pre: "Entra audit logs in the workspace" }
+    { ic: "p:sentinel", n: "Application credential changes and role assignments by the same identity", w: "Microsoft Sentinel", x: "An identity adds a credential to an app and assigns a role within the same hour.", pre: "Entra audit logs in the workspace" },
+    { ic: "f:shield_checkmark", n: "IIS worker processes that compile code, then start another program", w: "Defender XDR advanced hunting", x: "The footprint of NemesIIS (CVE-2026-142748): w3wp.exe runs the VB compiler or loads an App_Web_*.dll, then starts an unexpected process within seconds. Normal compilation can match too, so check the request logs.", pre: "Defender for Endpoint on the web servers", s: ["mti1211"] },
+    { ic: "f:shield_checkmark", n: "Discovery commands started by the IIS worker process", w: "Defender XDR advanced hunting", x: "whoami, hostname, ipconfig, tasklist, netstat, net user or route print, run by w3wp.exe directly or through cmd.exe or PowerShell: the first checks attackers ran after exploiting either flaw.", pre: "Defender for Endpoint on the web servers", s: ["mti1211"] },
+    { ic: "p:sentinel", n: "Unusual request shapes in IIS logs", w: "Microsoft Sentinel", x: "For CVE-2026-105519: cookieless session markers, traversal sequences or WebResource.axd in request paths, together with worker-process crashes or errors. This flaw leaves nothing on disk, so the web server logs are the evidence.", pre: "IIS logs (W3CIISLog) in the workspace", s: ["mti1211"] }
   ];
 
   const TELEMETRY = [
@@ -242,6 +260,7 @@ window.ARTEX = (function () {
   const CLOCK = [
     { m: 1, side: "a", t: "2,900 failed sign-ins in one minute", s: ["ms1021"] },
     { m: 5, side: "a", t: "From a GitHub search to Key Vault data", s: ["ms1105"] },
+    { m: 21, side: "a", t: "ARTEX combs a compromised web server for keys and hashes", s: ["mti1211"] },
     { m: 180, side: "a", t: "Under 3 hours from targeting to privileged access", s: ["ms1021", "fbi"] },
     { m: 1140, side: "d", t: "DIVD’s first response, 19 hours after a quick alert", s: ["divd"] },
     { m: 1440, side: "a", t: "One test run set off 500+ alerts in 24 hours", s: ["csapr"] },
@@ -257,7 +276,7 @@ window.ARTEX = (function () {
     { ic: "key_multiple", h: "Secret sweeps", p: "Several kinds of credential and secret files read within minutes: .env, SSH keys, cloud credentials, app configs." },
     { ic: "people", h: "One IP, many identities", p: "A single IP signing in to three or more service principals, failures then a success." },
     { ic: "arrow_exit", h: "Odd egress", p: "Servers calling webhook.site, file-sharing sites or LLM APIs they have never used." },
-    { ic: "fingerprint", h: "Default fingerprints", p: "User agents artex-enrich and norma. Useful to enrich and prioritise, never as the only block: they change." }
+    { ic: "fingerprint", h: "Default fingerprints", p: "User agents such as artex-enrich, norma and artex-auth-pentest, “artex” in file names, and commands tagged with its name and a number, such as echo artex-7421. Use them to enrich and prioritise, never as the only block: agents change them, or switch to friendly ones like “security-scan”." }
   ];
 
   /* Microsoft Security control layers. url = Microsoft Learn (checked 2 Dec 2026). st = kill-chain stages the layer addresses. */
@@ -345,6 +364,7 @@ window.ARTEX = (function () {
 
   const PLAN = [
     { ic: "search", h: "Days 1–30", t: "Contain and verify", c: "atk", i: [
+      ["Install both December updates on every server running ASP.NET or IIS, internet-facing first: the .NET Framework update for CVE-2026-142748 and the IIS update for CVE-2026-105519. Restart each server, verify, and where compromise is suspected, replace the machine keys.", ["mti1211", "msrcOob"], 0],
       ["Run Microsoft’s published ARTEX hunting queries; review service principal sign-ins and credential changes, and vet indicators before blocking on them.", ["ms1125", "fbi", "rl"], 8],
       ["Check enterprise apps by app ID against vendor and Microsoft advisories. Contain and preserve evidence; don’t delete enterprise apps as the first response.", ["ms1021", "fbi"], 3],
       ["Enforce a high-risk sign-in policy in Entra ID Protection.", ["ms1125"], 7],
@@ -362,7 +382,8 @@ window.ARTEX = (function () {
       ["Defender for Endpoint, blocking and protected from tampering, on every internet-facing server (Linux included), and Defender for Cloud plans for Key Vault, Storage, Resource Manager and App Service.", ["ms1125"], 2],
       ["WAF in prevention mode with per-client rate limits; deny-by-default egress from web servers.", ["ms1125"], 2],
       ["Turn the hunting queries into custom detections.", ["ms1125"], 8],
-      ["Check that automatic attack disruption can act: device groups at the recommended “Full” remediation level, and only a few, justified exclusions.", ["ms1125", "disrupt"], 9]
+      ["Check that automatic attack disruption can act: device groups at the recommended “Full” remediation level, and only a few, justified exclusions.", ["ms1125", "disrupt"], 9],
+      ["Work through Microsoft’s six Secure Now initiatives: authentication, patching, internet-facing exposure, endpoints, managed apps, and app consent and hygiene.", ["ms1211"], 0]
     ] },
     { ic: "rocket", h: "Days 61–90", t: "Scale and sustain", c: "vio", i: [
       ["External attack surface management across every business unit and subsidiary.", ["ms1125", "fbi"], 1],
@@ -495,8 +516,10 @@ window.ARTEX = (function () {
     ],
     ua: [
       { h: "ConnectWise campaign", v: ["Python-urllib/3.12", "python-requests/2.31.0", "python-requests/2.34.2", "curl/7.88.1", "azure-toolkit/1.0"], s: ["ms1021"] },
-      { h: "ARTEX defaults", v: ["norma/*", "artex-enrich/*"], n: "Seen as norma/0.4 and artex-enrich/1.0 in the WorkOS case. Renamed forks change them easily: context, not a block list.", s: ["ms1125", "csaWorkos"] }
+      { h: "ARTEX defaults", v: ["norma/*", "artex-enrich/*"], n: "Seen as norma/0.4 and artex-enrich/1.0 in the WorkOS case. Renamed forks change them easily: context, not a block list.", s: ["ms1125", "csaWorkos"] },
+      { h: "FBI fingerprints", v: ["artex-auth-pentest"], n: "The FBI also flags “artex” in file names, sequential numbers across names, and accounts created within seconds. Agents may switch to friendly user agents such as “security-scan” after their first reconnaissance.", s: ["fbiPsa"] }
     ],
+    more: { t: "The FBI’s 5 December announcement lists 102 more IP addresses seen in agentic attacks. Take them from the announcement, and vet each one before you act on it.", s: ["fbiPsa"] },
     apps: [["ConnectWise Cloud Backup", "506e08f9-6e9a-4da4-942b-a099a03644ae"], ["ConnectWise – MS Teams", "24205314-2b89-4e07-a2a4-579e898a5640"], ["ConnectWise – MS Graph", "0de14c77-b9b0-4137-9360-34878a929827"]],
     appsS: ["ms1021"],
     egress: [
@@ -535,7 +558,42 @@ let ioc_ip_addr = dynamic(["199.19.95.66", "199.19.95.67", "199.19.95.68",
 _Im_NetworkSession(starttime=todatetime(ago(lookback)), endtime=now())
 | where DstIpAddr in (ioc_ip_addr)
 | summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), EventCount=count()
-    by SrcIpAddr, DstIpAddr, DstDomain, Dvc, EventProduct, EventVendor` }
+    by SrcIpAddr, DstIpAddr, DstDomain, Dvc, EventProduct, EventVendor` },
+      { n: "Devices missing the ASP.NET or IIS update", p: "Defender XDR", d: "Devices where Defender Vulnerability Management detects either CVE. It shows a missing update, not whether the server was exploited.", s: ["mti1211"], q:
+`DeviceTvmSoftwareVulnerabilities
+| where CveId in~ ("CVE-2026-142748", "CVE-2026-105519")
+| project DeviceId, DeviceName, OSPlatform, OSVersion,
+          SoftwareVendor, SoftwareName, SoftwareVersion,
+          RecommendedSecurityUpdate` },
+      { n: "Antivirus detections for the exploit families", p: "Defender XDR", d: "Microsoft Defender Antivirus detections from the IISNemes, IISMemLeak and IISAuthBypass families in the last 14 days.", s: ["mti1211"], q:
+`DeviceEvents
+| where Timestamp >= ago(14d)
+| where ActionType == "AntivirusDetection"
+| extend ThreatName = tostring(parse_json(AdditionalFields).ThreatName)
+| where ThreatName has_any ("IISNemes", "IISMemLeak", "IISAuthBypass")
+| project Timestamp, DeviceName, ActionType, ThreatName, FileName, FolderPath, InitiatingProcessFileName, InitiatingProcessCommandLine
+| order by Timestamp desc` },
+      { n: "Discovery commands started by the IIS worker process", p: "Defender XDR", d: "The commands attackers ran to check their access after exploiting either flaw, run by w3wp.exe directly or through cmd.exe or PowerShell.", s: ["mti1211"], q:
+`DeviceProcessEvents
+| where Timestamp >= ago(14d)
+| where InitiatingProcessFileName =~ "w3wp.exe"
+| extend Cmd = tolower(tostring(ProcessCommandLine))
+| where FileName in~ ("whoami.exe","hostname.exe","ipconfig.exe","tasklist.exe","netstat.exe","net.exe","route.exe")
+   or (FileName in~ ("cmd.exe","powershell.exe","pwsh.exe") and (
+        Cmd has "whoami" or Cmd has "hostname" or Cmd has "ipconfig" or Cmd has "tasklist"
+        or Cmd contains "netstat -ano" or Cmd contains "net user" or Cmd contains "route print"))
+| project Timestamp, DeviceName, FileName, ProcessCommandLine,
+          InitiatingProcessFileName, InitiatingProcessCommandLine
+| order by Timestamp desc` },
+      { n: "Exploit request shapes in IIS logs", p: "Microsoft Sentinel", d: "Requests with cookieless session markers, traversal sequences or WebResource.axd, linked to CVE-2026-105519. WebResource.axd matches one exploit shape only, so correlate hits with worker-process crashes and errors.", s: ["mti1211"], q:
+`W3CIISLog
+| where TimeGenerated >= ago(14d)
+| extend Stem = tostring(csUriStem), Query = tostring(csUriQuery), Uri = tolower(strcat(Stem, "?", Query))
+| where Uri contains "(x(" or Uri contains "/..?" or Uri contains @"\\..\\.."
+     or Uri contains "%2e%2e" or Uri contains "%5c%2e%2e" or Uri contains "webresource.axd"
+| project TimeGenerated, Computer, csMethod, csHost, csUriStem = Stem, csUriQuery = Query,
+          scStatus, cIP, csUserAgent
+| order by TimeGenerated desc` }
     ],
     check: { n: "Is the telemetry there?", p: "Microsoft Sentinel", d: "Run this first. Any table missing from the result has sent no data in the last day, so the identity hunts would return nothing; fix its diagnostic setting before you hunt. isfuzzy=true keeps the query running when a table has never received data.", s: ["appel"], q:
 `union isfuzzy=true withsource = SourceTable
@@ -778,6 +836,72 @@ _Im_NetworkSession(starttime=todatetime(ago(lookback)), endtime=now())
     ]
   };
 
+  /* Your action: beyond patching. Microsoft fixed CVE-2026-142748 (NemesIIS, ASP.NET on .NET Framework) on 8 December 2026 and
+     CVE-2026-105519 (IIS) out of band on 10 December; both are exploited, and Microsoft saw ARTEX in many attacks on the first.
+     Each way in closes only when every step it needs is done; the two "hit" ways matter only when the server was attacked before
+     the update. Sources: Microsoft Threat Intelligence (11 Dec), MSRC (10 Dec), Microsoft's 2025 post on stolen machine keys. */
+  const PATCH = {
+    scen: [["clean", "No sign of attack"], ["hit", "Attacked before the update"]],
+    steps: [
+      { k: "net", ic: "arrow_download", n: "Install the .NET Framework update of 8 December", d: "It fixes NemesIIS, CVE-2026-142748, in ASP.NET." },
+      { k: "iis", ic: "arrow_download", n: "Install the IIS update of 10 December", d: "It fixes CVE-2026-105519. One update doesn’t fix the other." },
+      { k: "boot", ic: "arrow_clockwise", n: "Restart the server", d: "Restarting IIS or recycling application pools isn’t enough. Both updates can go in before a single restart." },
+      { k: "keys", ic: "key", n: "Replace the ASP.NET machine keys", d: "Where compromise is suspected. A web farm needs the same new keys on every server.", hit: 1 },
+      { k: "clean", ic: "shield_task", n: "Remove what the attacker left, and rotate secrets", d: "Web shells and other footholds, plus the app secrets and connection strings the attacker could read.", hit: 1 }
+    ],
+    ways: [
+      { k: "asp", ic: "bug", n: "The ASP.NET flaw", id: "CVE-2026-142748", need: ["net", "boot"], open: "Open: an attacker can run code with the application’s permissions, without signing in.", wait: "Update installed, but not in force until the server restarts.", shut: "Closed: the update is in force.", s: ["cve142748", "mti1211"] },
+      { k: "iis", ic: "bug", n: "The IIS flaw", id: "CVE-2026-105519", need: ["iis", "boot"], open: "Open: protected pages can be reached without signing in, and depending on the setup, code can run.", wait: "Update installed, but not in force until the server restarts.", shut: "Closed: the update is in force.", s: ["cve105519", "msrcOob"] },
+      { k: "keys", ic: "key", n: "Stolen machine keys", need: ["keys"], hit: 1, open: "Open: with the keys, an attacker can make the application accept forged data and run code again, patched or not.", shut: "Closed: the stolen keys no longer work.", s: ["mkeys", "msrcOob"] },
+      { k: "foot", ic: "door_arrow_left", n: "Web shells and stolen secrets", need: ["clean"], hit: 1, open: "Open: a web shell or a stolen connection string works without either flaw.", shut: "Closed: footholds removed and secrets rotated. Finish with a full compromise assessment.", s: ["mti1211"] }
+    ],
+    idle: "Only if the server was attacked. Investigate internet-facing servers before you rule it out."
+  };
+
+  /* Your action: if you're already compromised. The order Microsoft's Detection and Response Team (DART) gives for agentic intrusions,
+     as summarised in Microsoft's 11 December 2026 post. */
+  const RECOVER = [
+    { ic: "prohibited", h: "Cut access first", i: [
+      "Isolate actively exploited servers and devices: isolation still slows the attacker down.",
+      "Agents target the application plane at scale. For every compromised or high-risk app, check its sign-ins, registrations and tokens, and rotate its client secrets.",
+      "On servers hit through the ASP.NET or IIS flaws, rotate the machine keys and application secrets."] },
+    { ic: "person_key", h: "Take back control of identity", i: [
+      "Secure break-glass accounts with phishing-resistant keys.",
+      "Enforce Conditional Access: strong MFA for admins, and block legacy authentication and risky sign-ins.",
+      "Then revoke every user’s sessions and reset the password of every administrative role holder."] },
+    { ic: "lock_closed", h: "Close the doors attackers leave open", i: [
+      "Review who has access at the tenant root and billing scopes.",
+      "Check access to Azure Key Vault, Storage, Bastion, Arc and Intune.",
+      "Remove anything you don’t recognise."] }
+  ];
+
+  /* Defend: the six Secure Now initiatives Microsoft pointed to on 11 December 2026, with the Microsoft Learn pages its post links
+     for each, and the layers on this page they strengthen (this site's mapping). Initiative names stay in English, as in the portal. */
+  const SECURE_NOW = [
+    { n: "Modernize authentication", ic: "person_key", lay: ["identity"], p: "Phishing-resistant sign-in for administrators, then for everyone. Block legacy authentication, basic authentication prompts, and risky device code flows and authentication transfers.",
+      l: [["Phishing-resistant MFA for administrators", "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-admin-phish-resistant-mfa"],
+        ["Plan phishing-resistant passwordless sign-in", "https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication"],
+        ["Block device code flow and authentication transfer", "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-authentication-flows"]] },
+    { n: "Patching and vulnerability management", ic: "arrow_sync", lay: ["servers", "exposure"], p: "Assess exposure continuously and patch internet-facing and business-critical systems first. Track server update compliance and the vulnerabilities still open.",
+      l: [["Azure Update Manager", "https://learn.microsoft.com/en-us/azure/update-manager/overview"],
+        ["Vulnerability management in Security Exposure Management", "https://learn.microsoft.com/en-us/security-exposure-management/vulnerability-management-integration"]] },
+    { n: "Internet-facing exposure", ic: "globe", lay: ["exposure", "web", "egress"], p: "Find what can be reached from the internet and remove public access you don’t need. Segment networks, put web services behind a WAF, and block malicious outbound connections from endpoints.",
+      l: [["External attack surface discovery", "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/overview"],
+        ["Network segmentation in Azure", "https://learn.microsoft.com/en-us/security/zero-trust/azure-networking-segmentation"],
+        ["Azure Web Application Firewall", "https://learn.microsoft.com/en-us/azure/web-application-firewall/overview"]] },
+    { n: "Protect endpoints against threats", ic: "laptop", lay: ["servers"], p: "Onboard every server to Defender for Endpoint and keep Microsoft Defender Antivirus active, with cloud-delivered protection on. Protect Defender’s settings from tampering, and roll out attack surface reduction rules in stages.",
+      l: [["Onboard devices to Defender for Endpoint", "https://learn.microsoft.com/en-us/defender-endpoint/onboarding"],
+        ["Microsoft Defender Antivirus settings", "https://learn.microsoft.com/en-us/defender-endpoint/configuration-management-reference-microsoft-defender-antivirus"],
+        ["Deploy attack surface reduction rules", "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-deployment"]] },
+    { n: "Protect organizational data in managed applications", ic: "shield_lock", lay: ["identity", "cloud"], p: "Assign app protection policies that stop organisational data being copied, saved or shared, and require them through Conditional Access on supported apps.",
+      l: [["App protection policies", "https://learn.microsoft.com/en-us/intune/intune-service/apps/app-protection-policies"],
+        ["Require approved apps or app protection", "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-approved-app-or-app-protection"]] },
+    { n: "Harden delegated consent and app hygiene", ic: "apps", lay: ["apps", "secrets"], p: "Restrict user consent and block new password credentials on apps with baseline security mode. Cap credential lifetimes, move app sign-ins away from stored secrets, and remove unused apps once their owners confirm.",
+      l: [["Baseline security mode settings", "https://learn.microsoft.com/en-us/microsoft-365/baseline-security-mode/baseline-security-mode-settings"],
+        ["Limit app credential lifetimes", "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-app-management-policies"],
+        ["Move apps away from secrets", "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/migrate-applications-from-secrets"]] }
+  ];
+
   /* The end of every tab: where the story goes next. One teaser per tab, each answering the question the tab before it raised. */
   const PAGER = {
     overview: "What ARTEX is, how fast it moves and who is using it.",
@@ -786,9 +910,9 @@ _Im_NetworkSession(starttime=todatetime(ago(lookback)), endtime=now())
     detect: "What an agent at work looks like in your logs, and how to hunt for it.",
     defend: "Twelve layers that raise the cost of autonomy, mapped to the kill chain.",
     "agentic-soc": "Agents against agents: Microsoft Perception, with people in control.",
-    action: "Three things to start this week, a readiness check and your 30/60/90-day plan.",
+    action: "Close every way back in, then your readiness check and 30/60/90-day plan.",
     sources: "Every source with its date, and the disclaimer."
   };
 
-  return { SOURCES, TAKEAWAYS, THEN_NOW, NUMBERS, TIMELINE, ACTORS, COUNTRIES, LOOP, TOOLS, DOORS, CHAIN, DETECTIONS, HUNTS, TELEMETRY, CLOCK, SIGNS, LAYERS, READINESS, PLAN, THIS_WEEK, LEADERSHIP, PERCEPTION, APPENDIX, DISRUPT, RACE, SIGNALS, PAGER };
+  return { SOURCES, TAKEAWAYS, THEN_NOW, NUMBERS, TIMELINE, ACTORS, COUNTRIES, LOOP, TOOLS, DOORS, CHAIN, DETECTIONS, HUNTS, TELEMETRY, CLOCK, SIGNS, LAYERS, READINESS, PLAN, THIS_WEEK, LEADERSHIP, PERCEPTION, APPENDIX, DISRUPT, RACE, SIGNALS, PAGER, PATCH, RECOVER, SECURE_NOW };
 })();

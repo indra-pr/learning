@@ -16,15 +16,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#7347b2">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261210.3">
-  <script src="assets/js/theme.js?v=20261210.3"></script>
-  <script src="assets/js/i18n.js?v=20261210.3"></script>
-  <script defer src="assets/js/icons.js?v=20261210.3"></script>
-  <script defer src="assets/js/worldmap.js?v=20261210.3"></script>
-  <script defer src="assets/js/data.js?v=20261210.3"></script>
-  <script defer src="assets/js/sim.js?v=20261210.3"></script>
-  <script defer src="assets/js/app.js?v=20261210.3"></script>
-  <script defer src="assets/js/motion.js?v=20261210.3"></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261215.1">
+  <script src="assets/js/theme.js?v=20261215.1"></script>
+  <script src="assets/js/i18n.js?v=20261215.1"></script>
+  <script defer src="assets/js/icons.js?v=20261215.1"></script>
+  <script defer src="assets/js/worldmap.js?v=20261215.1"></script>
+  <script defer src="assets/js/data.js?v=20261215.1"></script>
+  <script defer src="assets/js/sim.js?v=20261215.1"></script>
+  <script defer src="assets/js/app.js?v=20261215.1"></script>
+  <script defer src="assets/js/motion.js?v=20261215.1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
     <section class="panel" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
       <div class="hero">
         <div>
-          <p class="eyebrow">Agentic offensive frameworks · as of 2 December 2026</p>
+          <p class="eyebrow">Agentic offensive frameworks · as of 11 December 2026</p>
           <h1><span class="grad-text">ARTEX</span>, decoded</h1>
           <p class="lede">How an AI agent runs an intrusion at machine speed, how to spot it, and how Microsoft Security can help you stay ahead. Built from public sources only.</p>
           <div class="hero-cta">
@@ -73,6 +73,12 @@
           <figcaption><a href="assets/img/original/hero.png" title="Original image with its Content Credentials (C2PA)">AI-generated illustration</a></figcaption>
         </figure>
       </div>
+
+      <a class="pc-callout news" href="#action-patch">
+        <span class="tile atk" aria-hidden="true"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#fi-warning"/></svg></span>
+        <span><span class="news-k">New · 11 December 2026</span><b>ARTEX is exploiting a critical ASP.NET flaw.</b> Microsoft saw it in many of the attacks on NemesIIS (CVE-2026-142748), and a separate IIS flaw (CVE-2026-105519) is being exploited too. Patch both and restart, then replace any keys an attacker may have taken.</span>
+        <span class="pc-go">What to do →</span>
+      </a>
 
       <h2>Three things to take away</h2>
       <div class="g3" data-r="takeaways"></div>
@@ -91,7 +97,7 @@
       <div class="card tn" data-r="thennow"></div>
       <div class="nums" data-r="numbers"></div>
 
-      <h2>Four months, from open-source tool to government alerts</h2>
+      <h2>Five months, from open-source tool to government alerts</h2>
       <p class="sub">Press play, or select any event. Colours show what kind of event it is.</p>
       <div class="card tl" data-r="timeline"></div>
 
@@ -229,7 +235,7 @@
     <section class="panel" id="p-detect" role="tabpanel" aria-labelledby="t-detect" hidden>
       <p class="eyebrow">Spot it</p>
       <h2 class="first">Tell-tale signs of an agent at work</h2>
-      <p class="sub">The most reliable and durable signal is behaviour. IP addresses and user agents change; the rhythm of a machine working through a target doesn’t. Today’s frameworks are noisy: they trade stealth for speed. <span data-cite="ms1125,ncsc,ms1106"></span></p>
+      <p class="sub">The most reliable and durable signal is behaviour. IP addresses and user agents change; the rhythm of a machine working through a target doesn’t. Today’s frameworks are noisy: they trade stealth for speed. <span data-cite="ms1125,ncsc,ms1106,fbiPsa,mti1211"></span></p>
       <div class="g4" data-r="signs"></div>
 
       <h2>The defender’s clock against the agent’s</h2>
@@ -256,12 +262,12 @@
       </div>
 
       <h2>What Microsoft already detects</h2>
-      <p class="sub">Microsoft lists more than 120 alerts across its security products that relate to ARTEX activity. They can also fire on unrelated activity, so investigate before you attribute. Select a product to see the alert names as published. <span data-cite="ms1125"></span></p>
+      <p class="sub">Microsoft lists more than 160 alerts across its security products that relate to ARTEX activity and to the ASP.NET and IIS flaws exploited in December. They can also fire on unrelated activity, so investigate before you attribute. Select a product to see the alert names as published. <span data-cite="ms1125,mti1211"></span></p>
       <div class="chips filters" data-r="det-filter" role="group" aria-label="Filter detections"></div>
       <div class="card" data-r="detections" data-accordion></div>
 
       <h2>Hunt for the behaviour, not the indicator</h2>
-      <p class="sub">Microsoft published six hunting queries for ARTEX activity. They are summarised here; get the query text from Microsoft’s post. Vet any indicator before you block on it: attacker infrastructure is reassigned quickly. Queries you can copy now are in the reference below. <span data-cite="ms1125,rl"></span></p>
+      <p class="sub">Microsoft published six hunting queries for ARTEX activity on 25 November, and more on 11 December for the ASP.NET and IIS flaws. They are summarised here; get the query text from Microsoft’s posts. Vet any indicator before you block on it: attacker infrastructure is reassigned quickly. Queries you can copy now are in the reference below. <span data-cite="ms1125,rl,mti1211"></span></p>
       <div class="g3" data-r="hunts"></div>
 
       <h2 id="detect-reference">Reference for SOC and IAM teams</h2>
@@ -296,6 +302,10 @@
       <div class="chain-wrap"><div class="chain-h"><span class="chain-k">MITRE ATT&amp;CK<sup>®</sup> tactics</span><span>Select a tactic to filter the layers</span></div><div class="chain" data-r="stage-filter" role="group" aria-label="Filter layers by MITRE ATT&amp;CK tactic"></div></div>
       <p class="stage-status" data-r="stage-status" aria-live="polite"></p>
       <div class="layers" data-r="layers"></div>
+
+      <h2 id="defend-securenow">Six Secure Now initiatives, mapped to the layers</h2>
+      <p class="sub">On 11 December Microsoft pointed to six Secure Now initiatives in the Defender portal to harden against ARTEX and the ASP.NET and IIS flaws. Each card names the layers above that it strengthens, in this site’s reading; select one to jump to it. <span data-cite="ms1211"></span></p>
+      <div class="g3 sn" data-r="securenow"></div>
 
       <h2>Lock down the app-identity lifecycle</h2>
       <p class="sub">The quiet path into a cloud tenant runs through applications. Govern each step, and know the signal that tells you a step was abused. <span data-cite="ms1125,ms1021,fbi"></span></p>
@@ -376,6 +386,7 @@
       <h2 id="agentic-soc-when">Which playbook, when</h2>
       <p class="sub">Playbooks are reusable workflows. Each one names the agents it runs and the input it needs; all of them can be run by hand, and some can be triggered by automation rules. Pick what ARTEX is doing to narrow the list, then select a playbook. <span data-cite="percPlay"></span></p>
       <div class="pw" data-r="pc-when"></div>
+      <p class="note">On 11 December Microsoft recommended these playbooks against ARTEX and the ASP.NET and IIS flaws: Protect against a threat with the ARTEX activity profile, Triage alert and Investigate attack to scope a compromise, Plan for posture remediation, and Identify attack paths with Assess identity risks. You can start Investigate attack from an incident page, and Protect against a threat from the threat analytics report, without opening Perception first. <span data-cite="mti1211,ms1211"></span></p>
 
       <h2>Ask Perception about ARTEX</h2>
       <p class="sub">Microsoft published two prompts for Perception in the Defender portal. Copy one and adapt it to your environment. <span data-cite="ms1125"></span></p>
@@ -387,7 +398,27 @@
     <!-- YOUR ACTION -->
     <section class="panel" id="p-action" role="tabpanel" aria-labelledby="t-action" hidden>
       <p class="eyebrow">Act on it</p>
-      <h2 class="first">Three things to start this week</h2>
+      <h2 class="first" id="action-patch">Beyond patching: close every way back in</h2>
+      <p class="sub">Microsoft found ARTEX in many of the attacks exploiting NemesIIS, a critical ASP.NET flaw, and is tracking active exploitation of a separate critical flaw in IIS. Updates exist for both, but an attacker who already took a server’s keys can get back in after the patch. Tick what you have done and see which ways in stay open. <span data-cite="mti1211,ms1211"></span></p>
+      <div class="card bp" data-r="patch"></div>
+      <p class="note">Illustrative: a simplified check for one server running ASP.NET on IIS, not a compromise assessment. Follow Microsoft’s guidance for your configuration, including web farms and Exchange or SharePoint servers. <span data-cite="mti1211,msrcOob"></span></p>
+      <div class="g2 bp-more">
+        <div class="card">
+          <div class="card-head"><span class="tile sm amb" aria-hidden="true"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#fi-hourglass"/></svg></span><h3>Can’t update today?</h3></div>
+          <p>Restrict access to the servers to the networks and people who need them, apply Microsoft’s Azure Web Application Firewall rules for each flaw, and harden the ASP.NET settings Microsoft lists for CVE-2026-142748. They lower the risk; they don’t replace the updates. <span data-cite="mti1211,wafNemes,waf105519"></span></p>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="tile sm def" aria-hidden="true"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#fi-shield_checkmark"/></svg></span><h3>Where Microsoft Security helps</h3></div>
+          <p>Microsoft Defender Vulnerability Management finds servers missing either update. Microsoft Defender Antivirus detects known exploit attempts and, in supported configurations, blocks them; keep AMSI on with Defender Antivirus in active mode on Exchange and SharePoint servers. Defender for Endpoint alerts on web shells, and automatic attack disruption contains compromised devices and identities. None of it replaces the updates. <span data-cite="mti1211,ms1211"></span> <a class="pc-link" href="#agentic-soc-when">Which Perception playbook to run →</a></p>
+        </div>
+      </div>
+
+      <h2 id="action-recover">If you’re already compromised: three moves, in order</h2>
+      <p class="sub">Assume the attacker is still active and act quickly: every hour an AI-driven intrusion stays in your environment raises the risk. Containment can disrupt the business, so decide with IT, security and business leaders, and have experienced responders carry it out. The order comes from Microsoft’s Detection and Response Team (DART). <span data-cite="ms1211"></span></p>
+      <div class="ir" data-r="recover"></div>
+      <p class="note">Preserve evidence, IIS logs included, before you restart a compromised server, but don’t hold back urgent containment while exports finish. <span data-cite="ms1211,fbi"></span></p>
+
+      <h2>Three things to start this week</h2>
       <p class="sub">From the Cloud Security Alliance paper, drawn from an emergency briefing of more than 800 CISOs, some of whose organisations had already been hit. <span data-cite="csapr"></span></p>
       <div class="g3" data-r="week"></div>
 
@@ -421,7 +452,7 @@
     <section class="panel src" id="p-sources" role="tabpanel" aria-labelledby="t-sources" hidden>
       <p class="eyebrow">Receipts</p>
       <h2 class="first">Sources and method</h2>
-      <p class="sub">Everything here comes from public sources: government advisories, Microsoft’s public blog and Microsoft Learn, and named security researchers. Figures carry their source and date. Where sources disagree, the page says so or uses the more conservative one. Microsoft product claims were checked against Microsoft Learn on 2 December 2026. The two newest simulations, and every Learn source that carries a date, were checked on 10 December 2026. Nothing here comes from private or customer material.</p>
+      <p class="sub">Everything here comes from public sources: government advisories, Microsoft’s public blog and Microsoft Learn, and named security researchers. Figures carry their source and date. Where sources disagree, the page says so or uses the more conservative one. Microsoft product claims were checked against Microsoft Learn on 2 December 2026. The two newest simulations and every dated Learn source were checked on 10 December 2026, and the December ASP.NET and IIS material on 15 December 2026. Nothing here comes from private or customer material.</p>
       <div data-r="sources"></div>
 
       <div class="about" id="about">
@@ -446,7 +477,7 @@
 
   <footer class="foot">
     <div class="wrap">
-      <p>ARTEX, decoded · a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 10 December 2026.</p>
+      <p>ARTEX, decoded · a personal learning project, not affiliated with or endorsed by Microsoft. Last updated 15 December 2026.</p>
       <p><a href="../">More learning material</a> · <a href="https://github.com/indra-pr/learning/tree/main/msft-security-artex">Source on GitHub</a> · <a href="#about" data-go="sources">Disclaimer</a></p>
     </div>
   </footer>

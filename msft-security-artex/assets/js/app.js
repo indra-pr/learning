@@ -39,7 +39,7 @@
   const FLAG = cc => el("img", { class: "flag", src: FLAG_SRC(cc), alt: "", width: "20", height: "15", decoding: "async" });
 
   /* ---------- citations ---------- */
-  const SHORT = { ms1125: "Microsoft, 25 Nov", ms1129: "Microsoft, 29 Nov", ms1021: "Microsoft, 21 Oct", ms1029: "Microsoft, 29 Oct", ms1105: "Microsoft, 5 Nov", ms1106: "Microsoft, 6 Nov", ms1117: "Microsoft, 17 Nov", mddr: "MDDR 2026", naming: "Microsoft Learn", retention: "Learn: Entra retention", graphlogs: "Learn: Graph logs", disrupt: "Learn: configure disruption", percLearn: "Learn: Perception", percCats: "Learn: agent categories", percPlay: "Learn: playbooks", percGet: "Microsoft", isoc: "Learn: ISOC", recon: "Learn: Recon Agent", idrr: "Learn: Identity Risk Reduction", triageAg: "Learn: Triage Agent", easm: "Learn: Defender EASM", sentinel: "Learn: Sentinel", mdeResp: "Learn: MDE response", audit: "Learn: Purview Audit", msemNew: "Learn: what’s new", fbi: "FBI FLASH", cisa: "CISA", ncsc: "NCSC", csa: "CSA paper", csapr: "CSA", infrawatch: "Infrawatch", rl: "ReversingLabs", spectrum: "Spectrum", gitguardian: "GitGuardian", starlog: "Starlog", artexsh: "ARTEX.sh", divd: "DIVD", u42: "Unit 42", appel: "Jeffrey Appel", csaWorkos: "CSA research note", ahLearn: "Learn: advanced hunting", aad: "Learn: attack disruption", predShield: "Learn: predictive shielding", mdeNew: "Learn: MDE what’s new", humor: "Learn: ransomware", humorXdr: "Learn: ransomware playbook", ref: "Cybersecurity Compass", isocBlog: "Microsoft, 23 Sep", opModel: "Learn: operating model" };
+  const SHORT = { ms1125: "Microsoft, 25 Nov", ms1129: "Microsoft, 29 Nov", ms1021: "Microsoft, 21 Oct", ms1029: "Microsoft, 29 Oct", ms1105: "Microsoft, 5 Nov", ms1106: "Microsoft, 6 Nov", ms1117: "Microsoft, 17 Nov", mddr: "MDDR 2026", naming: "Microsoft Learn", retention: "Learn: Entra retention", graphlogs: "Learn: Graph logs", disrupt: "Learn: configure disruption", percLearn: "Learn: Perception", percCats: "Learn: agent categories", percPlay: "Learn: playbooks", percGet: "Microsoft", isoc: "Learn: ISOC", recon: "Learn: Recon Agent", idrr: "Learn: Identity Risk Reduction", triageAg: "Learn: Triage Agent", easm: "Learn: Defender EASM", sentinel: "Learn: Sentinel", mdeResp: "Learn: MDE response", audit: "Learn: Purview Audit", msemNew: "Learn: what’s new", fbi: "FBI FLASH", cisa: "CISA", ncsc: "NCSC", csa: "CSA paper", csapr: "CSA", infrawatch: "Infrawatch", rl: "ReversingLabs", spectrum: "Spectrum", gitguardian: "GitGuardian", starlog: "Starlog", artexsh: "ARTEX.sh", divd: "DIVD", u42: "Unit 42", appel: "Jeffrey Appel", csaWorkos: "CSA research note", ahLearn: "Learn: advanced hunting", aad: "Learn: attack disruption", predShield: "Learn: predictive shielding", mdeNew: "Learn: MDE what’s new", humor: "Learn: ransomware", humorXdr: "Learn: ransomware playbook", ref: "Cybersecurity Compass", isocBlog: "Microsoft, 23 Sep", opModel: "Learn: operating model", ms1211: "Microsoft, 11 Dec", mti1211: "Microsoft: ASP.NET and IIS", msrcOob: "MSRC: IIS update", cve142748: "CVE-2026-142748", cve105519: "CVE-2026-105519", wafNemes: "Azure WAF: CVE-2026-142748", waf105519: "Azure WAF: CVE-2026-105519", mkeys: "Microsoft, Feb 2025", fbiPsa: "FBI PSA", bsm: "Learn: baseline security mode" };
   const USED = new Set();
   function cites(keys) {
     const span = el("span", { class: "cites" });
@@ -245,7 +245,7 @@
   const KIND_IC = { tool: "code", atk: "bug", intel: "lightbulb", gov: "building_government", def: "shield_checkmark" };
   function renderTimeline() {
     const box = $("[data-r=timeline]"), T = A.TIMELINE;
-    const start = Date.parse("2026-07-01"), end = Date.parse("2026-12-06");
+    const start = Date.parse("2026-07-01"), end = Date.parse("2026-12-16");
     const pct = d => ((Date.parse(d) - start) / (end - start) * 100);
     let idx = 0, timer = null;
     const play = el("button", { type: "button", class: "btn primary sm" }, "▶ Play");
@@ -741,7 +741,7 @@
       const row = el("details", { class: "det", "data-g": d.g }, [el("summary", null, [el("span", { class: "dp" }, [badge(d.ic), el("span", null, d.p)]), el("span", { class: "bw" }, bar), el("span", { class: "c" }, [el("span", { "aria-hidden": "true" }, String(d.a.length)), el("span", { class: "sr-only" }, String(d.a.length))])]), el("ul", null, d.a.map(a => el("li", null, a)))]);
       box.appendChild(row); return row;
     });
-    box.appendChild(el("p", { class: "small muted" }, [TF("~{0} alert and rule names in total, as listed by Microsoft.", total) + " ", cites(["ms1125"])]));
+    box.appendChild(el("p", { class: "small muted" }, [TF("~{0} alert and rule names in total, as listed by Microsoft.", total) + " ", cites(["ms1125", "mti1211"])]));
     let replay = null;
     const btns = GROUPS.map(([g, l]) => {
       const b = el("button", { type: "button", class: "chip toggle", "aria-pressed": g === "all" ? "true" : "false" }, l);
@@ -779,12 +779,12 @@
 
   function renderHunts() {
     const box = $("[data-r=hunts]");
-    A.HUNTS.forEach(h => box.appendChild(el("div", { class: "card hunt" }, [el("div", { class: "card-head" }, [tile(h.ic, "sm def"), el("div", null, [el("div", { class: "w" }, h.w), el("h3", null, h.n)])]), el("p", null, h.x), el("p", { class: "pre" }, "Needs: " + h.pre)])));
+    A.HUNTS.forEach(h => box.appendChild(el("div", { class: "card hunt" }, [el("div", { class: "card-head" }, [tile(h.ic, "sm def"), el("div", null, [el("div", { class: "w" }, h.w), el("h3", null, h.n)])]), el("p", null, h.x), el("p", { class: "pre" }, "Needs: " + h.pre), h.s ? cites(h.s) : null])));
   }
 
   /* Reference for SOC and IAM teams: A indicators to vet, B Microsoft's hunting queries, C behaviour hunts. */
-  const KQL_KW = new Set(["let", "union", "where", "summarize", "project", "project-away", "extend", "order", "by", "asc", "desc", "and", "or", "in", "in~", "has_any", "kind", "isfuzzy", "withsource", "true"]);
-  const KQL_FN = new Set(["dynamic", "datetime", "ago", "count", "countif", "dcount", "make_set", "bin", "min", "max", "now", "todatetime", "coalesce", "tostring"]);
+  const KQL_KW = new Set(["let", "union", "where", "summarize", "project", "project-away", "extend", "order", "by", "asc", "desc", "and", "or", "in", "in~", "has_any", "kind", "isfuzzy", "withsource", "true", "contains", "has"]);
+  const KQL_FN = new Set(["dynamic", "datetime", "ago", "count", "countif", "dcount", "make_set", "bin", "min", "max", "now", "todatetime", "coalesce", "tostring", "tolower", "strcat", "parse_json"]);
   function kql(q) {
     const code = el("code"), re = /(\/\/[^\n]*)|("(?:[^"\\]|\\.)*")|([A-Za-z_][\w-]*~?)|(\d+(?:\.\d+)?[dhm]?)|([\s\S])/g;
     let m, buf = "";
@@ -832,6 +832,7 @@
         ...X.iocs.map(r => el("div", { class: "ref-tr", role: "row" }, [el("span", { class: "ref-i", role: "cell" }, r.i.map(v => el("code", null, v))), el("span", { role: "cell" }, r.c), el("span", { role: "cell" }, cites(r.s))])),
         el("div", { class: "ref-tf" }, [el("span", { class: "small muted" }, "Defanged: [.] stands for a dot."), copyBtn('dynamic(["' + ips.join('", "') + '"])', "Copy IPs as a KQL list")])
       ]),
+      X.more ? el("p", { class: "small muted ref-more" }, [IC("info"), el("span", null, [X.more.t + " ", cites(X.more.s)])]) : null,
       el("div", { class: "g3 ref-g" }, [
         el("div", { class: "card ref-k" }, [el("h4", null, [IC("globe"), "User agents"]), ...X.ua.map(u => el("div", { class: "ref-ua" }, [el("b", null, u.h), el("div", { class: "ref-codes" }, u.v.map(v => el("code", null, v))), u.n ? el("p", { class: "small muted" }, u.n) : null, cites(u.s)]))]),
         el("div", { class: "card ref-k" }, [el("h4", null, [IC("apps"), "Application IDs"]), el("p", { class: "small muted" }, "Search Entra enterprise applications by Application ID, not by display name."), el("ul", { class: "ref-apps" }, X.apps.map(([n, id]) => el("li", null, [el("span", null, n), el("code", null, id)]))), cites(X.appsS),
@@ -840,9 +841,9 @@
       ])
     ]);
     const pB = el("div", { class: "ref-p" }, [
-      el("p", { class: "ref-lede" }, ["Published by Microsoft Threat Intelligence on 21 October and 6 November 2026. Results need correlation: authentication alone does not establish compromise. ", cites(["ms1021", "ms1106"])]),
+      el("p", { class: "ref-lede" }, ["Published by Microsoft Threat Intelligence on 21 October, 6 November and 11 December 2026. A sign-in or a suspicious request on its own doesn’t establish compromise, so correlate the results. ", cites(["ms1021", "ms1106", "mti1211"])]),
       el("div", { class: "ref-qs-g" }, X.msq.map((x, i) => qCard(x, String(i + 1)))),
-      el("p", { class: "small muted ref-how" }, ["Run queries 1 and 2 in Defender XDR advanced hunting and query 3 in Microsoft Sentinel. Advanced hunting keeps 30 days of raw data by default, or 90 with ISOC, so use the Sentinel tables for older activity. Refresh the IP lists from the latest Microsoft and FBI indicators, and treat hits as leads, not verdicts. ", cites(["ahLearn", "fbi"])])
+      el("p", { class: "small muted ref-how" }, ["Run queries 1, 2, 4, 5 and 6 in Defender XDR advanced hunting, and queries 3 and 7 in Microsoft Sentinel. Advanced hunting keeps 30 days of raw data by default, or 90 with ISOC, so use the Sentinel tables for older activity. Refresh the IP lists from the latest Microsoft and FBI indicators, and treat hits as leads, not verdicts. ", cites(["ahLearn", "fbi", "fbiPsa"])])
     ]);
     const pC = el("div", { class: "ref-p" }, [
       el("p", { class: "ref-lede" }, ["Hunts that keep working when attackers rotate IP addresses. Adapted from queries Jeffrey Appel published as starting points: validate column names and tune thresholds against your baseline before you turn any into a custom detection. ", cites(["appel"])]),
@@ -1503,7 +1504,7 @@
       tally.textContent = "";
       [[0, "no", "Not yet"], [1, "part", "Partly"], [2, "yes", "Yes"]].forEach(([v, k, l]) => { const c = ans.filter(a => a === v).length; if (c) tally.appendChild(el("span", { class: "s-" + k }, TF("~{0} " + l, c))); });
       const acts = planUpdate ? planUpdate(ans) : 0;
-      toPlan.textContent = (n ? "See your plan: " : "See the full plan: ") + acts + (acts === 1 ? " action ↓" : " actions ↓");
+      toPlan.textContent = n ? N("See your plan: {0} action ↓", "See your plan: {0} actions ↓", acts) : N("See the full plan: {0} action ↓", "See the full plan: {0} actions ↓", acts);
     }
     sync();
   }
@@ -1619,6 +1620,7 @@
       items.push(seen[k]);
     };
     A.LAYERS.forEach(l => l.p.forEach(([n, t, u, ic]) => { if (isLearn(u)) add(n, t, u, ic); }));
+    (A.SECURE_NOW || []).forEach(s => s.l.forEach(([n, u]) => add(n, TF("~Secure Now: {0}", s.n), u, null)));
     (A.LEARN_MORE || []).forEach(([n, t, u, ic]) => add(n, t, u, ic));
     Object.keys(A.SOURCES).forEach(k => { const s = A.SOURCES[k]; if (USED.has(k) && isLearn(s.u)) add(s.t, TF("~Cited as a source · {0}", s.d.replace(/^Updated/, "updated")), s.u, null); });
     const groups = LEARN_CATS.map(c => ({ c, list: items.filter(it => it.c === c.k) })).filter(g => g.list.length);
@@ -1650,8 +1652,8 @@
     const box = $("[data-r=sources]");
     $$("[data-cite]").forEach(s => s.replaceWith(cites(s.getAttribute("data-cite").split(","))));
     const groups = [
-      ["Government advisories", ["fbi", "cisa", "ncsc"]],
-      ["Microsoft (public)", ["mddr", "ms1129", "ms1125", "ms1117", "ms1106", "ms1105", "ms1029", "ms1021", "isocBlog", "percGet"]],
+      ["Government advisories", ["fbiPsa", "fbi", "cisa", "ncsc"]],
+      ["Microsoft (public)", ["mddr", "ms1211", "mti1211", "msrcOob", "waf105519", "cve105519", "wafNemes", "cve142748", "ms1129", "ms1125", "ms1117", "ms1106", "ms1105", "ms1029", "ms1021", "isocBlog", "mkeys", "percGet"]],
       ["Independent research", ["csa", "csapr", "infrawatch", "rl", "spectrum", "gitguardian", "starlog", "artexsh", "divd", "u42", "appel", "csaWorkos"]],
       ["Format inspiration", ["ref"]]
     ];
@@ -2343,13 +2345,158 @@
     return { qa: async () => { for (const s of G.sensors) { select(s.id); await new Promise(r => setTimeout(r, 20)); } select(G.sensors[0].id); } };
   }
 
+  /* ---------- Your action: beyond patching ---------- */
+  /* Tick what has been done on one server and see which ways in stay open. A way closes only when every step it needs is done;
+     the two ways that follow a compromise only matter when the server was attacked before the update. */
+  function renderPatch() {
+    const box = $("[data-r=patch]"), X = A.PATCH; if (!box || !X) return null;
+    let hit = false, tryT = [];
+    const done = new Set();
+    const PILL = { open: "Still open", wait: "Waiting for a restart", shut: "Closed", idle: "If attacked" };
+    const q = "Was the server attacked before you patched?";
+    const scenBtns = X.scen.map(([k, l]) => {
+      const b = el("button", { type: "button", "aria-pressed": k === "hit" ? "false" : "true" }, l);
+      b.addEventListener("click", () => setScen(k === "hit"));
+      return b;
+    });
+    const steps = X.steps.map(st => {
+      const id = "bp-s-" + st.k, cb = el("input", { type: "checkbox", id });
+      cb.addEventListener("change", () => { if (cb.checked) done.add(st.k); else done.delete(st.k); sync(); });
+      return { st, cb, li: el("li", { class: "bp-s" }, [cb, el("span", { class: "bp-si", "aria-hidden": "true" }, IC(st.ic)), el("label", { for: id }, [st.n, el("small", null, st.d)])]) };
+    });
+    const rows = X.ways.map(w => {
+      const pill = el("span", { class: "bp-pill" }), txt = el("p", { class: "bp-wt" }), tag = el("span", { class: "bp-try", "aria-hidden": "true" });
+      const li = el("li", { class: "bp-w" }, [el("span", { class: "bp-wi", "aria-hidden": "true" }, IC(w.ic)),
+        el("div", null, [el("div", { class: "bp-wh" }, [el("b", null, w.n), w.id ? el("code", { translate: "no" }, w.id) : null, pill, tag]), txt, cites(w.s)])]);
+      return { w, li, pill, txt, tag };
+    });
+    const res = el("div", { class: "bp-res", "aria-live": "polite" });
+    const tryBtn = el("button", { type: "button", class: "btn primary sm" }, "▶ Let ARTEX try");
+    const reset = el("button", { type: "button", class: "btn sm" }, "Reset");
+    const tryOut = el("p", { class: "bp-tout", "aria-live": "polite" });
+    box.append(
+      el("div", { class: "bp-l" }, [
+        el("p", { class: "bp-q" }, q),
+        el("div", { class: "seg", role: "group", "aria-label": q }, scenBtns),
+        el("h4", null, "What you have done"),
+        el("ol", { class: "bp-steps" }, steps.map(s => s.li))
+      ]),
+      el("div", { class: "bp-r" }, [el("h4", null, "Ways in"), el("ul", { class: "bp-ways" }, rows.map(r => r.li)), res, el("div", { class: "bp-act" }, [tryBtn, reset]), tryOut])
+    );
+    const stateOf = w => {
+      if (w.hit && !hit) return "idle";
+      if (w.need.every(k => done.has(k))) return "shut";
+      if (w.wait && w.need.every(k => k === "boot" || done.has(k))) return "wait";
+      return "open";
+    };
+    function clearTry() {
+      tryT.forEach(clearTimeout); tryT = [];
+      rows.forEach(r => { r.li.classList.remove("probe", "in", "blocked"); r.tag.textContent = ""; });
+      tryOut.textContent = ""; tryBtn.disabled = false;
+    }
+    function sync() {
+      clearTry();
+      steps.forEach(s => s.li.classList.toggle("dim", !!s.st.hit && !hit));
+      const st = rows.map(r => stateOf(r.w));
+      rows.forEach((r, i) => {
+        r.li.className = "bp-w s-" + st[i];
+        r.pill.textContent = T(PILL[st[i]]);
+        r.txt.textContent = T(st[i] === "idle" ? X.idle : r.w[st[i]]);
+      });
+      const open = st.filter(x => x === "open" || x === "wait").length;
+      res.className = "bp-res " + (open ? "bad" : "ok");
+      res.textContent = "";
+      if (!open) res.append(IC("shield_checkmark"), el("div", null, [
+        el("b", null, hit ? "Every way back in that this check covers is closed." : "Both flaws are closed on this server."),
+        el("span", null, hit ? "Finish with a full compromise assessment before you restore normal access." : "Verify the updates with Microsoft Defender Vulnerability Management, and keep watching the server.")]));
+      else res.append(IC("warning"), el("div", null, [
+        el("b", null, N("{0} way in is still open.", "{0} ways in are still open.", open)),
+        el("span", null, st.indexOf("wait") >= 0 ? "Restart the server: an installed update isn’t in force until then."
+          : st[0] === "open" || st[1] === "open" ? "Install the missing update, then restart the server."
+          : "Patched, but not cleaned up: an attacker who got in before the update can still get back in.")]));
+    }
+    function setScen(h) { hit = h; scenBtns.forEach((b, i) => b.setAttribute("aria-pressed", String((i === 1) === h))); sync(); }
+    // The attacker tries every way in that is in play, one after the other, and reports where it got through.
+    function attempt(instant) {
+      clearTry();
+      const st = rows.map(r => stateOf(r.w)), order = rows.map((r, i) => i).filter(i => st[i] !== "idle");
+      const gap = instant || reduce ? 0 : 700;
+      const later = (fn, ms) => { if (gap) tryT.push(setTimeout(fn, ms)); else fn(); };
+      if (gap) tryBtn.disabled = true;
+      order.forEach((i, j) => later(() => {
+        const r = rows[i];
+        r.li.classList.add("probe");
+        later(() => { const gets = st[i] !== "shut"; r.li.classList.remove("probe"); r.li.classList.add(gets ? "in" : "blocked"); r.tag.textContent = T(gets ? "Gets in" : "Blocked"); }, gap * 0.6);
+      }, j * gap));
+      later(() => {
+        tryBtn.disabled = false;
+        const first = order.find(i => st[i] !== "shut");
+        tryOut.className = "bp-tout " + (first != null ? "bad" : "ok");
+        tryOut.textContent = first != null ? TF("~ARTEX got back in through: {0}.", T(rows[first].w.n)) : T("ARTEX found no way in through these paths.");
+      }, order.length * gap);
+    }
+    tryBtn.addEventListener("click", () => attempt(false));
+    reset.addEventListener("click", () => { done.clear(); steps.forEach(s => { s.cb.checked = false; }); setScen(false); });
+    sync();
+    hooks.leave.action = clearTry;
+    return { qa: async () => {
+      const put = (h, ks) => { done.clear(); steps.forEach(s => { s.cb.checked = ks.indexOf(s.st.k) >= 0; if (s.cb.checked) done.add(s.st.k); }); setScen(h); };
+      for (const [h, ks] of [[false, []], [false, ["net", "iis"]], [false, ["net", "iis", "boot"]], [true, ["net", "iis", "boot"]], [true, ["net", "iis", "boot", "keys", "clean"]], [true, ["net"]]]) {
+        put(h, ks); attempt(true); await new Promise(r => setTimeout(r, 30));
+      }
+      put(false, []);
+    } };
+  }
+
+  /* If you're already compromised: three moves, in order (Microsoft's Detection and Response Team). Ticks aren't saved. */
+  function renderRecover() {
+    const box = $("[data-r=recover]"), X = A.RECOVER; if (!box || !X) return;
+    const total = X.reduce((n, m) => n + m.i.length, 0), boxes = [];
+    const fill = el("span"), prog = el("p", { class: "ir-prog", "aria-live": "polite" });
+    const cols = X.map((m, mi) => {
+      const sec = el("section", { class: "card ir-m" }, [
+        el("div", { class: "card-head" }, [tile(m.ic, "sm " + ["atk", "vio", "def"][mi]), el("div", { class: "n" }, String(mi + 1))]),
+        el("h3", null, m.h),
+        el("ul", { class: "ir-list" }, m.i.map((t, ti) => {
+          const id = "ir-" + mi + "-" + ti, cb = el("input", { type: "checkbox", id });
+          cb.addEventListener("change", upd); boxes.push(cb);
+          return el("li", null, [cb, el("label", { for: id }, t)]);
+        }))
+      ]);
+      sec.setAttribute("aria-label", TF("~Move {0}: {1}", mi + 1, T(m.h)));
+      return sec;
+    });
+    const clear = el("button", { type: "button", class: "btn sm" }, "Clear ticks");
+    clear.addEventListener("click", () => { boxes.forEach(b => { b.checked = false; }); upd(); });
+    box.append(el("div", { class: "ir-cols" }, cols), el("div", { class: "ir-foot" }, [el("div", { class: "meter ir-meter", "aria-hidden": "true" }, fill), prog, clear]));
+    function upd() {
+      const n = boxes.filter(b => b.checked).length;
+      fill.style.width = (n / total * 100) + "%";
+      prog.textContent = TF("~{0} of {1} done", n, total);
+      boxes.forEach(b => b.closest("li").classList.toggle("done", b.checked));
+    }
+    upd();
+  }
+
+  /* Defend: the six Secure Now initiatives Microsoft pointed to on 11 December 2026, mapped to the layers above (this site's reading). */
+  function renderSecureNow() {
+    const box = $("[data-r=securenow]"); if (!box || !A.SECURE_NOW) return;
+    A.SECURE_NOW.forEach((s, i) => box.appendChild(el("article", { class: "card sn-c" }, [
+      el("div", { class: "card-head" }, [tile(s.ic, "sm " + ["vio", "def", "atk"][i % 3]), el("h3", { translate: "no" }, s.n)]),
+      el("p", null, s.p),
+      el("div", { class: "sn-lay" }, [el("span", { class: "sn-k" }, "Strengthens"), ...s.lay.map(l => el("a", { class: "chip def", href: "#defend-" + l }, [IC("shield_checkmark"), LAYER_NAME(l)]))]),
+      el("ul", { class: "sn-links" }, s.l.map(([n, u]) => el("li", null, el("a", { href: u, target: "_blank", rel: "noopener" }, [n, " ↗"]))))
+    ])));
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     initTheme(); initTabs();
     renderTakeaways(); renderThenNow(); renderNumbers(); renderTimeline(); renderActors(); renderActorMap();
     renderLoop(); renderTools(); renderDoors(); renderChain();
     renderSigns(); renderClock(); renderTelemetry(); renderDetections(); renderHunts(); renderAppendix();
-    renderLayers(); renderPerception(); renderWeek(); renderPlan(); renderReady(); renderLeaders();
+    renderLayers(); renderSecureNow(); renderPerception(); renderWeek(); renderPlan(); renderReady(); renderLeaders(); renderRecover();
+    const patch = renderPatch();
     if (window.ARTEX_SIM) {
       window.ARTEX_SIM.init($("#sim"), k => { if (history.replaceState) history.replaceState(null, "", "#simulate-" + k); });
       hooks.leave.simulate = () => window.ARTEX_SIM.stop();
@@ -2359,6 +2506,7 @@
     // Every interactive state of the Simulation tab's newest components, for the translation recorder and the QA harness.
     window.SITE_QA = window.SITE_QA || {};
     window.SITE_QA.simulate = async () => { if (race) await race.qa(); if (sig) await sig.qa(); };
+    window.SITE_QA.action = async () => { if (patch) await patch.qa(); };
     renderSources();
     renderPager();
     route();
