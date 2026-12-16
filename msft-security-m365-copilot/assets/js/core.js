@@ -64,13 +64,17 @@
 
   /* ---------- tabs and routing: #tab, #tab-section (scrolls to id "tab-section" or "section"), #about ---------- */
   let TABS = [], current = null;
-  const hooks = { enter: {}, leave: {} };
+  const hooks = { enter: new Map(), leave: new Map() };
+  function runHook(group, tab) {
+    const hook = group.get(tab);
+    if (typeof hook === "function") hook();
+  }
   const ALIASES = S.ALIASES || {};          // renamed tabs keep old links working: { oldTab: "newTab" }
   const ONE_ADDRESS = S.ONE_ADDRESS || [];  // tabs whose URL stays "#tab" whatever section a link points to
 
   function show(tab) {
     if (tab === current) return false;
-    if (current && hooks.leave[current]) hooks.leave[current]();
+    if (current) runHook(hooks.leave, current);
     TABS.forEach(t => {
       const on = t === tab, b = $("#t-" + t), p = $("#p-" + t);
       b.setAttribute("aria-selected", on ? "true" : "false");
@@ -78,7 +82,7 @@
       p.hidden = !on;
     });
     current = tab;
-    if (hooks.enter[tab]) hooks.enter[tab]();
+    runHook(hooks.enter, tab);
     return true;
   }
 
